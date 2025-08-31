@@ -36,13 +36,14 @@
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "target": "ES2020",
-    "module": "ES2020",
     "outDir": "dist",
     "strict": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
     "types": ["node"],
-    "rootDir": "./src"
+    "rootDir": "./src",
+    "module": "nodenext",
+    "moduleResolution": "nodenext"
   }
 }
