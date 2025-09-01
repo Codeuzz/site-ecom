@@ -1,12 +1,9 @@
-import express from "express";
-import { APIResponse } from "../utils/response.js";
-import logger from "../utils/logger.js";
+import { Router } from "express";
+import productRoutes from "./products.routes.js";
 
-const router = express.Router();
+const router = Router();
 
-router.get("/products", (req, res) => {
-  APIResponse(res, ["papier", "crayon"], "get products", 200);
-  logger.info("[GET] posts");
-});
+// localhost:8000/products
+router.use("/products", productRoutes);
 
 export default router;

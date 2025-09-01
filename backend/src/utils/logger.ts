@@ -19,6 +19,7 @@ addColors(customLevels.colors);
 
 const logger: CustomLogger = createLogger({
   levels: customLevels.levels,
+  level: "debug",
   format: format.combine(
     format.colorize({ all: true }),
     format.timestamp({ format: "DD-MM-YYYY HH:mm:ss" }),
@@ -31,8 +32,3 @@ const logger: CustomLogger = createLogger({
 }) as CustomLogger;
 
 export default logger;
-
-logger.success("success");
-logger.info("info");
-logger.error("error");
-logger.warn("warning (in logger)");

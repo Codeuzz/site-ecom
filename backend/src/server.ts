@@ -4,6 +4,7 @@ import router from "./routes/index.js";
 
 import dotenv from "dotenv";
 import cookieParser from "cookie-parser";
+import logger from "./utils/logger.js";
 
 const PORT = process.env.PORT || 8000;
 const ORIGIN = process.env.ORIGIN || "http://localhost:5173";
@@ -25,5 +26,5 @@ server.use(cookieParser());
 server.use(router);
 
 server.listen(PORT, () =>
-  console.log("API listening on port: " + PORT, " http://localhost:8000")
+  logger.info(`API listening on port: ${PORT} http://localhost:8000`)
 );
