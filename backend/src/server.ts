@@ -1,13 +1,14 @@
 import express from "express";
 import cors from "cors";
 import router from "./routes/index.js";
+import { env } from "./config/env.js";
 
-import dotenv from "dotenv";
 import cookieParser from "cookie-parser";
 import logger from "./utils/logger.js";
 
-const PORT = process.env.PORT || 8000;
-const ORIGIN = process.env.ORIGIN || "http://localhost:5173";
+console.log(process.env.PORT);
+const PORT = env.PORT;
+const ORIGIN = env.ORIGIN;
 
 const server = express();
 

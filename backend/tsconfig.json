@@ -44,6 +44,8 @@
     "types": ["node"],
     "rootDir": "./src",
     "module": "nodenext",
-    "moduleResolution": "nodenext"
+    "moduleResolution": "nodenext",
+    "emitDeclarationOnly": true,
+    "allowImportingTsExtensions": true
   }
 }

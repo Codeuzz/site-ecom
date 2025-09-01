@@ -5,7 +5,10 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "nodemon --watch 'src/**/*.ts' --exec 'node --loader ts-node/esm' src/server.ts"
+    "start": "nodemon --watch 'src/**/*.ts' --exec 'node --loader ts-node/esm' src/server.ts",
+    "generate": "drizzle-kit generate --config=src/config/drizzle.ts",
+    "migrate": "tsx src/config/migrate.ts",
+    "migrate:push": "drizzle-kit push --config=src/config/drizzle.ts"
   },
   "keywords": [],
   "author": "",
@@ -15,8 +18,10 @@
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "dotenv": "^17.2.1",
+    "drizzle-orm": "^0.44.5",
     "express": "^5.1.0",
     "nodemon": "^3.1.10",
+    "postgres": "^3.4.7",
     "winston": "^3.17.0"
   },
   "devDependencies": {
@@ -26,7 +31,9 @@
     "@types/express": "^5.0.3",
     "@types/node": "^24.3.0",
     "@types/winston": "^2.4.4",
+    "drizzle-kit": "^0.31.4",
     "ts-node": "^10.9.2",
+    "tsx": "^4.20.5",
     "typescript": "^5.9.2"
   }
 }
