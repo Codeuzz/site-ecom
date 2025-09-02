@@ -1,6 +1,8 @@
 import { Request, Response } from "express";
 import { APIResponse } from "../utils/response.js";
 import logger from "../utils/logger.js";
+import { database } from "../config/database.ts";
+import { users } from "../schemas/users.ts";
 
 const productsController = {
   get: (request: Request, response: Response) => {
@@ -14,11 +16,8 @@ const productsController = {
       APIResponse(response, null, "Error getting product", 500);
     }
   },
-  create: (request: Request, response: Response) => {
+  create: async (request: Request, response: Response) => {
     try {
-      const { content } = request.body;
-      logger.info("[POST] Create product");
-
       APIResponse(response, null, "OK", 201);
     } catch (error: any) {
       logger.error("Error creating product: " + error.message);
@@ -45,9 +44,10 @@ const productsController = {
       APIResponse(response, null, "Error updating product", 500);
     }
   },
-  getAll: (request: Request, response: Response) => {
+  getAll: async (request: Request, response: Response) => {
     try {
       logger.info("[GET] Get all products");
+
       const products = [
         {
           id: "uu5",

@@ -6,7 +6,6 @@ import { env } from "./config/env.js";
 import cookieParser from "cookie-parser";
 import logger from "./utils/logger.js";
 
-console.log(process.env.PORT);
 const PORT = env.PORT;
 const ORIGIN = env.ORIGIN;
 

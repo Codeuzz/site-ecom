@@ -7,7 +7,7 @@ router.get("/", productsController.getAll);
 
 router.get("/:id", productsController.get);
 
-router.post("/", (req, res) => {});
+router.post("/", productsController.create);
 
 router.put("/:id", (req, res) => {});
 
