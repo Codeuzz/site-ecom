@@ -15,6 +15,13 @@
       "when": 1756902169404,
       "tag": "0001_omniscient_chronomancer",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1756903405642,
+      "tag": "0002_glossy_ink",
+      "breakpoints": true
     }
   ]
 }

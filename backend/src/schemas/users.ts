@@ -12,6 +12,6 @@ export const users = pgTable("users", {
   lastname: varchar("lastname", { length: 50 }).notNull(),
   email: varchar("email", { length: 100 }).unique().notNull(),
   password: varchar("password", { length: 255 }).notNull(),
-  is_admin: boolean("is_admin").notNull().default(false),
+  is_admin: boolean("is_admin").default(false),
   created_at: timestamp("created_at").defaultNow(),
 });
