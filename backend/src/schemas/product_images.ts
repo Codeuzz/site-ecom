@@ -1,7 +1,7 @@
 import { pgTable, text, timestamp, uuid, varchar } from "drizzle-orm/pg-core";
 import { products } from "./products.ts";
 
-export const productsImages = pgTable("products_images", {
+export const productImages = pgTable("products_images", {
   id: uuid("id").defaultRandom().primaryKey(),
   productId: uuid("product_id")
     .notNull()

@@ -11,7 +11,7 @@ export const orderStatusEnum = pgEnum("order_status", [
 
 export const orders = pgTable("orders", {
   id: uuid("id").defaultRandom().primaryKey(),
-  user_id: uuid("user_id")
+  userId: uuid("user_id")
     .notNull()
     .references(() => users.id),
   total: integer("total").notNull(),
