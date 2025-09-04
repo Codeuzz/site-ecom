@@ -9,7 +9,7 @@ const usersController = {
     try {
       const { id } = request.params;
 
-      logger.info("[GET] Get user");
+      logger.info("[GET] Get user by id");
       if (!id) {
         return APIResponse(response, 400, "User ID is required");
       }
@@ -24,7 +24,7 @@ const usersController = {
     try {
       const { email } = request.params;
 
-      logger.info("[GET] Get user");
+      logger.info("[GET] Get user by credentials");
       if (!email) {
         return APIResponse(response, 400, "User EMAIL is required");
       }
