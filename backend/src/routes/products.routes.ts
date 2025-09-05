@@ -9,8 +9,8 @@ router.get("/:id", productsController.get);
 
 router.post("/", productsController.create);
 
-router.put("/:id", (req, res) => {});
+router.patch("/:id", productsController.update);
 
-router.delete("/:id", (req, res) => {});
+router.delete("/:id", productsController.delete);
 
 export default router;

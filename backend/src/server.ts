@@ -23,7 +23,7 @@ server.use(express.urlencoded({ extended: false }));
 server.use(express.json());
 server.use(cookieParser());
 
-server.use(router);
+server.use("/api", router);
 
 server.listen(PORT, () =>
   logger.info(`API listening on port: ${PORT} http://localhost:8000`)

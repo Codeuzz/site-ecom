@@ -2,7 +2,7 @@ import { database } from "../config/database.ts";
 import logger from "../utils/logger.ts";
 import { categories } from "../schemas/categories.ts";
 import { eq } from "drizzle-orm";
-import { NewCategory } from "../entities/Categories.ts";
+import { NewCategory } from "../entities/Category.ts";
 
 export const categoriesModel = {
   getAll: () => {

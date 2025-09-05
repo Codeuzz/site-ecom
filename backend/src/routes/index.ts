@@ -5,10 +5,10 @@ import categoriesRoutes from "./categories.routes.ts";
 
 const router = Router();
 
-// localhost:8000/products
+// localhost:8000/api/products
 router.use("/products", productsRoutes);
 
-// localhost:8000/users
+// localhost:8000/api/users
 router.use("/users", usersRoutes);
 
 router.use("/categories", categoriesRoutes);

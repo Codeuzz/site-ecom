@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import { APIResponse } from "../utils/response.js";
 import logger from "../utils/logger.js";
 import { categoriesModel } from "../models/categories.model.ts";
-import { NewCategory } from "../entities/Categories.ts";
+import { NewCategory } from "../entities/Category.ts";
 
 const categoriesController = {
   get: async (request: Request, response: Response) => {
