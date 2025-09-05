@@ -50,7 +50,7 @@ export const productsModel = {
     id: string,
     data: {
       name?: string;
-      price: string;
+      price?: number;
       categoryId?: string;
     }
   ) => {
