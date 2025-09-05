@@ -2,6 +2,7 @@ import { Router } from "express";
 import productsRoutes from "./products.routes.ts";
 import usersRoutes from "./users.routes.ts";
 import categoriesRoutes from "./categories.routes.ts";
+import cartsRoutes from "./carts.routes.ts";
 
 const router = Router();
 
@@ -12,5 +13,7 @@ router.use("/products", productsRoutes);
 router.use("/users", usersRoutes);
 
 router.use("/categories", categoriesRoutes);
+
+router.use("/carts", cartsRoutes);
 
 export default router;
