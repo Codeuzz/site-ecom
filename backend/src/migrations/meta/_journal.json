@@ -5,22 +5,8 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1756754783487,
-      "tag": "0000_lonely_stranger",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1756902169404,
-      "tag": "0001_omniscient_chronomancer",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1756903405642,
-      "tag": "0002_glossy_ink",
+      "when": 1757195625466,
+      "tag": "0000_perfect_vapor",
       "breakpoints": true
     }
   ]
