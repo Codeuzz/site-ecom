@@ -1,4 +1,10 @@
-import { integer, pgTable, timestamp, uuid } from "drizzle-orm/pg-core";
+import {
+  integer,
+  numeric,
+  pgTable,
+  timestamp,
+  uuid,
+} from "drizzle-orm/pg-core";
 import { products } from "./products.ts";
 import { orders } from "./orders.ts";
 
@@ -11,6 +17,6 @@ export const orderItems = pgTable("order_items", {
     .notNull()
     .references(() => products.id),
   quantity: integer("quantity").notNull().default(1),
-  price: integer("price").notNull(),
+  price: numeric("price").notNull(),
   created_at: timestamp("created_at").defaultNow(),
 });
