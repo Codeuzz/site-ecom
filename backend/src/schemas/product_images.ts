@@ -7,6 +7,6 @@ export const productImages = pgTable("products_images", {
     .notNull()
     .references(() => products.id),
   url: text("url").notNull(),
-  alt_text: text("alt_text"),
+  altText: text("alt_text"),
   created_at: timestamp("created_at").defaultNow(),
 });
