@@ -1,0 +1,81 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import url("./assets/fonts/Satoshi/Fonts/WEB/css/satoshi.css");
+
+$desktop: #161616;
+$primary-background: #1c1c1c;
+$secondary-background: #2c2c2c;
+
+$text: #ffffff;
+$text-2: #9ba1a5;
+
+$primary-color: #a529e3;
+$white-color: #ffffff;
+$black-color: #121212;
+
+$line: #242424;
+$line-2: #3a3a3a;
+
+$h1-size: 50px;
+$h2-size: 35px;
+$h3-size: 23px;
+
+$body-1-size: 16px;
+$body-2-size: 14px;
+$body-3-size: 18px;
+
+$line-height-heading: 1.1;
+$line-height-body: 1.4;
+
+@mixin h1 {
+  font-family: "Satoshi-Medium", sans-serif;
+  font-size: $h1-size;
+  line-height: $line-height-heading;
+  text-align: center;
+  color: $text;
+  margin: 0;
+}
+
+@mixin h2 {
+  font-family: "Satoshi-Medium", sans-serif;
+  font-size: $h2-size;
+  line-height: $line-height-heading;
+  text-align: center;
+  color: $text;
+  margin: 0;
+}
+
+@mixin h3 {
+  font-family: "Satoshi-Medium", sans-serif;
+  font-size: $h3-size;
+  line-height: $line-height-heading;
+  text-align: left;
+  color: $text;
+  margin: 0;
+}
+
+@mixin body-1 {
+  font-family: "Inter", sans-serif;
+  font-size: $body-1-size;
+  line-height: $line-height-body;
+  text-align: left;
+  color: $text-2;
+  margin: 0;
+}
+
+@mixin body-2 {
+  font-family: "Inter", sans-serif;
+  font-size: $body-2-size;
+  line-height: $line-height-body;
+  text-align: center;
+  color: $text-2;
+  margin: 0;
+}
+
+@mixin body-3 {
+  font-family: "Inter", sans-serif;
+  font-size: $body-3-size;
+  line-height: $line-height-body;
+  text-align: center;
+  color: $text-2;
+  margin: 0;
+}

@@ -1,0 +1,10 @@
+div.header {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 460px;
+  text-align: center;
+  border-color: red;
+  border-width: 1px;
+  padding: 0 16px;
+}

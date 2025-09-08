@@ -1,0 +1,28 @@
+@use "./globals.scss" as *;
+
+body {
+  width: full;
+  height: full;
+  background-color: $primary-background;
+}
+
+h1 {
+  @include h1;
+}
+h2 {
+  @include h2;
+}
+h3 {
+  @include h3;
+}
+
+p {
+  @include body-1;
+
+  &.body-2 {
+    @include body-2;
+  }
+  &.body-3 {
+    @include body-3;
+  }
+}

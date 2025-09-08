@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import type { ProductsType } from "../types/products-type";
+import Header from "../components/Header/Header";
 
 const ProductsPage = () => {
   const [products, setProducts] = useState<ProductsType[]>([]);
@@ -17,17 +18,21 @@ const ProductsPage = () => {
 
     fetchProducts();
   }, []);
-  console.log(products);
   return (
-    <>
+    <div className="flex flex-col items-center">
+      <Header
+        title="Products"
+        subtitle="Explore a variety of product mockups to showcase your designs in a professional and realistic way."
+        searchBar={false}
+      />
       <div>
         {products.map((product) => (
-          <li key={product.id}>
+          <p key={product.id}>
             {product.name} <span>{product.price}</span>
-          </li>
+          </p>
         ))}
       </div>
-    </>
+    </div>
   );
 };
 
