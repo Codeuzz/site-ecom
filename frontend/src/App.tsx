@@ -1,11 +1,12 @@
 import "./App.css";
 import ProductsPage from "./pages/products";
+import { Route, Routes } from "react-router-dom";
 
 function App() {
   return (
-    <>
-      <ProductsPage />
-    </>
+    <Routes>
+      <Route path="/Shopy/products" element={<ProductsPage />}></Route>
+    </Routes>
   );
 }
 
