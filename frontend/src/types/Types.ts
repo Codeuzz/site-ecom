@@ -5,3 +5,5 @@ export type ProductsType = {
   categoryId: string;
   createdAt: string;
 };
+
+export type SearchSelectedType = "all" | "product" | "apparel" | "device";

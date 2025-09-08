@@ -1,9 +1,11 @@
 import "./Header.scss";
+import Search from "../Search/Search";
+import type { SearchSelectedType } from "../../types/Types";
 
 interface HeaderProps {
   title: string;
   subtitle: string;
-  searchBar: boolean;
+  searchBar: SearchSelectedType;
 }
 
 const Header = ({ title, subtitle, searchBar }: HeaderProps) => {
@@ -11,7 +13,7 @@ const Header = ({ title, subtitle, searchBar }: HeaderProps) => {
     <div className="header">
       <h1>{title}</h1>
       <p>{subtitle}</p>
-      {searchBar && <input type="text" />}
+      {searchBar && <Search selected="product" />}
     </div>
   );
 };

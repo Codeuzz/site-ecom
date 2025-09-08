@@ -1,0 +1,38 @@
+@use "../../globals.scss" as *;
+
+div.search {
+  display: flex;
+  gap: 4px;
+  box-sizing: border-box;
+  padding: 0px 4px;
+  border-width: 1px;
+  justify-content: start;
+  border-color: $line;
+  border-radius: 10px;
+  background-color: $primary-background;
+  input {
+    @include body-1;
+    width: 100%;
+    height: 100%;
+    padding: 12px 4px;
+    color: $text;
+
+    &:focus {
+      border: none;
+      outline: none;
+    }
+  }
+
+  div {
+    color: $text-2;
+    select {
+      @include body-1;
+      padding: 12px 4px;
+
+      &:focus {
+        border: none;
+        outline: none;
+      }
+    }
+  }
+}

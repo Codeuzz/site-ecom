@@ -1,6 +1,6 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import type { ProductsType } from "../types/products-type";
+import type { ProductsType } from "../types/Types.ts";
 import Header from "../components/Header/Header";
 
 const ProductsPage = () => {
@@ -23,7 +23,7 @@ const ProductsPage = () => {
       <Header
         title="Products"
         subtitle="Explore a variety of product mockups to showcase your designs in a professional and realistic way."
-        searchBar={false}
+        searchBar="product"
       />
       <div>
         {products.map((product) => (
