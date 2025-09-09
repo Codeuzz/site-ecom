@@ -13,8 +13,15 @@ export default defineConfig({
       "@icons": path.resolve(__dirname, "./src/assets/icons"),
       "@components": path.resolve(__dirname, "./src/components"),
       "@pages": path.resolve(__dirname, "./src/pages"),
-      "@types": path.resolve(__dirname, "./src/types"),
+      "@customTypes": path.resolve(__dirname, "./src/types"),
       "@utils": path.resolve(__dirname, "./src/utils"),
+    },
+  },
+  css: {
+    preprocessorOptions: {
+      scss: {
+        additionalData: `@use "@/globals.scss" as *;`,
+      },
     },
   },
 });

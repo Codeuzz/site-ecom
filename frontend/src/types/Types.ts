@@ -7,3 +7,9 @@ export type ProductsType = {
 };
 
 export type SearchSelectedType = "all" | "product" | "apparel" | "device";
+
+export type FilterSelectedType =
+  | "recent"
+  | "popular"
+  | "high-to-low"
+  | "low-to-high";

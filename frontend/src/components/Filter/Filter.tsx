@@ -1,0 +1,49 @@
+import { useState } from "react";
+import "./Filter.scss";
+import type { FilterSelectedType } from "@customTypes/Types";
+import ChevronDown from "@icons/chevron-down.svg?react";
+
+const Filter = () => {
+  const [filterValue, setFilterValue] = useState<FilterSelectedType>("recent");
+  const [isFilterOpen, setFilterOpen] = useState<boolean>(false);
+
+  const filterLabels: Record<FilterSelectedType, string> = {
+    recent: "Recent",
+    popular: "Popular",
+    "high-to-low": "Price (High to Low)",
+    "low-to-high": "Price (Low to High)",
+  };
+  return (
+    <div className="flex flex-col  gap-1 w-full">
+      <button
+        className="filter flex items-center gap-2 py-3 px-1 w-fit "
+        onClick={() => setFilterOpen(!isFilterOpen)}
+      >
+        {filterLabels[filterValue]}
+        <ChevronDown className="w-5 h-5" />
+      </button>
+
+      {isFilterOpen && (
+        <div className="flex flex-col  filterOptionContainer ">
+          {Object.keys(filterLabels).map((key) => {
+            const val = key as FilterSelectedType;
+            return (
+              <button
+                key={val}
+                onClick={() => {
+                  setFilterValue(val);
+                  setFilterOpen(false);
+                }}
+                className="filterOption p-2"
+              >
+                {filterLabels[val]}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default Filter;

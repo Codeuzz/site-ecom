@@ -1,5 +1,3 @@
-@use "../../globals.scss" as *;
-
 div.search {
   display: flex;
   gap: 4px;
@@ -35,4 +33,9 @@ div.search {
       }
     }
   }
+}
+
+select {
+  @include body-1;
+  background-color: $primary-background;
 }

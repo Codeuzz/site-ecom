@@ -79,3 +79,10 @@ $line-height-body: 1.4;
   color: $text-2;
   margin: 0;
 }
+
+button,
+select {
+  &:hover {
+    cursor: pointer;
+  }
+}

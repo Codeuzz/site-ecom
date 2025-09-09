@@ -1,7 +1,8 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import type { ProductsType } from "../types/Types.ts";
-import Header from "../components/Header/Header";
+import type { ProductsType } from "@customTypes/Types";
+import Header from "@components/Header/Header";
+import Filter from "@components/Filter/Filter";
 
 const ProductsPage = () => {
   const [products, setProducts] = useState<ProductsType[]>([]);
@@ -26,6 +27,7 @@ const ProductsPage = () => {
         searchBar="product"
       />
       <div>
+        <Filter />
         {products.map((product) => (
           <p key={product.id}>
             {product.name} <span>{product.price}</span>
