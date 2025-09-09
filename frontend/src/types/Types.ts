@@ -6,6 +6,14 @@ export type ProductsType = {
   createdAt: string;
 };
 
+export type ProductImageType = {
+  id: string;
+  productId: string;
+  url: string;
+  alt?: string;
+  createdAt: string;
+};
+
 export type SearchSelectedType = "all" | "product" | "apparel" | "device";
 
 export type FilterSelectedType =
