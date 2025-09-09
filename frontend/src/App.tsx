@@ -1,4 +1,4 @@
-import ProductsPage from "./pages/products";
+import ProductsPage from "./pages/Products.tsx";
 import { Route, Routes } from "react-router-dom";
 import "./App.scss";
 

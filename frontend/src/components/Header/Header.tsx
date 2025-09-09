@@ -10,7 +10,7 @@ interface HeaderProps {
 
 const Header = ({ title, subtitle, searchBar }: HeaderProps) => {
   return (
-    <div className="header">
+    <div className="header w-full">
       <h1>{title}</h1>
       <p>{subtitle}</p>
       {searchBar && <Search selected="product" />}

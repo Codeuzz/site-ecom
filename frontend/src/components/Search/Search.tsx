@@ -37,7 +37,7 @@ const Search = ({ selected }: SearchProps) => {
 
   const IconComponent = currentSelect ? icons[currentSelect] : null;
   return (
-    <div className="search">
+    <div className="search w-full">
       <div className="flex items-center ">
         {IconComponent && <IconComponent />}
         <select value={currentSelect} onChange={handleChange}>

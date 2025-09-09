@@ -16,32 +16,33 @@ const Filter = () => {
   return (
     <div className="flex flex-col  gap-1 w-full">
       <button
-        className="filter flex items-center gap-2 py-3 px-1 w-fit "
+        className="filter flex items-center gap-2 py-2.5 px-2 w-fit "
         onClick={() => setFilterOpen(!isFilterOpen)}
       >
         {filterLabels[filterValue]}
         <ChevronDown className="w-5 h-5" />
       </button>
-
-      {isFilterOpen && (
-        <div className="flex flex-col  filterOptionContainer ">
-          {Object.keys(filterLabels).map((key) => {
-            const val = key as FilterSelectedType;
-            return (
-              <button
-                key={val}
-                onClick={() => {
-                  setFilterValue(val);
-                  setFilterOpen(false);
-                }}
-                className="filterOption p-2"
-              >
-                {filterLabels[val]}
-              </button>
-            );
-          })}
-        </div>
-      )}
+      <div className="relative">
+        {isFilterOpen && (
+          <div className="flex flex-col filterOptionContainer w-fit absolute top-0.5 ">
+            {Object.keys(filterLabels).map((key) => {
+              const val = key as FilterSelectedType;
+              return (
+                <button
+                  key={val}
+                  onClick={() => {
+                    setFilterValue(val);
+                    setFilterOpen(false);
+                  }}
+                  className="filterOption p-2"
+                >
+                  {filterLabels[val]}
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
     </div>
   );
 };

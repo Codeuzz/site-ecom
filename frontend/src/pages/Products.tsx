@@ -3,6 +3,7 @@ import type { ProductImageType, ProductsType } from "@customTypes/Types";
 import Header from "@components/Header/Header";
 import Filter from "@components/Filter/Filter";
 import { useQuery } from "@tanstack/react-query";
+import "./Products.scss";
 
 const fetchProducts = async () => {
   const res = await axios.get<{ data: ProductsType[] }>(
@@ -43,18 +44,29 @@ const ProductsPage = () => {
 
   console.log(images);
   return (
-    <div className="flex flex-col items-center">
+    <div className="flex flex-col items-center gap-4">
       <Header
         title="Products"
         subtitle="Explore a variety of product mockups to showcase your designs in a professional and realistic way."
         searchBar="product"
       />
-      <div>
-        <Filter />
+      <Filter />
+
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
         {products.map((product) => (
-          <div key={product.id}>
-            <img src={imagesMap[product.id]} alt={product.name} />
-            <p>{product.name}</p>
+          <div
+            key={product.id}
+            className="flex flex-col gap-2 items-start justify-between aspect-square"
+          >
+            <img
+              src={imagesMap[product.id]}
+              alt={product.name}
+              className="rounded-xl w-full h-full object-cover aspect-square flex-1 "
+            />
+            <div className="flex flex-col  gap-1">
+              <p className="">{product.name}</p>
+              <p>{product.price}€</p>
+            </div>
           </div>
         ))}
       </div>
