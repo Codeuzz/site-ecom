@@ -1,0 +1,23 @@
+export type ProductsType = {
+  id: string;
+  name: string;
+  price: number;
+  categoryId: string;
+  createdAt: string;
+};
+
+export type ProductImageType = {
+  id: string;
+  productId: string;
+  url: string;
+  alt?: string;
+  createdAt: string;
+};
+
+export type SearchSelectedType = "all" | "product" | "apparel" | "device";
+
+export type FilterSelectedType =
+  | "recent"
+  | "popular"
+  | "high-to-low"
+  | "low-to-high";
