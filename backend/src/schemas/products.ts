@@ -13,6 +13,6 @@ export const products = pgTable("products", {
   price: numeric("price").notNull(),
   categoryId: uuid("category_id")
     .notNull()
-    .references(() => categories.id),
+    .references(() => categories.id, { onDelete: "restrict" }),
   created_at: timestamp("created_at").defaultNow(),
 });
