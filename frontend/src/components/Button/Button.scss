@@ -1,0 +1,5 @@
+button span {
+  @include body-1;
+  color: $black-color;
+  font-weight: 600;
+}
