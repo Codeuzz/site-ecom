@@ -24,7 +24,7 @@ const Filter = () => {
       </button>
       <div className="relative">
         {isFilterOpen && (
-          <div className="flex flex-col filterOptionContainer w-fit absolute top-0.5 ">
+          <div className="flex flex-col filterOptionContainer w-fit absolute top-0.5">
             {Object.keys(filterLabels).map((key) => {
               const val = key as FilterSelectedType;
               return (
@@ -34,7 +34,7 @@ const Filter = () => {
                     setFilterValue(val);
                     setFilterOpen(false);
                   }}
-                  className="filterOption p-2"
+                  className="filterOption p-2 w-full text-left"
                 >
                   {filterLabels[val]}
                 </button>
