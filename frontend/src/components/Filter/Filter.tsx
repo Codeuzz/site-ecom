@@ -3,8 +3,12 @@ import "./Filter.scss";
 import type { FilterSelectedType } from "@customTypes/Types";
 import ChevronDown from "@icons/chevron-down.svg?react";
 
-const Filter = () => {
-  const [filterValue, setFilterValue] = useState<FilterSelectedType>("recent");
+interface FilterProps {
+  filterValue: FilterSelectedType;
+  handleChange: (filter: FilterSelectedType) => void;
+}
+
+const Filter = ({ filterValue, handleChange }: FilterProps) => {
   const [isFilterOpen, setFilterOpen] = useState<boolean>(false);
 
   const filterLabels: Record<FilterSelectedType, string> = {
@@ -31,7 +35,7 @@ const Filter = () => {
                 <button
                   key={val}
                   onClick={() => {
-                    setFilterValue(val);
+                    handleChange(val);
                     setFilterOpen(false);
                   }}
                   className="filterOption p-2 w-full text-left"
