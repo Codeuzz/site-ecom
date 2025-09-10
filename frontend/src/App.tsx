@@ -6,7 +6,7 @@ import NotFound from "./pages/NotFound/NotFound.tsx";
 function App() {
   return (
     <Routes>
-      <Route path="/Shopy/products" element={<ProductsPage />}></Route>
+      <Route path="/products" element={<ProductsPage />}></Route>
       <Route path="/*" element={<NotFound />}></Route>
     </Routes>
   );
