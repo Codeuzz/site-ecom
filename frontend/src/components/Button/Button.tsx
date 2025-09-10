@@ -11,7 +11,7 @@ interface ButtonProps {
 const Button = ({ children, action, className }: ButtonProps) => {
   return (
     <button
-      className={cn("bg-white rounded-lg px-4 py-2", className)}
+      className={cn("bg-white rounded-lg px-4 py-2 button", className)}
       onClick={action}
     >
       <span>{children}</span>

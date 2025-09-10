@@ -1,5 +1,10 @@
-button span {
+button.button {
   @include body-1;
   color: $black-color;
   font-weight: 600;
+
+  &:hover,
+  &:focus {
+    opacity: 80%;
+  }
 }
