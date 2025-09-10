@@ -9,6 +9,7 @@ interface HeaderProps {
   text: string;
   searchBar?: SearchSelectedType | false;
   textCentered?: boolean;
+  className?: string;
 }
 
 const Header = ({
@@ -17,12 +18,14 @@ const Header = ({
   text,
   searchBar = false,
   textCentered = true,
+  className,
 }: HeaderProps) => {
   return (
     <div
       className={cn(
         textCentered && "text-center items-center",
-        "header w-full "
+        "header w-full ",
+        className
       )}
     >
       <h1>{title}</h1>

@@ -18,7 +18,7 @@ const Filter = ({ filterValue, handleChange }: FilterProps) => {
     "low-to-high": "Price (Low to High)",
   };
   return (
-    <div className="flex flex-col  gap-1 w-full">
+    <div className="flex flex-col gap-1 w-full">
       <button
         className="filter flex items-center gap-2 py-2.5 px-2 w-fit "
         onClick={() => setFilterOpen(!isFilterOpen)}
