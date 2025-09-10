@@ -76,7 +76,7 @@ const ProductsPage = () => {
     <div className="flex flex-col items-center gap-12">
       <Header
         title="Products"
-        subtitle="Explore a variety of product mockups to showcase your designs in a professional and realistic way."
+        text="Explore a variety of product mockups to showcase your designs in a professional and realistic way."
         searchBar="product"
         textCentered={true}
       />

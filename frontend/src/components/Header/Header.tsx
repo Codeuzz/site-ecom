@@ -5,12 +5,19 @@ import { cn } from "@/utils/common";
 
 interface HeaderProps {
   title: string;
-  subtitle: string;
-  searchBar: SearchSelectedType;
-  textCentered: boolean;
+  subtitle?: string;
+  text: string;
+  searchBar?: SearchSelectedType | false;
+  textCentered?: boolean;
 }
 
-const Header = ({ title, subtitle, searchBar, textCentered }: HeaderProps) => {
+const Header = ({
+  title,
+  subtitle,
+  text,
+  searchBar = false,
+  textCentered = true,
+}: HeaderProps) => {
   return (
     <div
       className={cn(
@@ -19,7 +26,8 @@ const Header = ({ title, subtitle, searchBar, textCentered }: HeaderProps) => {
       )}
     >
       <h1>{title}</h1>
-      <p>{subtitle}</p>
+      {subtitle && <h3>{subtitle}</h3>}
+      <p>{text}</p>
       {searchBar && <Search selected="product" />}
     </div>
   );
