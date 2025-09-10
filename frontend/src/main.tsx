@@ -13,7 +13,7 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
       <QueryClientProvider client={queryClient}>
-        <Banner text="Get unlimited access to all products" />
+        <Banner link="/products" text="Get unlimited access to all products" />
         <Navbar />
         <App />
       </QueryClientProvider>
