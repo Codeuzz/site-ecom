@@ -12,12 +12,11 @@ const Navbar = () => {
   const navigate = useNavigate();
   return (
     <div className=" flex justify-between py-2.5 px-12 items-center gap-2 w-full navbar">
-      <div className="flex gap-4 items-center ">
-        <Link to="/home">
-          <BrandIcon className="w-12 h-12" />
-        </Link>
-
-        <nav className="flex gap-2">
+      <Link to="/home">
+        <BrandIcon className="w-12 h-12" />
+      </Link>
+      <div className="flex gap-4">
+        <nav className="flex gap-2 items-center">
           <Link to="/devices" className="nav-link">
             <DeviceIcon />
             Devices
@@ -40,7 +39,7 @@ const Navbar = () => {
       <Button
         style="dark"
         action={() => navigate("/sign-in")}
-        className="bg-line border border-line-2 text-text!"
+        className="bg-line border border-line-2 text-text! whitespace-nowrap"
       >
         Sign in
       </Button>

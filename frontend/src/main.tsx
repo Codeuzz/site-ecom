@@ -15,8 +15,12 @@ createRoot(document.getElementById("root")!).render(
     <BrowserRouter>
       <QueryClientProvider client={queryClient}>
         <Banner link="/products" text="Get unlimited access to all products" />
-        {/* <Navbar /> */}
-        <PhoneNav />
+        <div className="block lg:hidden">
+          <PhoneNav />
+        </div>
+        <div className="hidden lg:block">
+          <Navbar />
+        </div>
         <App />
       </QueryClientProvider>
     </BrowserRouter>

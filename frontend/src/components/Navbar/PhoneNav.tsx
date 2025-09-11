@@ -5,29 +5,39 @@ import LoginIcon from "@icons/login.svg?react";
 import BrandIcon from "@icons/s.svg?react";
 import Button from "../Button/Button";
 import { Link } from "react-router-dom";
+import { useState } from "react";
+import CubeIcon from "@icons/cube.svg?react";
+import ApparelIcon from "@icons/apparel.svg?react";
+import DeviceIcon from "@icons/device.svg?react";
+import CrossIcon from "@icons/cross.svg?react";
+import Search from "../Search/Search";
 
 const PhoneNav = () => {
+  const [isMenuOpen, setMenuOpen] = useState<boolean>(false);
+  const [isSearchOpen, setSearchOpen] = useState<boolean>(false);
   return (
-    <div className="navbar w-full flex justify-between items-center p-4">
+    <div className="navbar w-full flex justify-between items-center p-4 relative">
       <Link to="/home">
         <BrandIcon />
       </Link>
 
       <div className="flex gap-4">
+        {isSearchOpen && <Search />}
         <div className="flex gap-2">
           <Button
             className="p-2"
             style="transparent"
-            action={() => console.log("")}
+            action={() => setSearchOpen(!isSearchOpen)}
           >
             <SearchIcon />
           </Button>
+
           <Button
             className="p-2"
             style="transparent"
-            action={() => console.log("")}
+            action={() => setMenuOpen(!isMenuOpen)}
           >
-            <MenuIcon />
+            {isMenuOpen ? <CrossIcon /> : <MenuIcon />}
           </Button>
         </div>
         <Button
@@ -38,6 +48,36 @@ const PhoneNav = () => {
           <LoginIcon />
         </Button>
       </div>
+      {isMenuOpen && (
+        <div className="absolute top-full left-0 w-full navbar px-4 z-50">
+          <nav className="flex flex-col gap-2">
+            <Link
+              to="/devices"
+              className="nav-link"
+              onClick={() => setMenuOpen(false)}
+            >
+              <DeviceIcon />
+              Devices
+            </Link>
+            <Link
+              to="/apparels"
+              className="nav-link"
+              onClick={() => setMenuOpen(false)}
+            >
+              <ApparelIcon />
+              Apparels
+            </Link>
+            <Link
+              to="/products"
+              className="nav-link"
+              onClick={() => setMenuOpen(false)}
+            >
+              <CubeIcon />
+              Products
+            </Link>
+          </nav>
+        </div>
+      )}
     </div>
   );
 };

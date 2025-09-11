@@ -4,10 +4,6 @@ body {
   width: full;
   height: full;
   background-color: $desktop;
-
-  @media screen and (max-width: 550px) {
-    padding: 2rem;
-  }
 }
 
 h1 {
