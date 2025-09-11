@@ -5,6 +5,7 @@ import "./tailwind.css";
 import { BrowserRouter } from "react-router-dom";
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
 import Navbar from "./components/Navbar/Navbar.tsx";
+import PhoneNav from "./components/Navbar/PhoneNav.tsx";
 import Banner from "./components/Banner.tsx";
 
 const queryClient = new QueryClient();
@@ -14,7 +15,8 @@ createRoot(document.getElementById("root")!).render(
     <BrowserRouter>
       <QueryClientProvider client={queryClient}>
         <Banner link="/products" text="Get unlimited access to all products" />
-        <Navbar />
+        {/* <Navbar /> */}
+        <PhoneNav />
         <App />
       </QueryClientProvider>
     </BrowserRouter>

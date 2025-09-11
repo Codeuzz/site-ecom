@@ -13,6 +13,11 @@ button.button {
     border: 1px solid $line-2;
   }
 
+  &.btn-transparent {
+    background-color: transparent;
+    border: 1px solid $line-2;
+  }
+
   &:hover,
   &:focus {
     opacity: 80%;
