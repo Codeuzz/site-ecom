@@ -32,10 +32,13 @@ const Navbar = () => {
           </Link>
         </nav>
         <Search selected="all" />
-        <Button action={() => console.log("hello")}>Search</Button>
+        <Button style="white" action={() => console.log("hello")}>
+          Search
+        </Button>
       </div>
 
       <Button
+        style="dark"
         action={() => navigate("/sign-in")}
         className="bg-line border border-line-2 text-text!"
       >

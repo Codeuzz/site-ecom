@@ -25,7 +25,7 @@ const NotFound = () => {
           text="The page you are looking for is not available"
           textCentered={false}
         />
-        <Button className="py-4" action={() => navigate("/home")}>
+        <Button style="white" className="py-4" action={() => navigate("/home")}>
           Go Home
         </Button>
       </div>
