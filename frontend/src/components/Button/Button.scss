@@ -1,5 +1,25 @@
-button span {
+button.button {
   @include body-1;
-  color: $black-color;
   font-weight: 600;
+
+  &.btn-white {
+    color: $black-color;
+    background-color: $white-color;
+  }
+
+  &.btn-dark {
+    background-color: $line;
+    color: $text;
+    border: 1px solid $line-2;
+  }
+
+  &.btn-transparent {
+    background-color: transparent;
+    border: 1px solid $line-2;
+  }
+
+  &:hover,
+  &:focus {
+    opacity: 80%;
+  }
 }

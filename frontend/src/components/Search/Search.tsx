@@ -5,12 +5,14 @@ import CubeIcon from "@icons/cube.svg?react";
 import ApparelIcon from "@icons/apparel.svg?react";
 import DeviceIcon from "@icons/device.svg?react";
 import ClipboardIcon from "@icons/clipboard.svg?react";
+import { cn } from "@/utils/common";
 
 interface SearchProps {
-  selected: SearchSelectedType;
+  selected?: SearchSelectedType;
+  className?: string;
 }
 
-const Search = ({ selected }: SearchProps) => {
+const Search = ({ selected = "all", className }: SearchProps) => {
   const [currentSelect, setCurrentSelect] =
     useState<SearchSelectedType>(selected);
 
@@ -37,8 +39,8 @@ const Search = ({ selected }: SearchProps) => {
 
   const IconComponent = currentSelect ? icons[currentSelect] : null;
   return (
-    <div className="search w-full">
-      <div className="flex items-center ">
+    <div className="search w-full flex items-center">
+      <div className={cn(className, "flex items-center")}>
         {IconComponent && <IconComponent />}
         <select value={currentSelect} onChange={handleChange}>
           {(Object.keys(labels) as SearchSelectedType[]).map((key) => (

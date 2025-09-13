@@ -73,7 +73,7 @@ const ProductsPage = () => {
 
   console.log(images);
   return (
-    <div className="flex flex-col items-center gap-12">
+    <div className="flex flex-col items-center gap-12 p-12">
       <Header
         title="Products"
         text="Explore a variety of product mockups to showcase your designs in a professional and realistic way."
