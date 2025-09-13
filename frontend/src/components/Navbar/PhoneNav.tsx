@@ -43,13 +43,12 @@ const PhoneNav = () => {
             {isMenuOpen ? <CrossIcon /> : <MenuIcon />}
           </Button>
         </div>
-        <Button
-          className="p-2"
-          style="transparent"
-          action={() => console.log("")}
+        <Link
+          to="/login"
+          className="text-text-2 border border-line-2 rounded-lg p-2 hover:opacity-80"
         >
           <LoginIcon />
-        </Button>
+        </Link>
       </div>
       {isMenuOpen && (
         <div className="absolute top-full left-0 w-full navbar px-4 z-50">
