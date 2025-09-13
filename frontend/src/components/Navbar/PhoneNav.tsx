@@ -20,10 +20,13 @@ const PhoneNav = () => {
       <Link to="/home">
         <BrandIcon />
       </Link>
-
+      {isSearchOpen && (
+        <div className="absolute backdrop-blur-xl bg-primary/30 p-12 inset-x-0 top-3/2 z-10 rounded-3xl m-4">
+          <Search className="p-4" />
+        </div>
+      )}
       <div className="flex gap-4">
-        {isSearchOpen && <Search />}
-        <div className="flex gap-2">
+        <div className="flex gap-2 ">
           <Button
             className="p-2"
             style="transparent"

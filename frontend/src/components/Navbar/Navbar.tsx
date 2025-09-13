@@ -6,6 +6,8 @@ import BrandIcon from "@icons/s.svg?react";
 import CubeIcon from "@icons/cube.svg?react";
 import ApparelIcon from "@icons/apparel.svg?react";
 import DeviceIcon from "@icons/device.svg?react";
+import CartIcon from "@icons/cart.svg?react";
+
 import { useNavigate } from "react-router-dom";
 
 const Navbar = () => {
@@ -31,8 +33,12 @@ const Navbar = () => {
           </Link>
         </nav>
         <Search selected="all" />
-        <Button style="white" action={() => console.log("hello")}>
-          Search
+        <Button
+          style="white"
+          className="p-3"
+          action={() => console.log("open cart")}
+        >
+          <CartIcon />
         </Button>
       </div>
 
