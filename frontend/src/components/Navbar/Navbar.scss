@@ -11,9 +11,7 @@ div.navbar {
   box-sizing: border-box;
   border: 1px solid transparent;
 
-  &:hover,
-  &:focus {
-    background-color: $line;
-    border-color: $line-2;
+  &:hover {
+    color: $text;
   }
 }

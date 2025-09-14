@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import Button from "../Button/Button";
 import Search from "../Search/Search";
 import "./Navbar.scss";
@@ -9,28 +9,38 @@ import DeviceIcon from "@icons/device.svg?react";
 import CartIcon from "@icons/cart.svg?react";
 
 import { useNavigate } from "react-router-dom";
+import { cn } from "@/utils/common";
 
 const Navbar = () => {
   const navigate = useNavigate();
   return (
     <div className=" flex justify-between py-2.5 px-12 items-center gap-2 w-full navbar">
-      <Link to="/home">
+      <NavLink to="/home">
         <BrandIcon className="w-12 h-12" />
-      </Link>
+      </NavLink>
       <div className="flex gap-4">
         <nav className="flex gap-2 items-center">
-          <Link to="/devices" className="nav-link">
+          <NavLink
+            to="/devices"
+            className={({ isActive }) => cn(isActive && "bg-line", "nav-link")}
+          >
             <DeviceIcon />
             Devices
-          </Link>
-          <Link to="/apparels" className="nav-link">
+          </NavLink>
+          <NavLink
+            to="/apparels"
+            className={({ isActive }) => cn(isActive && "bg-line", "nav-link")}
+          >
             <ApparelIcon />
             Apparels
-          </Link>
-          <Link to="/products" className="nav-link">
+          </NavLink>
+          <NavLink
+            to="/products"
+            className={({ isActive }) => cn(isActive && "bg-line", "nav-link")}
+          >
             <CubeIcon />
             Products
-          </Link>
+          </NavLink>
         </nav>
         <Search selected="all" />
         <Button
