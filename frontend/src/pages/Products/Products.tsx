@@ -92,6 +92,7 @@ const ProductsPage = () => {
               <img
                 src={imagesMap[product.id]}
                 alt={product.name}
+                loading="lazy"
                 className="rounded-xl w-full h-full object-cover aspect-square flex-1 lg:h-[380px] lg:w-auto"
               />
               <div className="flex flex-col  gap-1">
