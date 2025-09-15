@@ -46,11 +46,11 @@ export const ordersModel = {
     }
   },
 
-  update: (id: string, userId?: string) => {
+  update: (id: string, guestKey?: string) => {
     try {
       return database
         .update(orders)
-        .set({ userId })
+        .set({ guestKey })
         .where(eq(orders.id, id))
         .returning({ id: orders.id });
     } catch (err: any) {

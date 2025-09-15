@@ -67,12 +67,12 @@ const ordersController = {
     try {
       logger.info("[PATCH] Attempting to update order");
       const { id } = request.params;
-      const { userId } = request.body;
+      const { guestKey } = request.body;
       if (!id) {
         return APIResponse(response, 400, "order ID is required");
       }
 
-      let order = await ordersModel.update(id, userId);
+      let order = await ordersModel.update(id, guestKey);
 
       logger.success("[PATCH] order updated successfully!");
       APIResponse(response, order, "OK", 200);

@@ -1,5 +1,11 @@
-import { numeric, pgEnum, pgTable, timestamp, uuid } from "drizzle-orm/pg-core";
-import { users } from "./users.ts";
+import {
+  numeric,
+  pgEnum,
+  pgTable,
+  text,
+  timestamp,
+  uuid,
+} from "drizzle-orm/pg-core";
 
 export const orderStatusEnum = pgEnum("order_status", [
   "pending",
@@ -11,8 +17,11 @@ export const orderStatusEnum = pgEnum("order_status", [
 
 export const orders = pgTable("orders", {
   id: uuid("id").defaultRandom().primaryKey(),
-  userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
+  guestKey: uuid("guest_key").notNull(),
   total: numeric("total").notNull(),
   status: orderStatusEnum("status").notNull().default("pending"),
+  shippingAddress: text("shipping_address").notNull(),
+  email: text("email").notNull(),
+  updatedAt: timestamp("updated_at").defaultNow(),
   created_at: timestamp("created_at").defaultNow(),
 });

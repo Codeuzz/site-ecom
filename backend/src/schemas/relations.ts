@@ -3,10 +3,9 @@ import { products } from "./products.ts";
 import { categories } from "./categories.ts";
 import { orders } from "./orders.ts";
 import { orderItems } from "./order_items.ts";
-import { users } from "./users.ts";
-import { cartItems } from "./cart_items.ts";
+// import { cartItems } from "./cart_items.ts";
 import { productImages } from "./product_images.ts";
-import { carts } from "./carts.ts";
+// import { carts } from "./carts.ts";
 
 export const productImageRelations = relations(productImages, ({ one }) => ({
   product: one(products, {
@@ -39,28 +38,28 @@ export const orderItemRelations = relations(orderItems, ({ one }) => ({
 }));
 
 export const orderRelations = relations(orders, ({ one, many }) => ({
-  userId: one(users, {
-    fields: [orders.userId],
-    references: [users.id],
-  }),
+  // userId: one(users, {
+  //   fields: [orders.userId],
+  //   references: [users.id],
+  // }),
   orderItems: many(orderItems),
 }));
 
-export const cartItemRelations = relations(cartItems, ({ one }) => ({
-  cart: one(carts, {
-    fields: [cartItems.cartId],
-    references: [carts.id],
-  }),
-  productId: one(products, {
-    fields: [cartItems.productId],
-    references: [products.id],
-  }),
-}));
+// export const cartItemRelations = relations(cartItems, ({ one }) => ({
+//   cart: one(carts, {
+//     fields: [cartItems.cartId],
+//     references: [carts.id],
+//   }),
+//   productId: one(products, {
+//     fields: [cartItems.productId],
+//     references: [products.id],
+//   }),
+// }));
 
-export const cartRelations = relations(carts, ({ one, many }) => ({
-  userId: one(users, {
-    fields: [carts.userId],
-    references: [users.id],
-  }),
-  cartItems: many(cartItems),
-}));
+// export const cartRelations = relations(carts, ({ one, many }) => ({
+//   userId: one(users, {
+//     fields: [carts.userId],
+//     references: [users.id],
+//   }),
+//   cartItems: many(cartItems),
+// }));
