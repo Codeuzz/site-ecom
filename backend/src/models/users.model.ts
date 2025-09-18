@@ -45,6 +45,7 @@ export const usersModel = {
           firstname: true,
           lastname: true,
           email: true,
+          password: true,
         },
       });
     } catch (err: any) {
