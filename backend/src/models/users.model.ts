@@ -28,6 +28,7 @@ export const usersModel = {
           firstname: true,
           lastname: true,
           email: true,
+          isAdmin: true,
         },
       });
     } catch (err: any) {
@@ -45,6 +46,7 @@ export const usersModel = {
           firstname: true,
           lastname: true,
           email: true,
+          password: true,
         },
       });
     } catch (err: any) {

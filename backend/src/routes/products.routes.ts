@@ -1,5 +1,7 @@
 import Router from "express";
 import productsController from "../controllers/products.controller.ts";
+import { isAuthenticated } from "../middlewares/isAuthenticated.ts";
+import { isAdmin } from "../middlewares/isAdmin.ts";
 
 const router = Router();
 
@@ -7,10 +9,10 @@ router.get("/", productsController.getAll);
 
 router.get("/:id", productsController.get);
 
-router.post("/", productsController.create);
+router.post("/", isAuthenticated, isAdmin, productsController.create);
 
-router.patch("/:id", productsController.update);
+router.patch("/:id", isAuthenticated, isAdmin, productsController.update);
 
-router.delete("/:id", productsController.delete);
+router.delete("/:id", isAuthenticated, isAdmin, productsController.delete);
 
 export default router;

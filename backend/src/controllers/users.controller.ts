@@ -2,7 +2,6 @@ import { Request, Response } from "express";
 import { APIResponse } from "../utils/response.js";
 import logger from "../utils/logger.js";
 import { usersModel } from "../models/users.model.ts";
-import { NewUser } from "../entities/User.ts";
 
 const usersController = {
   get: async (request: Request, response: Response) => {
@@ -47,20 +46,7 @@ const usersController = {
       APIResponse(response, null, "Error getting users", 500);
     }
   },
-  create: async (request: Request, response: Response) => {
-    try {
-      logger.info("[POST] Attempting to create user");
-      const user: NewUser = request.body;
 
-      let newUser = await usersModel.create(user);
-
-      logger.success("[POST] User created successfully!");
-      APIResponse(response, newUser, "OK", 201);
-    } catch (error: any) {
-      logger.error("Error creating user: " + error.message);
-      APIResponse(response, null, "Error creating user", 500);
-    }
-  },
   delete: async (request: Request, response: Response) => {
     try {
       logger.info("[DELETE] Attempting to delete user");
