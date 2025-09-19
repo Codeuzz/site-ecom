@@ -15,8 +15,8 @@ const { JWT_SECRET, NODE_ENV } = env;
 const authController = {
   login: async (request: Request, response: Response) => {
     try {
-      const { emailBody, password } = request.body;
-      const user = await usersModel.findByCredentials(emailBody);
+      const { email, password } = request.body;
+      const user = await usersModel.findByCredentials(email);
       if (!user) {
         return APIResponse(response, null, "Password or email incorrect", 400);
       }
@@ -43,6 +43,7 @@ const authController = {
   },
   register: async (request: Request, response: Response) => {
     try {
+      logger.info("[PATCH] Attempting to register user");
       const { firstname, lastname, email, password } =
         userRegisterValidation.parse(request.body);
 
@@ -69,7 +70,7 @@ const authController = {
       if (!newUser)
         return APIResponse(response, null, "Un problème est survenu", 500);
 
-      APIResponse(response, newUser.id, "Vous êtes inscrit", 200);
+      APIResponse(response, newUser.id, "You are now registered", 200);
     } catch (err: any) {
       logger.error(`Error signing up the user: ${err.message}`);
       if (err instanceof z.ZodError) {
