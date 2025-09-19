@@ -1,18 +1,23 @@
 import Router from "express";
 import usersController from "../controllers/users.controller.ts";
+import { isAuthenticated } from "../middlewares/isAuthenticated.ts";
+import { isAdmin } from "../middlewares/isAdmin.ts";
 
 const router = Router();
 
-router.get("/", usersController.getAll);
+router.get("/", isAuthenticated, isAdmin, usersController.getAll);
 
-router.get("/:id", usersController.get);
+router.get("/:id", isAuthenticated, isAdmin, usersController.get);
 
-router.get("/by-email/:email", usersController.getByCredentials);
+router.get(
+  "/by-email/:email",
+  isAuthenticated,
+  isAdmin,
+  usersController.getByCredentials
+);
 
-router.post("/", usersController.create);
+router.patch("/:id", isAuthenticated, isAdmin, usersController.update);
 
-router.patch("/:id", usersController.update);
-
-router.delete("/:id", usersController.delete);
+router.delete("/:id", isAuthenticated, isAdmin, usersController.delete);
 
 export default router;

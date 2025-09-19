@@ -43,7 +43,7 @@ const authController = {
   },
   register: async (request: Request, response: Response) => {
     try {
-      logger.info("[PATCH] Attempting to register user");
+      logger.info("[POST] Attempting to register user");
       const { firstname, lastname, email, password } =
         userRegisterValidation.parse(request.body);
 

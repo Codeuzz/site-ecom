@@ -9,6 +9,6 @@ router.post("/login", authController.login);
 
 router.post("/register", isAuthenticated, isAdmin, authController.register);
 
-router.get("/logout", authController.logout);
+router.get("/logout", isAuthenticated, authController.logout);
 
 export default router;
