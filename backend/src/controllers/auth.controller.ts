@@ -35,6 +35,7 @@ const authController = {
         sameSite: "strict", // protection CSRF
         secure: NODE_ENV === "production", // in prod only send cookie in https
       });
+      logger.success("Successfully logged in!");
       APIResponse(response, null, "You are now logged in", 200);
     } catch (err: any) {
       logger.error(`Error logging in: ${err.message}`);
@@ -42,8 +43,9 @@ const authController = {
     }
   },
   register: async (request: Request, response: Response) => {
+    logger.info("[POST] Attempting to register user");
+
     try {
-      logger.info("[POST] Attempting to register user");
       const { firstname, lastname, email, password } =
         userRegisterValidation.parse(request.body);
 
@@ -70,6 +72,7 @@ const authController = {
       if (!newUser)
         return APIResponse(response, null, "Un problème est survenu", 500);
 
+      logger.success("User was registered");
       APIResponse(response, newUser.id, "You are now registered", 200);
     } catch (err: any) {
       logger.error(`Error signing up the user: ${err.message}`);
@@ -81,6 +84,7 @@ const authController = {
   },
   logout: async (request: Request, response: Response) => {
     response.clearCookie("accessToken");
+    logger.success("Successfully logged out!");
     APIResponse(response, null, "You are now logged out", 200);
   },
 };
