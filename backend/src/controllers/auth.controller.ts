@@ -18,12 +18,12 @@ const authController = {
       const { email, password } = request.body;
       const user = await usersModel.findByCredentials(email);
       if (!user) {
-        return APIResponse(response, null, "Password or email incorrect", 400);
+        return APIResponse(response, null, "Password or email incorrect", 401);
       }
 
       const validPassword = await verifyPassword(user.password, password);
       if (!validPassword)
-        return APIResponse(response, null, "Password or email incorrect", 400);
+        return APIResponse(response, null, "Password or email incorrect", 401);
 
       // generate jwt
       const accessToken = jwt.sign({ id: user.id }, JWT_SECRET, {

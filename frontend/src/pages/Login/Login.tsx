@@ -12,13 +12,15 @@ import FieldErrorMessage from "@/components/FieldErrorMessage";
 
 const LoginPage = () => {
   const [showPassword, setShowPassword] = useState<boolean>(false);
+  const [serverError, setServerError] = useState<string | null>(null);
 
   const mutation = useMutation({
     mutationFn: (data: LoginFormType) =>
       api.post("/auth/login", data, { withCredentials: true }),
   });
 
-  const { mutate, isPending } = mutation;
+  const { mutate, isPending, error } = mutation;
+  console.log("ici:", error);
 
   const {
     register,
@@ -32,9 +34,11 @@ const LoginPage = () => {
     mutate(data, {
       onSuccess: (res) => {
         console.log("Logged in!", res.data);
+        setServerError(null);
       },
-      onError: (err) => {
-        console.error(err);
+      onError: (err: any) => {
+        console.log("iciiii:", err.response?.data.message);
+        setServerError(err.response.data.message);
       },
     });
   };
@@ -47,7 +51,8 @@ const LoginPage = () => {
         className="flex flex-col justify-center gap-4 w-full"
       >
         <div className="flex flex-col">
-          <FieldErrorMessage error={errors.email} />
+          <FieldErrorMessage error={serverError} />
+
           <input
             type="text"
             placeholder="Email"
@@ -86,7 +91,7 @@ const LoginPage = () => {
 
         <button
           type="submit"
-          className="py-4 text-text bg-primary rounded-xl"
+          className="py-2 text-text bg-primary rounded-xl"
           disabled={isPending}
         >
           Submit
