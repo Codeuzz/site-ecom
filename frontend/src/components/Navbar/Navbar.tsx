@@ -9,6 +9,7 @@ import DeviceIcon from "@icons/device.svg?react";
 import CartIcon from "@icons/cart.svg?react";
 import { useAuth } from "@hooks/useAuth";
 import { useLogout } from "@hooks/useLogout";
+import UserIcon from "@icons/user.svg?react";
 
 import { useNavigate } from "react-router-dom";
 import { cn } from "@/utils/common";
@@ -48,6 +49,20 @@ const Navbar = () => {
           </NavLink>
         </nav>
         <Search selected="all" />
+      </div>
+
+      {user ? (
+        <Button
+          style="white"
+          disabled={isLoading || logoutMutation.isPending}
+          className="p-3"
+          action={() => {
+            user ? logoutMutation.mutate() : navigate("/sign-in");
+          }}
+        >
+          <UserIcon className="w-6 h-6" />
+        </Button>
+      ) : (
         <Button
           style="white"
           className="p-3"
@@ -55,18 +70,7 @@ const Navbar = () => {
         >
           <CartIcon />
         </Button>
-      </div>
-
-      <Button
-        style="dark"
-        disabled={isLoading || logoutMutation.isPending}
-        action={() => {
-          user ? logoutMutation.mutate() : navigate("/sign-in");
-        }}
-        className="bg-line border border-line-2 text-text! whitespace-nowrap"
-      >
-        {user ? "Sign out" : "Sign in"}
-      </Button>
+      )}
     </div>
   );
 };
