@@ -30,21 +30,21 @@ const Navbar = () => {
             className={({ isActive }) => cn(isActive && "bg-line", "nav-link")}
           >
             <DeviceIcon />
-            Devices
+            <span>Devices</span>
           </NavLink>
           <NavLink
             to="/apparels"
             className={({ isActive }) => cn(isActive && "bg-line", "nav-link")}
           >
             <ApparelIcon />
-            Apparels
+            <span>Apparels</span>
           </NavLink>
           <NavLink
             to="/products"
             className={({ isActive }) => cn(isActive && "bg-line", "nav-link")}
           >
             <CubeIcon />
-            Products
+            <span>Products</span>
           </NavLink>
         </nav>
         <Search selected="all" />
