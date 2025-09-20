@@ -4,17 +4,24 @@ import SearchIcon from "@icons/search.svg?react";
 import LoginIcon from "@icons/login.svg?react";
 import BrandIcon from "@icons/s.svg?react";
 import Button from "../Button/Button";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import CubeIcon from "@icons/cube.svg?react";
 import ApparelIcon from "@icons/apparel.svg?react";
 import DeviceIcon from "@icons/device.svg?react";
 import CrossIcon from "@icons/cross.svg?react";
 import Search from "../Search/Search";
+import LogoutIcon from "@icons/login-2.svg?react";
+import { useAuth } from "@/hooks/useAuth";
+import { useLogout } from "@/hooks/useLogout";
 
 const PhoneNav = () => {
   const [isMenuOpen, setMenuOpen] = useState<boolean>(false);
   const [isSearchOpen, setSearchOpen] = useState<boolean>(false);
+  const { data: user, isLoading } = useAuth();
+  const logoutMutation = useLogout();
+  const navigate = useNavigate();
+
   return (
     <div className="navbar w-full flex justify-between items-center p-4 relative">
       <Link to="/home">
@@ -43,12 +50,15 @@ const PhoneNav = () => {
             {isMenuOpen ? <CrossIcon /> : <MenuIcon />}
           </Button>
         </div>
-        <Link
-          to="/login"
-          className="text-text-2 border border-line-2 rounded-lg p-2 hover:opacity-80"
+        <Button
+          style="transparent"
+          disabled={isLoading || logoutMutation.isPending}
+          action={() => {
+            user ? logoutMutation.mutate() : navigate("/sign-in");
+          }}
         >
-          <LoginIcon />
-        </Link>
+          {user ? <LogoutIcon /> : <LoginIcon />}
+        </Button>
       </div>
       {isMenuOpen && (
         <div className="absolute top-full left-0 w-full navbar px-4 z-50">
