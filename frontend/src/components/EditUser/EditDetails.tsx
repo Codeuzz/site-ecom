@@ -57,7 +57,7 @@ const EditDetails = ({ user }: EditDetailsProps) => {
           <input
             type="text"
             placeholder="Email"
-            className="border border-line p-3.5 rounded-lg placeholder-text-2 text-sm"
+            className="border border-line p-3.5 rounded-lg placeholder-text-2 text-sm bg-primary-bg"
             {...register("email")}
           />
         </div>
@@ -68,7 +68,7 @@ const EditDetails = ({ user }: EditDetailsProps) => {
           <input
             type="text"
             placeholder="First Name"
-            className="border border-line p-3.5 rounded-lg placeholder-text-2 text-sm"
+            className="border border-line p-3.5 rounded-lg placeholder-text-2 text-sm bg-primary-bg"
             {...register("firstname")}
           />
         </div>
@@ -79,14 +79,14 @@ const EditDetails = ({ user }: EditDetailsProps) => {
           <input
             type="text"
             placeholder="Last Name"
-            className="border border-line p-3.5 rounded-lg placeholder-text-2 text-sm"
+            className="border border-line p-3.5 rounded-lg placeholder-text-2 text-sm bg-primary-bg"
             {...register("lastname")}
           />
         </div>
 
         <button
           type="submit"
-          className="py-2 text-text bg-primary rounded-xl"
+          className="py-2 text-text bg-primary rounded-lg"
           disabled={isPending}
         >
           Submit
