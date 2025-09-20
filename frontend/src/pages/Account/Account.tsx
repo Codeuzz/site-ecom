@@ -3,11 +3,23 @@ import UserIcon from "@icons/user.svg?react";
 import { useLogout } from "@/hooks/useLogout";
 import { useNavigate } from "react-router-dom";
 import EditDetails from "@/components/EditUser/EditDetails";
+import { useQuery } from "@tanstack/react-query";
+import api from "@/api/axios";
+import { useAuth } from "@/hooks/useAuth";
 
 const AccountPage = () => {
   const logoutMutation = useLogout();
   const navigate = useNavigate();
+  const { data: userRes } = useAuth();
 
+  const { data: user } = useQuery({
+    queryKey: ["user", userRes],
+    queryFn: () =>
+      api
+        .get(`/users/${userRes.id}`, { withCredentials: true })
+        .then((res) => res.data.data),
+    enabled: !!userRes?.id,
+  });
   const logOut = () => {
     logoutMutation.mutate();
     navigate("/sign-in");
@@ -19,8 +31,8 @@ const AccountPage = () => {
           <div className="border-2 border-primary text-primary p-2 rounded-full">
             <UserIcon />
           </div>
-          <span className="text-white font-semibold ">Firstname</span>
-          <span className="text-text-2 text-sm">email</span>
+          <span className="text-white font-semibold ">{user.firstname}</span>
+          <span className="text-text-2 text-sm">{user.email}</span>
         </div>
         <div className="flex flex-col gap-2 w-full sm:w-fit">
           <Button style="white" action={() => navigate("/store-management")}>
