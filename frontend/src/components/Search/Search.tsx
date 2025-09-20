@@ -52,7 +52,7 @@ const Search = ({ selected = "all", className }: SearchProps) => {
       </div>
       <input
         type="text"
-        className="py-4 sm:py-1 text-center"
+        className="py-4 sm:py-1 text-center sm:text-left sm:border-0 border-b border-b-primary "
         placeholder={`Search ${labels[currentSelect]}`}
       />{" "}
     </div>
