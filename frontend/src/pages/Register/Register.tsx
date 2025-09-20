@@ -1,10 +1,10 @@
 import { useState } from "react";
 import EyeIcon from "@icons/eye.svg?react";
 import EyeOffIcon from "@icons/eye-off.svg?react";
-import { loginSchema } from "@/schemas/login-schema";
+import { registerSchema } from "@/schemas/register-schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import type { LoginFormType } from "@/types/login-form-types";
+import type { RegisterFormType } from "@/types/register-form-types";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import api from "@/api/axios";
 import FieldErrorMessage from "@/components/FieldErrorMessage";
@@ -17,8 +17,8 @@ const RegisterPage = () => {
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
-    mutationFn: (data: LoginFormType) =>
-      api.post("/auth/login", data, { withCredentials: true }),
+    mutationFn: (data: RegisterFormType) =>
+      api.post("/auth/register", data, { withCredentials: true }),
   });
 
   const { mutate, isPending } = mutation;
@@ -27,11 +27,11 @@ const RegisterPage = () => {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<LoginFormType>({
-    resolver: zodResolver(loginSchema),
+  } = useForm<RegisterFormType>({
+    resolver: zodResolver(registerSchema),
   });
 
-  const onSubmit = (data: LoginFormType) => {
+  const onSubmit = (data: RegisterFormType) => {
     mutate(data, {
       onSuccess: (res) => {
         console.log("Logged in!", res.data);
@@ -50,14 +50,14 @@ const RegisterPage = () => {
       <h2>Create a new account</h2>
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="flex flex-col gap-4 w-full h-full text-text-2"
+        className="flex flex-col gap-4 w-full text-text-2"
       >
         <input
           type="text"
           placeholder="First name"
           autoComplete="given-name"
           className="border border-line p-3.5 rounded-lg placeholder-text-2 text-sm"
-          //  {...register("firstname")}
+          {...register("firstname")}
         />
 
         <input
@@ -65,7 +65,7 @@ const RegisterPage = () => {
           placeholder="Last name"
           autoComplete="family-name"
           className="border border-line p-3.5 rounded-lg placeholder-text-2 text-sm"
-          // {...register("lastname")}
+          {...register("lastname")}
         />
 
         <FieldErrorMessage error={serverError} />
