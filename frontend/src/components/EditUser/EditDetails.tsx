@@ -6,11 +6,14 @@ import { editDetailsSchema } from "@schemas/edit-details-schema";
 import { useMutation } from "@tanstack/react-query";
 import api from "@/api/axios";
 import FieldErrorMessage from "@/components/FieldErrorMessage";
-import { useAuth } from "@/hooks/useAuth";
+import type { UserType } from "@/types/Types";
 
-const EditDetails = () => {
+interface EditDetailsProps {
+  user: UserType;
+}
+
+const EditDetails = ({ user }: EditDetailsProps) => {
   const [serverError, setServerError] = useState<string | null>(null);
-  const { data: user } = useAuth();
 
   const mutation = useMutation({
     mutationFn: (data: EditDetailsFormType) =>

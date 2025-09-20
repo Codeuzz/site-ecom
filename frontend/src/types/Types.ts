@@ -21,3 +21,10 @@ export type FilterSelectedType =
   | "popular"
   | "high-to-low"
   | "low-to-high";
+
+export type UserType = {
+  id: string;
+  firstname: string;
+  lastname: string;
+  email: string;
+};
