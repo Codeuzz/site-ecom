@@ -6,21 +6,23 @@ import { loginSchema } from "@/schemas/login-schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import type { LoginFormType } from "@/types/login-form-types";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import api from "@/api/axios";
 import FieldErrorMessage from "@/components/FieldErrorMessage";
+import { useNavigate } from "react-router-dom";
 
 const LoginPage = () => {
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   const mutation = useMutation({
     mutationFn: (data: LoginFormType) =>
       api.post("/auth/login", data, { withCredentials: true }),
   });
 
-  const { mutate, isPending, error } = mutation;
-  console.log("ici:", error);
+  const { mutate, isPending } = mutation;
 
   const {
     register,
@@ -35,9 +37,10 @@ const LoginPage = () => {
       onSuccess: (res) => {
         console.log("Logged in!", res.data);
         setServerError(null);
+        queryClient.invalidateQueries({ queryKey: ["auth"] });
+        navigate("/home");
       },
       onError: (err: any) => {
-        console.log("iciiii:", err.response?.data.message);
         setServerError(err.response.data.message);
       },
     });
@@ -58,7 +61,6 @@ const LoginPage = () => {
             placeholder="Email"
             className="border border-line px-4 py-2 rounded-lg"
             {...register("email")}
-            onChange={(e) => console.log(e.target.value)}
           />
         </div>
 
