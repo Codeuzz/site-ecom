@@ -36,7 +36,7 @@ const PhoneNav = () => {
         <div className="flex gap-2 ">
           <Button
             className="p-2"
-            style="transparent"
+            style={isSearchOpen ? "white" : "transparent"}
             action={() => setSearchOpen(!isSearchOpen)}
           >
             <SearchIcon />
