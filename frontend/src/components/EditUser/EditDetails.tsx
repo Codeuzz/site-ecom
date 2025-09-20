@@ -1,0 +1,96 @@
+import { useState } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import type { EditDetailsFormType } from "@customTypes/edit-details-form-types";
+import { editDetailsSchema } from "@schemas/edit-details-schema";
+import { useMutation } from "@tanstack/react-query";
+import api from "@/api/axios";
+import FieldErrorMessage from "@/components/FieldErrorMessage";
+import { useAuth } from "@/hooks/useAuth";
+
+const EditDetails = () => {
+  const [serverError, setServerError] = useState<string | null>(null);
+  const { data: user } = useAuth();
+
+  const mutation = useMutation({
+    mutationFn: (data: EditDetailsFormType) =>
+      api.patch(`/users/${user.id}`, data, { withCredentials: true }),
+  });
+
+  const { mutate, isPending } = mutation;
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<EditDetailsFormType>({
+    resolver: zodResolver(editDetailsSchema),
+  });
+
+  const onSubmit = (data: EditDetailsFormType) => {
+    mutate(data, {
+      onSuccess: (res) => {
+        console.log("User was modified", res.data);
+        setServerError(null);
+        reset();
+      },
+      onError: (err: any) => {
+        setServerError(err.response.data.message);
+      },
+    });
+  };
+
+  return (
+    <div className="p-2 flex flex-col gap-8 max-w-[500px] sm:w-[500px] items-start justify-between justify-self-center">
+      <h3>Edit your Details</h3>
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="flex flex-col gap-4 w-full text-text-2"
+      >
+        <div className="flex flex-col">
+          <FieldErrorMessage error={serverError} />
+
+          <input
+            type="text"
+            placeholder="Email"
+            className="border border-line p-3.5 rounded-lg placeholder-text-2 text-sm"
+            {...register("email")}
+          />
+        </div>
+
+        <div className="flex flex-col">
+          <FieldErrorMessage error={errors.firstname} />
+
+          <input
+            type="text"
+            placeholder="First Name"
+            className="border border-line p-3.5 rounded-lg placeholder-text-2 text-sm"
+            {...register("firstname")}
+          />
+        </div>
+
+        <div className="flex flex-col">
+          <FieldErrorMessage error={errors.lastname} />
+
+          <input
+            type="text"
+            placeholder="Last Name"
+            className="border border-line p-3.5 rounded-lg placeholder-text-2 text-sm"
+            {...register("lastname")}
+          />
+        </div>
+
+        <button
+          type="submit"
+          className="py-2 text-text bg-primary rounded-xl"
+          disabled={isPending}
+        >
+          Submit
+        </button>
+      </form>
+    </div>
+  );
+};
+
+export default EditDetails;

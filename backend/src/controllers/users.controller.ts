@@ -72,6 +72,20 @@ const usersController = {
         return APIResponse(response, 400, "User ID is required");
       }
 
+      if (data.email) {
+        const emailAlreadyExists = await usersModel.findByCredentials(
+          data.email
+        );
+        if (emailAlreadyExists && emailAlreadyExists.id !== id) {
+          return APIResponse(
+            response,
+            null,
+            "This email is already taken",
+            400
+          );
+        }
+      }
+
       let user = await usersModel.update(id, data);
 
       logger.success("[PATCH] User updated successfully!");
