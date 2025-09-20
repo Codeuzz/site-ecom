@@ -47,7 +47,7 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="bg-primary-bg p-8 flex flex-col gap-8 w-[500px] mt-8 items-center justify-between justify-self-center border border-line rounded-lg">
+    <div className="bg-primary-bg p-8 flex flex-col gap-8 max-w-[500px] sm:w-[500px] mt-8 items-center justify-between justify-self-center border border-line rounded-lg">
       <h2>Sign in</h2>
       <form
         onSubmit={handleSubmit(onSubmit)}
