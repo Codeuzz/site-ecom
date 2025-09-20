@@ -56,9 +56,7 @@ const Navbar = () => {
           style="white"
           disabled={isLoading || logoutMutation.isPending}
           className="p-3"
-          action={() => {
-            user ? logoutMutation.mutate() : navigate("/sign-in");
-          }}
+          action={() => navigate("/account")}
         >
           <UserIcon className="w-6 h-6" />
         </Button>

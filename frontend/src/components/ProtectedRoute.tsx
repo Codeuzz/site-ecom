@@ -1,5 +1,5 @@
 import { useAuth } from "@/hooks/useAuth";
-import NotFound from "./NotFound/NotFound";
+import NotFound from "../pages/NotFound/NotFound";
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
@@ -8,7 +8,7 @@ interface ProtectedRouteProps {
 export function ProtectedRoute({ children }: ProtectedRouteProps) {
   const { data: user, isLoading } = useAuth();
 
-  if (isLoading) return <h3>Loading...</h3>;
+  if (isLoading) return;
   if (!user) return <NotFound />;
 
   return <>{children}</>;
