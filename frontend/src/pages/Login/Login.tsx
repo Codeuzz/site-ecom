@@ -47,11 +47,11 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="bg-primary-bg p-8 flex flex-col items-center gap-8 w-72 md:w-1/3 my-8 justify-self-center border border-line rounded-lg">
+    <div className="bg-primary-bg p-8 flex flex-col gap-8 w-[500px] mt-8 items-center justify-between justify-self-center border border-line rounded-lg">
       <h2>Sign in</h2>
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="login flex flex-col justify-center gap-4 w-full"
+        className="flex flex-col gap-4 w-full text-text-2"
       >
         <div className="flex flex-col">
           <FieldErrorMessage error={serverError} />
@@ -59,7 +59,7 @@ const LoginPage = () => {
           <input
             type="text"
             placeholder="Email"
-            className="border border-line px-4 py-2 rounded-lg"
+            className="border border-line p-3.5 rounded-lg placeholder-text-2 text-sm"
             {...register("email")}
           />
         </div>
@@ -67,23 +67,23 @@ const LoginPage = () => {
         <div className="flex flex-col">
           <FieldErrorMessage error={errors.password} />
 
-          <div className="border border-line rounded-lg relative ">
+          <div className="border border-line rounded-lg relative">
             <input
               type={showPassword ? "text" : "password"}
               placeholder="Password"
-              className="w-full px-4 py-2"
+              className="w-full p-3.5 placeholder-text-2 text-sm"
               {...register("password")}
             />
 
             {showPassword ? (
               <EyeOffIcon
-                className="absolute right-2 top-2 cursor-pointer text-text-2"
+                className="absolute right-2 top-3 cursor-pointer text-text-2"
                 onClick={() => setShowPassword(false)}
                 aria-label="Hide password"
               />
             ) : (
               <EyeIcon
-                className="absolute right-2 top-2 cursor-pointer text-text-2"
+                className="absolute right-2 top-3 cursor-pointer text-text-2"
                 onClick={() => setShowPassword(true)}
                 aria-label="Show password"
               />

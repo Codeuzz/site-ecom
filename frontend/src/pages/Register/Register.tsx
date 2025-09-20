@@ -79,7 +79,7 @@ const RegisterPage = () => {
 
         <div className="flex flex-col">
           <FieldErrorMessage error={errors.password} />
-          <div className="border border-line rounded-lg relative ">
+          <div className="border border-line rounded-lg relative">
             <input
               type={showPassword ? "text" : "password"}
               placeholder="Password"
@@ -90,13 +90,13 @@ const RegisterPage = () => {
 
             {showPassword ? (
               <EyeOffIcon
-                className="absolute right-2 top-2 cursor-pointer text-text-2"
+                className="absolute right-2 top-3 cursor-pointer text-text-2"
                 onClick={() => setShowPassword(false)}
                 aria-label="Hide password"
               />
             ) : (
               <EyeIcon
-                className="absolute right-2 top-2 cursor-pointer text-text-2"
+                className="absolute right-2 top-3 cursor-pointer text-text-2"
                 onClick={() => setShowPassword(true)}
                 aria-label="Show password"
               />
