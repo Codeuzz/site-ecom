@@ -4,11 +4,19 @@ import "./App.scss";
 import NotFound from "./pages/NotFound/NotFound.tsx";
 import LoginPage from "./pages/Login/Login.tsx";
 import RegisterPage from "./pages/Register/Register.tsx";
+import { ProtectedRoute } from "./pages/ProtectedRoute.tsx";
 
 function App() {
   return (
     <Routes>
-      <Route path="/register" element={<RegisterPage />}></Route>
+      <Route
+        path="/register"
+        element={
+          <ProtectedRoute>
+            <RegisterPage />
+          </ProtectedRoute>
+        }
+      ></Route>
       <Route path="/sign-in" element={<LoginPage />}></Route>
       <Route path="/products" element={<ProductsPage />}></Route>
       <Route path="/*" element={<NotFound />}></Route>
