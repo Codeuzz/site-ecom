@@ -11,9 +11,6 @@ router.post("/register", isAuthenticated, isAdmin, authController.register);
 
 router.get("/logout", isAuthenticated, authController.logout);
 
-router.get("/me", isAuthenticated, (req, res) => {
-  console.log("YOU ARE AUTHENTICATED");
-  res.json({ user: res.locals.user });
-});
+router.get("/me", isAuthenticated, authController.checkAuth);
 
 export default router;
