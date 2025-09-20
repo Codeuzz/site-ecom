@@ -7,12 +7,20 @@ interface ButtonProps {
   children: ReactNode;
   className?: string;
   style: "white" | "dark" | "transparent";
+  disabled?: boolean;
 }
 
-const Button = ({ children, action, className, style }: ButtonProps) => {
+const Button = ({
+  children,
+  action,
+  className,
+  style,
+  disabled = false,
+}: ButtonProps) => {
   return (
     <button
       className={cn(`rounded-lg px-4 py-2 button btn-${style}`, className)}
+      disabled={disabled}
       onClick={action}
     >
       <span>{children}</span>

@@ -39,7 +39,7 @@ const Search = ({ selected = "all", className }: SearchProps) => {
 
   const IconComponent = currentSelect ? icons[currentSelect] : null;
   return (
-    <div className="search w-full flex items-center">
+    <div className="search w-full flex-col-reverse sm:flex-row items-center">
       <div className={cn(className, "flex items-center")}>
         {IconComponent && <IconComponent />}
         <select value={currentSelect} onChange={handleChange}>
@@ -50,7 +50,11 @@ const Search = ({ selected = "all", className }: SearchProps) => {
           ))}
         </select>
       </div>
-      <input type="text" placeholder={`Search ${labels[currentSelect]}`} />{" "}
+      <input
+        type="text"
+        className="py-4 sm:py-1 text-center"
+        placeholder={`Search ${labels[currentSelect]}`}
+      />{" "}
     </div>
   );
 };

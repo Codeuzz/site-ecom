@@ -6,21 +6,23 @@ import { loginSchema } from "@/schemas/login-schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import type { LoginFormType } from "@/types/login-form-types";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import api from "@/api/axios";
 import FieldErrorMessage from "@/components/FieldErrorMessage";
+import { useNavigate } from "react-router-dom";
 
 const LoginPage = () => {
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   const mutation = useMutation({
     mutationFn: (data: LoginFormType) =>
       api.post("/auth/login", data, { withCredentials: true }),
   });
 
-  const { mutate, isPending, error } = mutation;
-  console.log("ici:", error);
+  const { mutate, isPending } = mutation;
 
   const {
     register,
@@ -35,20 +37,21 @@ const LoginPage = () => {
       onSuccess: (res) => {
         console.log("Logged in!", res.data);
         setServerError(null);
+        queryClient.invalidateQueries({ queryKey: ["auth"] });
+        navigate("/home");
       },
       onError: (err: any) => {
-        console.log("iciiii:", err.response?.data.message);
         setServerError(err.response.data.message);
       },
     });
   };
 
   return (
-    <div className="bg-primary-bg p-8 flex flex-col items-center gap-8 w-72 md:w-1/3 my-8 justify-self-center border border-line rounded-lg">
+    <div className="bg-primary-bg p-8 flex flex-col gap-8 max-w-[500px] sm:w-[500px] mt-8 items-center justify-between justify-self-center border border-line rounded-lg">
       <h2>Sign in</h2>
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="flex flex-col justify-center gap-4 w-full"
+        className="flex flex-col gap-4 w-full text-text-2"
       >
         <div className="flex flex-col">
           <FieldErrorMessage error={serverError} />
@@ -56,32 +59,31 @@ const LoginPage = () => {
           <input
             type="text"
             placeholder="Email"
-            className="border border-line px-4 py-2 rounded-lg"
+            className="border border-line p-3.5 rounded-lg placeholder-text-2 text-sm"
             {...register("email")}
-            onChange={(e) => console.log(e.target.value)}
           />
         </div>
 
         <div className="flex flex-col">
           <FieldErrorMessage error={errors.password} />
 
-          <div className="border border-line rounded-lg relative ">
+          <div className="border border-line rounded-lg relative">
             <input
               type={showPassword ? "text" : "password"}
               placeholder="Password"
-              className="w-full px-4 py-2"
+              className="w-full p-3.5 placeholder-text-2 text-sm"
               {...register("password")}
             />
 
             {showPassword ? (
               <EyeOffIcon
-                className="absolute right-2 top-2 cursor-pointer text-text-2"
+                className="absolute right-2 top-3 cursor-pointer text-text-2"
                 onClick={() => setShowPassword(false)}
                 aria-label="Hide password"
               />
             ) : (
               <EyeIcon
-                className="absolute right-2 top-2 cursor-pointer text-text-2"
+                className="absolute right-2 top-3 cursor-pointer text-text-2"
                 onClick={() => setShowPassword(true)}
                 aria-label="Show password"
               />

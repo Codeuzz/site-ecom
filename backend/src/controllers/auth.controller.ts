@@ -87,6 +87,14 @@ const authController = {
     logger.success("Successfully logged out!");
     APIResponse(response, null, "You are now logged out", 200);
   },
+
+  checkAuth: async (request: Request, response: Response) => {
+    try {
+      response.json({ user: response.locals.user });
+    } catch (err: any) {
+      APIResponse(response, null, "User is not signed in", 401);
+    }
+  },
 };
 
 export default authController;
