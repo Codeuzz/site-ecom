@@ -51,7 +51,7 @@ const LoginPage = () => {
       <h2>Sign in</h2>
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="flex flex-col justify-center gap-4 w-full"
+        className="login flex flex-col justify-center gap-4 w-full"
       >
         <div className="flex flex-col">
           <FieldErrorMessage error={serverError} />
