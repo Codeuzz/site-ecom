@@ -14,7 +14,8 @@
       "@pages/*": ["src/pages/*"],
       "@customTypes/*": ["src/types/*"],
       "@utils/*": ["src/utils/*"],
-      "@hooks/*": ["src/hooks/*"]
+      "@hooks/*": ["src/hooks/*"],
+      "@schemas/*": ["src/schemas/*"]
     },
 
     /* Bundler mode */

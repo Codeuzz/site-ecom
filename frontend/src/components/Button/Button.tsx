@@ -6,7 +6,7 @@ interface ButtonProps {
   action: () => void;
   children: ReactNode;
   className?: string;
-  style: "white" | "dark" | "transparent";
+  style: "white" | "dark" | "transparent" | "purple";
   disabled?: boolean;
 }
 

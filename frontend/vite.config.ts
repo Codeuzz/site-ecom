@@ -16,6 +16,7 @@ export default defineConfig({
       "@customTypes": path.resolve(__dirname, "./src/types"),
       "@utils": path.resolve(__dirname, "./src/utils"),
       "@hooks": path.resolve(__dirname, "./src/hooks"),
+      "@schemas": path.resolve(__dirname, "./src/schemas"),
     },
   },
   css: {

@@ -38,7 +38,7 @@ const LoginPage = () => {
         console.log("Logged in!", res.data);
         setServerError(null);
         queryClient.invalidateQueries({ queryKey: ["auth"] });
-        navigate("/home");
+        navigate("/account");
       },
       onError: (err: any) => {
         setServerError(err.response.data.message);

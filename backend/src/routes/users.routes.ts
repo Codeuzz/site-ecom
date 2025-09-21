@@ -18,6 +18,13 @@ router.get(
 
 router.patch("/:id", isAuthenticated, isAdmin, usersController.update);
 
+router.patch(
+  "/password/:id",
+  isAuthenticated,
+  isAdmin,
+  usersController.updatePassword
+);
+
 router.delete("/:id", isAuthenticated, isAdmin, usersController.delete);
 
 export default router;
