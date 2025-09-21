@@ -7,6 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import api from "@/api/axios";
 import { useAuth } from "@/hooks/useAuth";
 import type { UserType } from "@/types/Types";
+import EditPassword from "@/components/EditUser/EditPassword";
 
 const AccountPage = () => {
   const logoutMutation = useLogout();
@@ -48,6 +49,7 @@ const AccountPage = () => {
       </div>
 
       <EditDetails user={user} />
+      <EditPassword user={user} />
     </div>
   );
 };
