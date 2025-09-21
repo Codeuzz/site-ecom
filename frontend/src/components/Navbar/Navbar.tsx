@@ -12,16 +12,12 @@ import { useLogout } from "@hooks/useLogout";
 import UserIcon from "@icons/user.svg?react";
 import { cn } from "@/utils/common";
 import { useCategoryContext } from "@/context/CategoryContext";
-import { useEffect } from "react";
 
 const Navbar = () => {
   const navigate = useNavigate();
   const { data: user, isLoading } = useAuth();
   const logoutMutation = useLogout();
-  const { currentCategory, setCurrentCategory } = useCategoryContext();
-  useEffect(() => {
-    console.log("currentCategory in Navbar:", currentCategory);
-  }, [currentCategory]);
+  const { setCurrentCategory } = useCategoryContext();
 
   return (
     <div className=" flex justify-between py-2.5 px-12 items-center gap-2 w-full navbar">
