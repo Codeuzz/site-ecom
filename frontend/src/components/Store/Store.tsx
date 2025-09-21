@@ -7,7 +7,7 @@ import type {
 import Header from "@components/Header/Header";
 import Filter from "@components/Filter/Filter";
 import { useQuery } from "@tanstack/react-query";
-import "../../pages/Products/Products.scss";
+import "./Store.scss";
 import { useMemo, useState } from "react";
 import api from "@/api/axios";
 import { useParams } from "react-router-dom";
