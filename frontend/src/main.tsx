@@ -9,6 +9,7 @@ import PhoneNav from "./components/Navbar/PhoneNav.tsx";
 import Banner from "./components/Banner.tsx";
 import { CategoryProvider } from "./context/CategoryContext.tsx";
 import { ProductsProvider } from "./context/ProductsContext.tsx";
+import { CartProvider } from "./context/CartContext.tsx";
 
 const queryClient = new QueryClient();
 
@@ -17,19 +18,21 @@ createRoot(document.getElementById("root")!).render(
     <BrowserRouter>
       <CategoryProvider>
         <ProductsProvider>
-          <QueryClientProvider client={queryClient}>
-            <Banner
-              link="/products"
-              text="Get unlimited access to all products"
-            />
-            <div className="block lg:hidden">
-              <PhoneNav />
-            </div>
-            <div className="hidden lg:block">
-              <Navbar />
-            </div>
-            <App />
-          </QueryClientProvider>
+          <CartProvider>
+            <QueryClientProvider client={queryClient}>
+              <Banner
+                link="/products"
+                text="Get unlimited access to all products"
+              />
+              <div className="block lg:hidden">
+                <PhoneNav />
+              </div>
+              <div className="hidden lg:block">
+                <Navbar />
+              </div>
+              <App />
+            </QueryClientProvider>
+          </CartProvider>
         </ProductsProvider>
       </CategoryProvider>
     </BrowserRouter>
