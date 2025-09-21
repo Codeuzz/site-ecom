@@ -27,7 +27,7 @@ const Navbar = () => {
       <div className="flex gap-4">
         <nav className="flex gap-2 items-center">
           <NavLink
-            to="/devices"
+            to="store/devices"
             onClick={() => setCurrentCategory("devices")}
             className={({ isActive }) => cn(isActive && "bg-line", "nav-link")}
           >
@@ -35,7 +35,7 @@ const Navbar = () => {
             <span>Devices</span>
           </NavLink>
           <NavLink
-            to="/apparels"
+            to="store/apparels"
             onClick={() => setCurrentCategory("apparels")}
             className={({ isActive }) => cn(isActive && "bg-line", "nav-link")}
           >
@@ -43,7 +43,7 @@ const Navbar = () => {
             <span>Apparels</span>
           </NavLink>
           <NavLink
-            to="/products"
+            to="store/products"
             onClick={() => setCurrentCategory("products")}
             className={({ isActive }) => cn(isActive && "bg-line", "nav-link")}
           >

@@ -27,7 +27,7 @@ const Search = ({ className }: SearchProps) => {
 
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const value = e.target.value as Categories;
-    navigate(`/${value}`);
+    navigate(`/store/${value}`);
     setCurrentCategory(value);
   };
 

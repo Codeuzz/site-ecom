@@ -36,7 +36,7 @@ function App() {
         }
       />
       <Route path="/sign-in" element={<LoginPage />} />
-      <Route path=":categoryName" element={<Store />} />
+      <Route path="/store/:categoryName" element={<Store />} />
       <Route path="/*" element={<NotFound />} />
     </Routes>
   );
