@@ -10,6 +10,8 @@ import { useMutation } from "@tanstack/react-query";
 import api from "@/api/axios";
 import FieldErrorMessage from "@/components/FieldErrorMessage";
 import type { UserType } from "@customTypes/Types";
+import EyeIcon from "@icons/eye.svg?react";
+import EyeOffIcon from "@icons/eye-off.svg?react";
 
 interface EditPasswordProps {
   user: UserType;
@@ -17,6 +19,8 @@ interface EditPasswordProps {
 
 const EditPassword = ({ user }: EditPasswordProps) => {
   const [serverError, setServerError] = useState<string | null>(null);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const mutation = useMutation({
     mutationFn: (data: EditPasswordPayload) =>
@@ -69,26 +73,54 @@ const EditPassword = ({ user }: EditPasswordProps) => {
 
         <div className="flex flex-col">
           <FieldErrorMessage error={errors.password} />
-
-          <input
-            type="password"
-            placeholder="New Password"
-            autoComplete="new-password"
-            className="border border-line p-3.5 rounded-lg placeholder-text-2 text-sm bg-primary-bg"
-            {...register("password")}
-          />
+          <div className="border border-line rounded-lg relative bg-primary-bg">
+            <input
+              type={showNewPassword ? "text" : "password"}
+              placeholder="New Password"
+              autoComplete="new-password"
+              className=" p-3.5 placeholder-text-2 text-sm w-full rounded-lg"
+              {...register("password")}
+            />
+            {showNewPassword ? (
+              <EyeOffIcon
+                className="absolute right-2 top-3 cursor-pointer text-text-2"
+                onClick={() => setShowNewPassword(false)}
+                aria-label="Hide password"
+              />
+            ) : (
+              <EyeIcon
+                className="absolute right-2 top-3 cursor-pointer text-text-2"
+                onClick={() => setShowNewPassword(true)}
+                aria-label="Show password"
+              />
+            )}
+          </div>
         </div>
 
         <div className="flex flex-col">
-          <FieldErrorMessage error={errors.confirmPassword} />
-
-          <input
-            type="text"
-            placeholder="Confirm New Password"
-            className="border border-line p-3.5 rounded-lg placeholder-text-2 text-sm bg-primary-bg"
-            autoComplete="new-password"
-            {...register("confirmPassword")}
-          />
+          <FieldErrorMessage error={errors.password} />
+          <div className="border border-line rounded-lg relative bg-primary-bg">
+            <input
+              type={showConfirmPassword ? "text" : "password"}
+              placeholder="Confirm New Password"
+              className="p-3.5 placeholder-text-2 text-sm w-full rounded-lg"
+              autoComplete="new-password"
+              {...register("confirmPassword")}
+            />
+            {showConfirmPassword ? (
+              <EyeOffIcon
+                className="absolute right-2 top-3 cursor-pointer text-text-2"
+                onClick={() => setShowConfirmPassword(false)}
+                aria-label="Hide password"
+              />
+            ) : (
+              <EyeIcon
+                className="absolute right-2 top-3 cursor-pointer text-text-2"
+                onClick={() => setShowConfirmPassword(true)}
+                aria-label="Show password"
+              />
+            )}
+          </div>
         </div>
 
         <button
