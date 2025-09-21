@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import Button from "../Button/Button";
 import Search from "../Search/Search";
 import "./Navbar.scss";
@@ -10,14 +10,14 @@ import CartIcon from "@icons/cart.svg?react";
 import { useAuth } from "@hooks/useAuth";
 import { useLogout } from "@hooks/useLogout";
 import UserIcon from "@icons/user.svg?react";
-
-import { useNavigate } from "react-router-dom";
 import { cn } from "@/utils/common";
+import { useCategoryContext } from "@/context/CategoryContext";
 
 const Navbar = () => {
   const navigate = useNavigate();
   const { data: user, isLoading } = useAuth();
   const logoutMutation = useLogout();
+  const { setCurrentCategory } = useCategoryContext();
 
   return (
     <div className=" flex justify-between py-2.5 px-12 items-center gap-2 w-full navbar">
@@ -27,30 +27,32 @@ const Navbar = () => {
       <div className="flex gap-4">
         <nav className="flex gap-2 items-center">
           <NavLink
-            to="/devices"
+            to="store/devices"
+            onClick={() => setCurrentCategory("devices")}
             className={({ isActive }) => cn(isActive && "bg-line", "nav-link")}
           >
             <DeviceIcon />
             <span>Devices</span>
           </NavLink>
           <NavLink
-            to="/apparels"
+            to="store/apparels"
+            onClick={() => setCurrentCategory("apparels")}
             className={({ isActive }) => cn(isActive && "bg-line", "nav-link")}
           >
             <ApparelIcon />
             <span>Apparels</span>
           </NavLink>
           <NavLink
-            to="/products"
+            to="store/products"
+            onClick={() => setCurrentCategory("products")}
             className={({ isActive }) => cn(isActive && "bg-line", "nav-link")}
           >
             <CubeIcon />
             <span>Products</span>
           </NavLink>
         </nav>
-        <Search selected="all" />
+        <Search />
       </div>
-
       {user ? (
         <Button
           style="white"
