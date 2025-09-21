@@ -101,7 +101,7 @@ const Store = () => {
             : "All Assets"
         }
         text="Explore a variety of product mockups to showcase your designs in a professional and realistic way."
-        searchBar={category?.name || "all"}
+        searchBar={true}
         textCentered={true}
       />
       <div className="w-fit flex flex-col gap-4">

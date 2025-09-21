@@ -77,7 +77,7 @@ const ProductsPage = () => {
       <Header
         title="Products"
         text="Explore a variety of product mockups to showcase your designs in a professional and realistic way."
-        searchBar="products"
+        searchBar={true}
         textCentered={true}
       />
       <div className="w-fit flex flex-col gap-4">

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import type { Categories } from "../../types/Types";
 import "./Search.scss";
 import CubeIcon from "@icons/cube.svg?react";
@@ -7,15 +6,15 @@ import DeviceIcon from "@icons/device.svg?react";
 import ClipboardIcon from "@icons/clipboard.svg?react";
 import { cn } from "@/utils/common";
 import { useNavigate } from "react-router-dom";
+import { useCategoryContext } from "@/context/CategoryContext";
 
 interface SearchProps {
-  selected?: Categories;
   className?: string;
 }
 
-const Search = ({ selected = "all", className }: SearchProps) => {
-  const [currentSelect, setCurrentSelect] = useState<Categories>(selected);
+const Search = ({ className }: SearchProps) => {
   const navigate = useNavigate();
+  const { currentCategory, setCurrentCategory } = useCategoryContext();
 
   const labels: Record<Categories, string> = {
     all: "All assets",
@@ -25,9 +24,9 @@ const Search = ({ selected = "all", className }: SearchProps) => {
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setCurrentSelect(e.target.value as Categories);
-
-    navigate(`/${e.target.value}`);
+    const value = e.target.value as Categories;
+    navigate(`/${value}`);
+    setCurrentCategory(value);
   };
 
   const icons: Record<Categories, React.FC<React.SVGProps<SVGSVGElement>>> = {
@@ -37,12 +36,12 @@ const Search = ({ selected = "all", className }: SearchProps) => {
     devices: DeviceIcon,
   };
 
-  const IconComponent = currentSelect ? icons[currentSelect] : null;
+  const IconComponent = currentCategory ? icons[currentCategory] : null;
   return (
     <div className="search w-full flex-col-reverse sm:flex-row items-center">
       <div className={cn(className, "flex items-center")}>
         {IconComponent && <IconComponent />}
-        <select value={currentSelect} onChange={handleChange}>
+        <select value={currentCategory} onChange={handleChange}>
           {(Object.keys(labels) as Categories[]).map((key) => (
             <option key={key} value={key}>
               {labels[key]}
@@ -53,7 +52,7 @@ const Search = ({ selected = "all", className }: SearchProps) => {
       <input
         type="text"
         className="py-4 sm:py-1 text-center sm:text-left sm:border-0 border-b border-b-primary "
-        placeholder={`Search ${labels[currentSelect]}`}
+        placeholder={`Search ${labels[currentCategory]}`}
       />{" "}
     </div>
   );

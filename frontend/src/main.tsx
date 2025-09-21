@@ -7,22 +7,28 @@ import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
 import Navbar from "./components/Navbar/Navbar.tsx";
 import PhoneNav from "./components/Navbar/PhoneNav.tsx";
 import Banner from "./components/Banner.tsx";
+import { CategoryProvider } from "./context/CategoryContext.tsx";
 
 const queryClient = new QueryClient();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
-      <QueryClientProvider client={queryClient}>
-        <Banner link="/products" text="Get unlimited access to all products" />
-        <div className="block lg:hidden">
-          <PhoneNav />
-        </div>
-        <div className="hidden lg:block">
-          <Navbar />
-        </div>
-        <App />
-      </QueryClientProvider>
+      <CategoryProvider>
+        <QueryClientProvider client={queryClient}>
+          <Banner
+            link="/products"
+            text="Get unlimited access to all products"
+          />
+          <div className="block lg:hidden">
+            <PhoneNav />
+          </div>
+          <div className="hidden lg:block">
+            <Navbar />
+          </div>
+          <App />
+        </QueryClientProvider>
+      </CategoryProvider>
     </BrowserRouter>
   </StrictMode>
 );

@@ -1,13 +1,12 @@
 import "./Header.scss";
 import Search from "../Search/Search";
-import type { Categories } from "../../types/Types";
 import { cn } from "@/utils/common";
 
 interface HeaderProps {
   title: string;
   subtitle?: string;
   text: string;
-  searchBar?: Categories | false;
+  searchBar?: boolean;
   textCentered?: boolean;
   className?: string;
 }
@@ -31,7 +30,7 @@ const Header = ({
       <h1>{title}</h1>
       {subtitle && <h3>{subtitle}</h3>}
       <p>{text}</p>
-      {searchBar && <Search selected={searchBar} className="py-3" />}
+      {searchBar && <Search className="py-3" />}
     </div>
   );
 };
