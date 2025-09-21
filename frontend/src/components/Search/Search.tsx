@@ -7,6 +7,7 @@ import ClipboardIcon from "@icons/clipboard.svg?react";
 import { cn } from "@/utils/common";
 import { useNavigate } from "react-router-dom";
 import { useCategoryContext } from "@/context/CategoryContext";
+import { useProductsContext } from "@/context/ProductsContext";
 
 interface SearchProps {
   className?: string;
@@ -15,6 +16,7 @@ interface SearchProps {
 const Search = ({ className }: SearchProps) => {
   const navigate = useNavigate();
   const { currentCategory, setCurrentCategory } = useCategoryContext();
+  const { searchTerm, setSearchTerm } = useProductsContext();
 
   const labels: Record<Categories, string> = {
     all: "All assets",
@@ -53,6 +55,8 @@ const Search = ({ className }: SearchProps) => {
         type="text"
         className="py-4 sm:py-1 text-center sm:text-left sm:border-0 border-b border-b-primary "
         placeholder={`Search ${labels[currentCategory]}`}
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
       />{" "}
     </div>
   );

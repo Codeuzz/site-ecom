@@ -11,10 +11,12 @@ import "../../pages/Products/Products.scss";
 import { useMemo, useState } from "react";
 import api from "@/api/axios";
 import { useParams } from "react-router-dom";
+import { useProductsContext } from "@/context/ProductsContext";
 
 const Store = () => {
   const { categoryName } = useParams();
   const [filterValue, setFilterValue] = useState<FilterSelectedType>("recent");
+  const { searchTerm } = useProductsContext();
 
   const { data: category } = useQuery<CategoryType | null>({
     queryKey: ["categories", categoryName],
@@ -30,8 +32,6 @@ const Store = () => {
             ),
     enabled: !!categoryName,
   });
-
-  console.log("category:", category);
 
   const {
     data: products = [],
@@ -49,8 +49,6 @@ const Store = () => {
       );
     },
   });
-
-  console.log("products:", products);
 
   const { data: images = [] } = useQuery<ProductImageType[]>({
     queryKey: ["product_images", products],
@@ -89,6 +87,10 @@ const Store = () => {
     return sorted;
   }, [products, filterValue]);
 
+  const searchedProducts = filteredProducts.filter((p) =>
+    p.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
   if (isLoading) return <h3>Loading...</h3>;
   if (isError) return <h3>Error loading products</h3>;
 
@@ -108,7 +110,7 @@ const Store = () => {
         <Filter handleChange={setFilterValue} filterValue={filterValue} />
 
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 xs:gap-x-4 xs:gap-y-6 w-fit ">
-          {filteredProducts.map((product) => (
+          {searchedProducts.map((product) => (
             <div
               key={product.id}
               className="flex flex-col gap-2  justify-between aspect-square "
