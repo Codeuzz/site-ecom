@@ -11,7 +11,14 @@ import StoreManagementPage from "./pages/StoreManagement/StoreManagement.tsx";
 function App() {
   return (
     <Routes>
-      <Route path="/account" element={<AccountPage />} />
+      <Route
+        path="/account"
+        element={
+          <ProtectedRoute>
+            <AccountPage />
+          </ProtectedRoute>
+        }
+      />
       <Route
         path="/register"
         element={
