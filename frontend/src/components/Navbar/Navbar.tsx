@@ -6,7 +6,7 @@ import BrandIcon from "@icons/s.svg?react";
 import CubeIcon from "@icons/cube.svg?react";
 import ApparelIcon from "@icons/apparel.svg?react";
 import DeviceIcon from "@icons/device.svg?react";
-import CartIcon from "@icons/cart.svg?react";
+import ShoppingBagIcon from "@icons/shopping-bag.svg?react";
 import { useAuth } from "@hooks/useAuth";
 import { useLogout } from "@hooks/useLogout";
 import UserIcon from "@icons/user.svg?react";
@@ -64,11 +64,12 @@ const Navbar = () => {
         </Button>
       ) : (
         <Button
-          style="white"
-          className="p-3"
+          style="purple"
+          className="p-2 rounded-lg relative"
           action={() => console.log("open cart")}
         >
-          <CartIcon />
+          <ShoppingBagIcon />
+          <span className="w-2.5 h-2.5 border-2 border-primary rounded-full bg-white absolute top-2.5 right-1.5"></span>
         </Button>
       )}
     </div>
