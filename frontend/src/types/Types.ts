@@ -14,7 +14,7 @@ export type ProductImageType = {
   createdAt: string;
 };
 
-export type SearchSelectedType = "all" | "products" | "apparels" | "devices";
+export type Categories = "all" | "products" | "apparels" | "devices";
 
 export type FilterSelectedType =
   | "recent"
@@ -27,4 +27,9 @@ export type UserType = {
   firstname: string;
   lastname: string;
   email: string;
+};
+
+export type CategoryType = {
+  id: string;
+  name: Categories;
 };

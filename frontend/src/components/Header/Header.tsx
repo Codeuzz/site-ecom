@@ -1,13 +1,13 @@
 import "./Header.scss";
 import Search from "../Search/Search";
-import type { SearchSelectedType } from "../../types/Types";
+import type { Categories } from "../../types/Types";
 import { cn } from "@/utils/common";
 
 interface HeaderProps {
   title: string;
   subtitle?: string;
   text: string;
-  searchBar?: SearchSelectedType | false;
+  searchBar?: Categories | false;
   textCentered?: boolean;
   className?: string;
 }

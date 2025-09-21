@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import Button from "../Button/Button";
 import Search from "../Search/Search";
 import "./Navbar.scss";
@@ -10,8 +10,6 @@ import CartIcon from "@icons/cart.svg?react";
 import { useAuth } from "@hooks/useAuth";
 import { useLogout } from "@hooks/useLogout";
 import UserIcon from "@icons/user.svg?react";
-
-import { useNavigate } from "react-router-dom";
 import { cn } from "@/utils/common";
 
 const Navbar = () => {
@@ -50,7 +48,6 @@ const Navbar = () => {
         </nav>
         <Search selected="all" />
       </div>
-
       {user ? (
         <Button
           style="white"
