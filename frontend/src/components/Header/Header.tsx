@@ -31,7 +31,7 @@ const Header = ({
       <h1>{title}</h1>
       {subtitle && <h3>{subtitle}</h3>}
       <p>{text}</p>
-      {searchBar && <Search selected="product" className="py-3" />}
+      {searchBar && <Search selected={searchBar} className="py-3" />}
     </div>
   );
 };
