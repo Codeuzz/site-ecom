@@ -6,6 +6,7 @@ import ApparelIcon from "@icons/apparel.svg?react";
 import DeviceIcon from "@icons/device.svg?react";
 import ClipboardIcon from "@icons/clipboard.svg?react";
 import { cn } from "@/utils/common";
+import { useNavigate } from "react-router-dom";
 
 interface SearchProps {
   selected?: SearchSelectedType;
@@ -15,16 +16,24 @@ interface SearchProps {
 const Search = ({ selected = "all", className }: SearchProps) => {
   const [currentSelect, setCurrentSelect] =
     useState<SearchSelectedType>(selected);
+  const navigate = useNavigate();
 
   const labels: Record<SearchSelectedType, string> = {
     all: "All assets",
-    apparel: "Apparels",
-    product: "Products",
-    device: "Devices",
+    apparels: "Apparels",
+    products: "Products",
+    devices: "Devices",
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setCurrentSelect(e.target.value as SearchSelectedType);
+    if (
+      e.target.value === "apparels" ||
+      e.target.value === "devices" ||
+      e.target.value === "products"
+    ) {
+      navigate(`/${e.target.value}`);
+    }
   };
 
   const icons: Record<
@@ -32,9 +41,9 @@ const Search = ({ selected = "all", className }: SearchProps) => {
     React.FC<React.SVGProps<SVGSVGElement>>
   > = {
     all: ClipboardIcon,
-    apparel: ApparelIcon,
-    product: CubeIcon,
-    device: DeviceIcon,
+    apparels: ApparelIcon,
+    products: CubeIcon,
+    devices: DeviceIcon,
   };
 
   const IconComponent = currentSelect ? icons[currentSelect] : null;
