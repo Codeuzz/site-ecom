@@ -10,10 +10,10 @@ import ShoppingBagIcon from "@icons/shopping-bag.svg?react";
 import { useAuth } from "@hooks/useAuth";
 import { useLogout } from "@hooks/useLogout";
 import UserIcon from "@icons/user.svg?react";
-import CrossIcon from "@icons/cross.svg?react";
 import { cn } from "@/utils/common";
 import { useCategoryContext } from "@/context/CategoryContext";
 import { useState } from "react";
+import Cart from "../Cart";
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -84,16 +84,7 @@ const Navbar = () => {
         )}
       </div>
 
-      <div
-        className={cn(
-          "fixed top-0 right-0 h-full w-1/3 bg-primary transition-transform duration-300 ease-in-out border-4 border-l-line rounded-l-2xl p-4",
-          isCartOpen ? "translate-x-0" : "translate-x-full"
-        )}
-      >
-        <Button style="dark" className="p-2" action={() => setCartOpen(false)}>
-          <CrossIcon />
-        </Button>
-      </div>
+      <Cart open={isCartOpen} onClose={() => setCartOpen(false)} />
     </>
   );
 };

@@ -12,11 +12,14 @@ import { useMemo, useState } from "react";
 import api from "@/api/axios";
 import { useParams } from "react-router-dom";
 import { useProductsContext } from "@/context/ProductsContext";
+import { useCartContext } from "@/context/CartContext";
+import Button from "../Button/Button";
 
 const Store = () => {
   const { categoryName } = useParams();
   const [filterValue, setFilterValue] = useState<FilterSelectedType>("recent");
   const { searchTerm } = useProductsContext();
+  const { setCart } = useCartContext();
 
   const { data: category } = useQuery<CategoryType | null>({
     queryKey: ["categories", categoryName],
@@ -91,6 +94,10 @@ const Store = () => {
     p.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
+  const addProductToCart = (product: ProductsType) => {
+    setCart((prev: ProductsType[]) => [...prev, product]);
+  };
+
   if (isLoading) return <h3>Loading...</h3>;
   if (isError) return <h3>Error loading products</h3>;
 
@@ -124,6 +131,9 @@ const Store = () => {
               <div className="flex flex-col  gap-1">
                 <p className="">{product.name}</p>
                 <p>{product.price}€</p>
+                <Button style="white" action={() => addProductToCart(product)}>
+                  +
+                </Button>
               </div>
             </div>
           ))}

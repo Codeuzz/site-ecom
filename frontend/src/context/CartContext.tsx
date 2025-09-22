@@ -4,7 +4,7 @@ import type { Dispatch, ReactNode } from "react";
 
 interface CartContextType {
   cart: ProductsType[];
-  setCart: Dispatch<ProductsType[]>;
+  setCart: Dispatch<React.SetStateAction<ProductsType[]>>;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
