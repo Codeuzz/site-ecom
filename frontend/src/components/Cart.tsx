@@ -130,6 +130,7 @@ const Cart = ({ open, onClose }: CartProps) => {
                 <Link
                   to="/store/all"
                   className="bg-white text-black font-semibold px-3 py-1 rounded-lg w-fit"
+                  onClick={() => onClose()}
                 >
                   Browse Products
                 </Link>
