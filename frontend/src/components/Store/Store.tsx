@@ -131,13 +131,13 @@ const Store = () => {
           {searchedProducts.map((product) => (
             <div
               key={product.id}
-              className="flex flex-col gap-2  justify-between aspect-square "
+              className="flex flex-col gap-2  justify-between aspect-square max-w-70"
             >
               <img
                 src={imagesMap[product.id]}
                 alt={product.name}
                 loading="lazy"
-                className="rounded-xl w-full h-full object-cover aspect-square flex-1 lg:h-[380px] lg:w-auto"
+                className="rounded-xl w-full h-full object-cover aspect-square flex-1"
               />
               <div className="flex flex-col  gap-1 text-text-2">
                 <p>{product.name}</p>
