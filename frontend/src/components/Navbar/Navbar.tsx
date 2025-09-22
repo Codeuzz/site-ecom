@@ -14,6 +14,7 @@ import { cn } from "@/utils/common";
 import { useCategoryContext } from "@/context/CategoryContext";
 import { useState } from "react";
 import Cart from "../Cart";
+import { useCartContext } from "@/context/CartContext";
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -21,6 +22,7 @@ const Navbar = () => {
   const logoutMutation = useLogout();
   const { setCurrentCategory } = useCategoryContext();
   const [isCartOpen, setCartOpen] = useState<boolean>(false);
+  const { cart } = useCartContext();
 
   return (
     <>
@@ -79,7 +81,11 @@ const Navbar = () => {
             action={() => setCartOpen(true)}
           >
             <ShoppingBagIcon />
-            <span className="w-2.5 h-2.5 border-2 border-primary rounded-full bg-white absolute top-2.5 right-1.5"></span>
+            {cart.cartItems.length ? (
+              <span className="w-2.5 h-2.5 border-2 border-primary rounded-full bg-white absolute top-2.5 right-1.5"></span>
+            ) : (
+              <></>
+            )}
           </Button>
         )}
       </div>
