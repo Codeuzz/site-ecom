@@ -1,16 +1,16 @@
-import type { ProductsType } from "@/types/Types";
+import type { CartType } from "@/types/Types";
 import { createContext, useContext, useEffect, useState } from "react";
 import type { Dispatch, ReactNode } from "react";
 
 interface CartContextType {
-  cart: ProductsType[];
-  setCart: Dispatch<React.SetStateAction<ProductsType[]>>;
+  cart: CartType;
+  setCart: Dispatch<React.SetStateAction<CartType>>;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
-  const [cart, setCart] = useState<ProductsType[]>([]);
+  const [cart, setCart] = useState<CartType>({ cartItems: [] });
 
   useEffect(() => {
     const storedCart = localStorage.getItem("cart");

@@ -33,3 +33,10 @@ export type CategoryType = {
   id: string;
   name: Categories;
 };
+
+export type CartType = {
+  cartItems: {
+    item: ProductsType;
+    quantity: number;
+  }[];
+};

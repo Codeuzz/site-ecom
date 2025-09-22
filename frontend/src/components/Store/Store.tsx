@@ -1,4 +1,5 @@
 import type {
+  CartType,
   CategoryType,
   FilterSelectedType,
   ProductImageType,
@@ -92,7 +93,20 @@ const Store = () => {
   );
 
   const addProductToCart = (product: ProductsType) => {
-    setCart((prev: ProductsType[]) => [...prev, product]);
+    setCart((prev: CartType) => {
+      const existing = prev.cartItems.find((p) => p.item.id === product.id);
+
+      let newCartItems;
+      if (existing) {
+        newCartItems = prev.cartItems.map((p) =>
+          p.item.id === product.id ? { ...p, quantity: p.quantity + 1 } : p
+        );
+      } else {
+        newCartItems = [...prev.cartItems, { item: product, quantity: 1 }];
+      }
+
+      return { ...prev, cartItems: newCartItems };
+    });
   };
 
   if (isLoading) return <h3>Loading...</h3>;
