@@ -54,7 +54,7 @@ const Cart = ({ open, onClose }: CartProps) => {
         open ? "translate-x-0" : "translate-x-full"
       )}
     >
-      <div className="flex flex-col gap-4 overflow-y-auto">
+      <div className="flex flex-col overflow-y-auto">
         <div className="px-4 py-2 w-full bg-primary-bg/40 flex justify-between items-center">
           <div className="flex gap-2 items-center">
             <h3>Your Cart</h3>
@@ -69,35 +69,36 @@ const Cart = ({ open, onClose }: CartProps) => {
 
         <div className="flex flex-col gap-2 p-4 overflow-y-auto flex-1">
           {cart.cartItems.map((cartItem) => (
-            <div className="bg-primary border-b border-line flex gap-4 py-2">
-              <img className="max-w-24" src={imagesMap[cartItem.item.id]} />
-              <div className="flex flex-col justify-between">
-                <div className="flex flex-col">
+            <div className="bg-primary border-b border-line flex py-2 justify-between">
+              <div className="flex gap-2">
+                <img className="max-w-24" src={imagesMap[cartItem.item.id]} />
+                <div className="flex flex-col justify-between">
                   <p className="!font-semibold !text-lg">
                     {cartItem.item.name}
                   </p>
-                  <div className="flex gap-1 items-center">
-                    <p>Qty:</p>
-                    <Button
-                      style="white"
-                      className="p-0.5 rounded-sm"
-                      action={() => decreaseQty(cartItem)}
-                    >
-                      <MinusIcon className="w-3 h-3" />
-                    </Button>
-                    <p className="text-white">{cartItem.quantity}</p>
-                    <Button
-                      style="white"
-                      className="p-0.5 rounded-sm"
-                      action={() => increaseQty(cartItem)}
-                    >
-                      <PlusIcon className="w-3 h-3" />
-                    </Button>
-                  </div>
+                  <span className="text-black font-semibold">
+                    {cartItem.quantity * cartItem.item.price}€
+                  </span>
                 </div>
-                <span className="text-black font-semibold">
-                  {cartItem.quantity * cartItem.item.price}€
-                </span>
+              </div>
+              <div className="flex gap-2 items-center">
+                <Button
+                  style="white"
+                  className="p-1 rounded-sm"
+                  action={() => decreaseQty(cartItem)}
+                >
+                  <MinusIcon className="w-3 h-3" />
+                </Button>
+                <p className="text-white font-semibold text-lg">
+                  {cartItem.quantity}
+                </p>
+                <Button
+                  style="white"
+                  className="p-1 rounded-sm"
+                  action={() => increaseQty(cartItem)}
+                >
+                  <PlusIcon className="w-3 h-3" />
+                </Button>
               </div>
             </div>
           ))}
