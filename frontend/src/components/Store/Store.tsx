@@ -1,4 +1,5 @@
 import type {
+  CartType,
   CategoryType,
   FilterSelectedType,
   ProductImageType,
@@ -12,11 +13,15 @@ import { useMemo, useState } from "react";
 import api from "@/api/axios";
 import { useParams } from "react-router-dom";
 import { useProductsContext } from "@/context/ProductsContext";
+import { useCartContext } from "@/context/CartContext";
+import Button from "../Button/Button";
+import { fetchProductsImages } from "@/queries/products-queries";
 
 const Store = () => {
   const { categoryName } = useParams();
   const [filterValue, setFilterValue] = useState<FilterSelectedType>("recent");
   const { searchTerm } = useProductsContext();
+  const { setCart } = useCartContext();
 
   const { data: category } = useQuery<CategoryType | null>({
     queryKey: ["categories", categoryName],
@@ -52,11 +57,7 @@ const Store = () => {
 
   const { data: images = [] } = useQuery<ProductImageType[]>({
     queryKey: ["product_images", products],
-    queryFn: async () => {
-      const res = await api.get<{ data: ProductImageType[] }>("product-images");
-
-      return res.data.data;
-    },
+    queryFn: fetchProductsImages,
   });
 
   const imagesMap = images.reduce<Record<string, string>>((acc, img) => {
@@ -91,6 +92,23 @@ const Store = () => {
     p.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
+  const addProductToCart = (product: ProductsType) => {
+    setCart((prev: CartType) => {
+      const existing = prev.cartItems.find((p) => p.item.id === product.id);
+
+      let newCartItems;
+      if (existing) {
+        newCartItems = prev.cartItems.map((p) =>
+          p.item.id === product.id ? { ...p, quantity: p.quantity + 1 } : p
+        );
+      } else {
+        newCartItems = [...prev.cartItems, { item: product, quantity: 1 }];
+      }
+
+      return { ...prev, cartItems: newCartItems };
+    });
+  };
+
   if (isLoading) return <h3>Loading...</h3>;
   if (isError) return <h3>Error loading products</h3>;
 
@@ -121,9 +139,12 @@ const Store = () => {
                 loading="lazy"
                 className="rounded-xl w-full h-full object-cover aspect-square flex-1 lg:h-[380px] lg:w-auto"
               />
-              <div className="flex flex-col  gap-1">
-                <p className="">{product.name}</p>
+              <div className="flex flex-col  gap-1 text-text-2">
+                <p>{product.name}</p>
                 <p>{product.price}€</p>
+                <Button style="white" action={() => addProductToCart(product)}>
+                  +
+                </Button>
               </div>
             </div>
           ))}
