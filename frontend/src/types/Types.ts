@@ -35,8 +35,10 @@ export type CategoryType = {
 };
 
 export type CartType = {
-  cartItems: {
-    item: ProductsType;
-    quantity: number;
-  }[];
+  cartItems: CartItemType[];
+};
+
+export type CartItemType = {
+  item: ProductsType;
+  quantity: number;
 };
