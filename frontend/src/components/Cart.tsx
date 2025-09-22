@@ -65,7 +65,7 @@ const Cart = ({ open, onClose }: CartProps) => {
       )}
       <div
         className={cn(
-          "z-10 fixed top-0 right-0 h-full w-1/4 max-w-[500px] bg-primary transition-transform duration-300 ease-in-out  rounded-2xl flex flex-col justify-between",
+          "z-10 fixed top-0 right-0 h-full w-full sm:w-1/2 lg:max-w-[500px] max-w-[500px] bg-primary transition-transform duration-300 ease-in-out  rounded-2xl flex flex-col justify-between",
           open ? "translate-x-0" : "translate-x-full"
         )}
       >
