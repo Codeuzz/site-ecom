@@ -14,6 +14,7 @@ import { useParams } from "react-router-dom";
 import { useProductsContext } from "@/context/ProductsContext";
 import { useCartContext } from "@/context/CartContext";
 import Button from "../Button/Button";
+import { fetchProductsImages } from "@/queries/products-queries";
 
 const Store = () => {
   const { categoryName } = useParams();
@@ -55,11 +56,7 @@ const Store = () => {
 
   const { data: images = [] } = useQuery<ProductImageType[]>({
     queryKey: ["product_images", products],
-    queryFn: async () => {
-      const res = await api.get<{ data: ProductImageType[] }>("product-images");
-
-      return res.data.data;
-    },
+    queryFn: fetchProductsImages,
   });
 
   const imagesMap = images.reduce<Record<string, string>>((acc, img) => {
@@ -128,8 +125,8 @@ const Store = () => {
                 loading="lazy"
                 className="rounded-xl w-full h-full object-cover aspect-square flex-1 lg:h-[380px] lg:w-auto"
               />
-              <div className="flex flex-col  gap-1">
-                <p className="">{product.name}</p>
+              <div className="flex flex-col  gap-1 text-text-2">
+                <p>{product.name}</p>
                 <p>{product.price}€</p>
                 <Button style="white" action={() => addProductToCart(product)}>
                   +

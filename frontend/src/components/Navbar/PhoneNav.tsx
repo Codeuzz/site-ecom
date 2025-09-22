@@ -62,7 +62,7 @@ const PhoneNav = () => {
       </div>
       {isMenuOpen && (
         <div className="absolute top-full left-0 w-full navbar px-4 z-50">
-          <nav className="flex flex-col gap-2">
+          <nav className="flex flex-col gap-2 text-text-2">
             <Link
               to="/devices"
               className="nav-link"

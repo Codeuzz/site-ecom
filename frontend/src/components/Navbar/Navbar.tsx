@@ -29,7 +29,7 @@ const Navbar = () => {
           <BrandIcon className="w-12 h-12" />
         </NavLink>
         <div className="flex gap-4">
-          <nav className="flex gap-2 items-center">
+          <nav className="flex gap-2 items-center text-text-2">
             <NavLink
               to="store/devices"
               onClick={() => setCurrentCategory("devices")}

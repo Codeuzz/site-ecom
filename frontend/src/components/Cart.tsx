@@ -2,6 +2,9 @@ import { cn } from "@/utils/common";
 import Button from "./Button/Button";
 import CrossIcon from "@icons/cross.svg?react";
 import { useCartContext } from "@/context/CartContext";
+import { useQuery } from "@tanstack/react-query";
+import { fetchProductsImages } from "@/queries/products-queries";
+import type { ProductImageType } from "@/types/Types";
 
 interface CartProps {
   open: boolean;
@@ -10,6 +13,17 @@ interface CartProps {
 
 const Cart = ({ open, onClose }: CartProps) => {
   const { cart } = useCartContext();
+
+  const { data: images = [] } = useQuery<ProductImageType[]>({
+    queryKey: ["productImages", cart],
+    queryFn: fetchProductsImages,
+    enabled: !!cart,
+  });
+
+  const imagesMap = images.reduce<Record<string, string>>((acc, img) => {
+    if (!acc[img.productId]) acc[img.productId] = img.url;
+    return acc;
+  }, {});
   return (
     <div
       className={cn(
@@ -22,7 +36,10 @@ const Cart = ({ open, onClose }: CartProps) => {
       </Button>
       <div className="flex flex-col gap-2 overflow-y-auto">
         {cart.map((item) => (
-          <div className="bg-primary border-2 border-white">{item.name}</div>
+          <div className="bg-primary border-2 border-white flex gap-2 items-center">
+            <img className="max-w-20" src={imagesMap[item.id]} />
+            <p className="text-white">{item.name}</p>
+          </div>
         ))}
       </div>
     </div>
