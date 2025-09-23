@@ -1,5 +1,8 @@
 import api from "@/api/axios";
-import type { ProductImageType, ProductsType } from "@/types/Types";
+import type {
+  ProductImageType,
+  ProductWithCategoryAndImagesType,
+} from "@/types/Types";
 
 export const fetchProductsImages = async (): Promise<ProductImageType[]> => {
   const res = await api.get<{ data: ProductImageType[] }>("product-images");
@@ -25,12 +28,16 @@ export const fetchImagesByProductId = async (
   }
 };
 
-export const fetchProductById = async (id: string): Promise<ProductsType> => {
+export const fetchProductById = async (
+  id: string
+): Promise<ProductWithCategoryAndImagesType> => {
   try {
     if (!id) {
       console.log("productId is necessary");
     }
-    const res = await api.get<{ data: ProductsType }>(`/products/${id}`);
+    const res = await api.get<{ data: ProductWithCategoryAndImagesType }>(
+      `/products/${id}`
+    );
 
     return res.data.data;
   } catch (err: any) {
