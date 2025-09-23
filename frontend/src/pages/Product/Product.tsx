@@ -17,11 +17,12 @@ const ProductPage = () => {
     return <p className="text-red-700">Product {id} not found</p>;
   }
 
-  const { data: product } = useQuery<ProductWithCategoryAndImagesType>({
-    queryKey: ["product"],
-    queryFn: () => fetchProductById(id),
-    enabled: !!id,
-  });
+  const { data: product, isLoading } =
+    useQuery<ProductWithCategoryAndImagesType>({
+      queryKey: ["product"],
+      queryFn: () => fetchProductById(id),
+      enabled: !!id,
+    });
 
   const addProductToCart = (product: ProductsType) => {
     const baseProduct: ProductsType = {
@@ -51,8 +52,9 @@ const ProductPage = () => {
   if (!product || !id) {
     console.log(product);
     return <p className="text-red-700">Product {id} not found</p>;
+  } else if (isLoading) {
+    return <h3>...Loading</h3>;
   }
-
   return (
     <div className="flex flex-col p-10 gap-5">
       <div className="flex gap-2.5 items-center text-text-2">
@@ -63,7 +65,7 @@ const ProductPage = () => {
         <p className="text-base">{product.name}</p>
       </div>
       <div className="flex flex-col-reverse sm:flex-row gap-16">
-        <div className="flex flex-col gap-4 bg-primary-bg p-5 rounded-xl max-w-[600px]">
+        <div className="flex flex-col gap-4 bg-primary-bg p-5 rounded-xl max-w-[600px] w-[600px] flex-1">
           {product.productImage.map((image) => (
             <img
               src={image.url}
@@ -73,11 +75,15 @@ const ProductPage = () => {
             />
           ))}
         </div>
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-6 flex-1">
           <h2>{product.name}</h2>
           <h3>{product.category.name}</h3>
           <p className="text-base text-primary">{product.price}€</p>
-          <Button style="white" action={() => addProductToCart(product)}>
+          <Button
+            style="white"
+            className="w-fit px-5"
+            action={() => addProductToCart(product)}
+          >
             Add to cart
           </Button>
         </div>
