@@ -11,7 +11,7 @@ import { useQuery } from "@tanstack/react-query";
 import "./Store.scss";
 import { useMemo, useState } from "react";
 import api from "@/api/axios";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useProductsContext } from "@/context/ProductsContext";
 import { useCartContext } from "@/context/CartContext";
 import Button from "../Button/Button";
@@ -129,7 +129,8 @@ const Store = () => {
 
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 xs:gap-x-4 xs:gap-y-6 w-fit ">
           {searchedProducts.map((product) => (
-            <div
+            <Link
+              to={`/product/${product.id}`}
               key={product.id}
               className="flex flex-col gap-2  justify-between aspect-square max-w-70"
             >
@@ -146,7 +147,7 @@ const Store = () => {
                   +
                 </Button>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
