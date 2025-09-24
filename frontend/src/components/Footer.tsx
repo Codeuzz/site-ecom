@@ -35,16 +35,16 @@ const Footer = () => {
         </nav>
         <nav className="flex flex-col gap-6 lg:px-8">
           <p className="text-white font-semibold">Information</p>
-          <Link to="/" className="text-text-2 text-sm">
+          <Link to="/home" className="text-text-2 text-sm">
             By base Supply
           </Link>
-          <Link to="/" className="text-text-2 text-sm">
+          <Link to="/home" className="text-text-2 text-sm">
             Design by Framer
           </Link>
-          <Link to="/" className="text-text-2 text-sm">
+          <Link to="/home" className="text-text-2 text-sm">
             Buy this template
           </Link>
-          <Link to="/" className="text-text-2 text-sm">
+          <Link to="/home" className="text-text-2 text-sm">
             X (twitter)
           </Link>
         </nav>
