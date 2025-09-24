@@ -4,7 +4,7 @@ import Button from "./Button/Button";
 const Footer = () => {
   return (
     <footer
-      className="bg-primary-bg flex justify-between w-full p-16"
+      className="bg-primary-bg flex flex-col p-6 gap-10 md:flex-row md:justify-between w-full md:p-16"
       aria-label="Footer navigation"
     >
       <div className="flex flex-col gap-5 flex-1">
@@ -17,8 +17,8 @@ const Footer = () => {
           Become an affiliate
         </Button>
       </div>
-      <div className="flex gap-2 justify-end flex-1">
-        <nav className="flex flex-col gap-6 px-8">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-start gap-10 md:justify-end flex-1">
+        <nav className="flex flex-col gap-6 lg:px-8">
           <p className="text-white font-semibold">Product</p>
           <Link to="/store/devices" className="text-text-2 text-sm">
             Devices
@@ -33,7 +33,7 @@ const Footer = () => {
             Leave Review
           </Link>
         </nav>
-        <nav className="flex flex-col gap-6 px-8">
+        <nav className="flex flex-col gap-6 lg:px-8">
           <p className="text-white font-semibold">Information</p>
           <Link to="/" className="text-text-2 text-sm">
             By base Supply
