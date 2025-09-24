@@ -10,6 +10,7 @@ import Banner from "./components/Banner.tsx";
 import { CategoryProvider } from "./context/CategoryContext.tsx";
 import { ProductsProvider } from "./context/ProductsContext.tsx";
 import { CartProvider } from "./context/CartContext.tsx";
+import Footer from "./components/Footer.tsx";
 
 const queryClient = new QueryClient();
 
@@ -31,6 +32,7 @@ createRoot(document.getElementById("root")!).render(
                 <Navbar />
               </div>
               <App />
+              <Footer />
             </QueryClientProvider>
           </CartProvider>
         </ProductsProvider>
