@@ -1,12 +1,1 @@
-div {
-  div {
-    p:first-child {
-      @include body-1;
-      color: $text;
-    }
 
-    p:last-child {
-      @include body-2;
-    }
-  }
-}

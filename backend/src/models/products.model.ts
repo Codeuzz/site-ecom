@@ -17,6 +17,10 @@ export const productsModel = {
     try {
       return await database.query.products.findFirst({
         where: eq(products.id, id),
+        with: {
+          category: true,
+          productImage: true,
+        },
       });
     } catch (err: any) {
       logger.error(`Error getting product: ${err.message}`);

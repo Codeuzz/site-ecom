@@ -1,8 +1,47 @@
 import api from "@/api/axios";
-import type { ProductImageType } from "@/types/Types";
+import type {
+  ProductImageType,
+  ProductWithCategoryAndImagesType,
+} from "@/types/Types";
 
 export const fetchProductsImages = async (): Promise<ProductImageType[]> => {
   const res = await api.get<{ data: ProductImageType[] }>("product-images");
 
   return res.data.data;
+};
+
+export const fetchImagesByProductId = async (
+  id: string
+): Promise<ProductImageType[]> => {
+  try {
+    if (!id) {
+      console.log("productId is necessary");
+    }
+    const res = await api.get<{ data: ProductImageType[] }>(`/products/${id}`);
+
+    return res.data.data.filter(
+      (productImage) => productImage.productId === id
+    );
+  } catch (err: any) {
+    const message = err instanceof Error ? err.message : "Unknown error";
+    throw new Error(`Error fetching product images: ${message}`);
+  }
+};
+
+export const fetchProductById = async (
+  id: string
+): Promise<ProductWithCategoryAndImagesType> => {
+  try {
+    if (!id) {
+      console.log("productId is necessary");
+    }
+    const res = await api.get<{ data: ProductWithCategoryAndImagesType }>(
+      `/products/${id}`
+    );
+
+    return res.data.data;
+  } catch (err: any) {
+    const message = err instanceof Error ? err.message : "Unknown error";
+    throw new Error(`Error fetching product: ${message}`);
+  }
 };

@@ -6,6 +6,16 @@ export type ProductsType = {
   createdAt: string;
 };
 
+export type ProductWithCategoryAndImagesType = {
+  id: string;
+  name: string;
+  price: number;
+  categoryId: string;
+  createdAt: string;
+  category: CategoryType;
+  productImage: ProductImageType[];
+};
+
 export type ProductImageType = {
   id: string;
   productId: string;

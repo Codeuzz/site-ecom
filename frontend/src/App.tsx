@@ -7,6 +7,7 @@ import { ProtectedRoute } from "./components/ProtectedRoute.tsx";
 import AccountPage from "./pages/Account/Account.tsx";
 import StoreManagementPage from "./pages/StoreManagement/StoreManagement.tsx";
 import Store from "./components/Store/Store.tsx";
+import ProductPage from "./pages/Product/Product.tsx";
 
 function App() {
   return (
@@ -37,6 +38,7 @@ function App() {
       />
       <Route path="/sign-in" element={<LoginPage />} />
       <Route path="/store/:categoryName" element={<Store />} />
+      <Route path="/product/:id" element={<ProductPage />} />
       <Route path="/*" element={<NotFound />} />
     </Routes>
   );
