@@ -45,7 +45,7 @@ const EditDetails = ({ user }: EditDetailsProps) => {
   };
 
   return (
-    <div className="p-2 flex flex-col gap-8 max-w-[500px] sm:w-[500px] items-start justify-between justify-self-center">
+    <div className="py-2 px-8 flex flex-col gap-8 w-full items-start justify-between justify-self-center">
       <h3>Edit your Details</h3>
       <form
         onSubmit={handleSubmit(onSubmit)}

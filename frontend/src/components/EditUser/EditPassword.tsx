@@ -53,7 +53,7 @@ const EditPassword = ({ user }: EditPasswordProps) => {
   };
 
   return (
-    <div className="p-2 flex flex-col gap-8 max-w-[500px] sm:w-[500px] items-start justify-between justify-self-center mt-5">
+    <div className="py-2 px-8 flex flex-col gap-8 w-full items-start justify-between justify-self-center mt-5">
       <h3>Change Password</h3>
       <form
         onSubmit={handleSubmit(onSubmit)}

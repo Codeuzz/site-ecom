@@ -57,7 +57,7 @@ const ProductPage = () => {
   }
 
   return (
-    <div className="flex flex-col p-10 gap-5">
+    <div className="flex flex-col p-10 gap-5 min-h-screen">
       <div className="flex gap-2.5 items-center text-text-2">
         <Link to={`/store/${product.category.name}`} className="text-xs">
           {product.category.name}

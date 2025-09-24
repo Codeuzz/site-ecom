@@ -46,72 +46,74 @@ const RegisterPage = () => {
   };
 
   return (
-    <div className="bg-primary-bg p-8 flex flex-col gap-8 max-w-[500px] mt-8 items-center justify-between justify-self-center border border-line rounded-lg">
-      <h2>Create a new account</h2>
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="flex flex-col gap-4 w-full text-text-2"
-      >
-        <input
-          type="text"
-          placeholder="First name"
-          autoComplete="given-name"
-          className="border border-line p-3.5 rounded-lg placeholder-text-2 text-sm"
-          {...register("firstname")}
-        />
-
-        <input
-          type="text"
-          placeholder="Last name"
-          autoComplete="family-name"
-          className="border border-line p-3.5 rounded-lg placeholder-text-2 text-sm"
-          {...register("lastname")}
-        />
-
-        <FieldErrorMessage error={serverError} />
-        <input
-          type="text"
-          placeholder="Email"
-          autoComplete="off"
-          className="border border-line p-3.5 rounded-lg placeholder-text-2 text-sm"
-          {...register("email")}
-        />
-
-        <div className="flex flex-col">
-          <FieldErrorMessage error={errors.password} />
-          <div className="border border-line rounded-lg relative">
-            <input
-              type={showPassword ? "text" : "password"}
-              placeholder="Password"
-              className="w-full p-3.5 placeholder-text-2 text-sm"
-              autoComplete="new-password"
-              {...register("password")}
-            />
-
-            {showPassword ? (
-              <EyeOffIcon
-                className="absolute right-2 top-3 cursor-pointer text-text-2"
-                onClick={() => setShowPassword(false)}
-                aria-label="Hide password"
-              />
-            ) : (
-              <EyeIcon
-                className="absolute right-2 top-3 cursor-pointer text-text-2"
-                onClick={() => setShowPassword(true)}
-                aria-label="Show password"
-              />
-            )}
-          </div>
-        </div>
-
-        <button
-          type="submit"
-          className="py-3 text-text bg-primary rounded-xl justify-self-end"
-          disabled={isPending}
+    <div className="flex flex-col p-8 min-h-screen items-center">
+      <div className="bg-primary-bg p-8 flex flex-col gap-8 max-w-[500px] items-center justify-between justify-self-center border border-line rounded-lg">
+        <h2>Create a new account</h2>
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="flex flex-col gap-4 w-full text-text-2"
         >
-          Sign Up
-        </button>
-      </form>
+          <input
+            type="text"
+            placeholder="First name"
+            autoComplete="given-name"
+            className="border border-line p-3.5 rounded-lg placeholder-text-2 text-sm"
+            {...register("firstname")}
+          />
+
+          <input
+            type="text"
+            placeholder="Last name"
+            autoComplete="family-name"
+            className="border border-line p-3.5 rounded-lg placeholder-text-2 text-sm"
+            {...register("lastname")}
+          />
+
+          <FieldErrorMessage error={serverError} />
+          <input
+            type="text"
+            placeholder="Email"
+            autoComplete="off"
+            className="border border-line p-3.5 rounded-lg placeholder-text-2 text-sm"
+            {...register("email")}
+          />
+
+          <div className="flex flex-col">
+            <FieldErrorMessage error={errors.password} />
+            <div className="border border-line rounded-lg relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                placeholder="Password"
+                className="w-full p-3.5 placeholder-text-2 text-sm"
+                autoComplete="new-password"
+                {...register("password")}
+              />
+
+              {showPassword ? (
+                <EyeOffIcon
+                  className="absolute right-2 top-3 cursor-pointer text-text-2"
+                  onClick={() => setShowPassword(false)}
+                  aria-label="Hide password"
+                />
+              ) : (
+                <EyeIcon
+                  className="absolute right-2 top-3 cursor-pointer text-text-2"
+                  onClick={() => setShowPassword(true)}
+                  aria-label="Show password"
+                />
+              )}
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            className="py-3 text-text bg-primary rounded-xl justify-self-end"
+            disabled={isPending}
+          >
+            Sign Up
+          </button>
+        </form>
+      </div>
     </div>
   );
 };

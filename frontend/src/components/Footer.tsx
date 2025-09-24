@@ -4,7 +4,7 @@ import Button from "./Button/Button";
 const Footer = () => {
   return (
     <footer
-      className="bg-primary-bg flex flex-col p-6 gap-10 md:flex-row md:justify-between w-full md:p-16"
+      className="bg-primary-bg flex flex-col p-6 gap-10 md:flex-row md:justify-between w-full md:p-16 mt-20"
       aria-label="Footer navigation"
     >
       <div className="flex flex-col gap-5 flex-1">

@@ -47,58 +47,60 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="bg-primary-bg p-8 flex flex-col gap-8 max-w-[500px] sm:w-[500px] mt-8 items-center justify-between justify-self-center border border-line rounded-lg">
-      <h2>Sign in</h2>
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="flex flex-col gap-4 w-full text-text-2"
-      >
-        <div className="flex flex-col">
-          <FieldErrorMessage error={serverError} />
-
-          <input
-            type="text"
-            placeholder="Email"
-            className="border border-line p-3.5 rounded-lg placeholder-text-2 text-sm"
-            {...register("email")}
-          />
-        </div>
-
-        <div className="flex flex-col">
-          <FieldErrorMessage error={errors.password} />
-
-          <div className="border border-line rounded-lg relative">
-            <input
-              type={showPassword ? "text" : "password"}
-              placeholder="Password"
-              className="w-full p-3.5 placeholder-text-2 text-sm"
-              {...register("password")}
-            />
-
-            {showPassword ? (
-              <EyeOffIcon
-                className="absolute right-2 top-3 cursor-pointer text-text-2"
-                onClick={() => setShowPassword(false)}
-                aria-label="Hide password"
-              />
-            ) : (
-              <EyeIcon
-                className="absolute right-2 top-3 cursor-pointer text-text-2"
-                onClick={() => setShowPassword(true)}
-                aria-label="Show password"
-              />
-            )}
-          </div>
-        </div>
-
-        <button
-          type="submit"
-          className="py-2 text-text bg-primary rounded-xl"
-          disabled={isPending}
+    <div className="p-8 flex flex-col items-center min-h-screen">
+      <div className="bg-primary-bg p-8 flex flex-col gap-8 max-w-[500px] sm:w-[500px] items-center justify-between  border border-line rounded-lg">
+        <h2>Sign in</h2>
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="flex flex-col gap-4 w-full text-text-2"
         >
-          Submit
-        </button>
-      </form>
+          <div className="flex flex-col">
+            <FieldErrorMessage error={serverError} />
+
+            <input
+              type="text"
+              placeholder="Email"
+              className="border border-line p-3.5 rounded-lg placeholder-text-2 text-sm"
+              {...register("email")}
+            />
+          </div>
+
+          <div className="flex flex-col">
+            <FieldErrorMessage error={errors.password} />
+
+            <div className="border border-line rounded-lg relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                placeholder="Password"
+                className="w-full p-3.5 placeholder-text-2 text-sm"
+                {...register("password")}
+              />
+
+              {showPassword ? (
+                <EyeOffIcon
+                  className="absolute right-2 top-3 cursor-pointer text-text-2"
+                  onClick={() => setShowPassword(false)}
+                  aria-label="Hide password"
+                />
+              ) : (
+                <EyeIcon
+                  className="absolute right-2 top-3 cursor-pointer text-text-2"
+                  onClick={() => setShowPassword(true)}
+                  aria-label="Show password"
+                />
+              )}
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            className="py-2 text-text bg-primary rounded-xl"
+            disabled={isPending}
+          >
+            Submit
+          </button>
+        </form>
+      </div>
     </div>
   );
 };

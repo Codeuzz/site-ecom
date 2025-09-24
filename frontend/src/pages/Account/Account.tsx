@@ -29,7 +29,7 @@ const AccountPage = () => {
 
   if (!user) return <h3>Loading...</h3>;
   return (
-    <div className="flex flex-col gap-5 min-w-1/2 justify-self-center mt-4 items-center">
+    <div className="flex flex-col w-full gap-5 max-w-[500px] justify-self-center p-8 items-center min-h-screen">
       <div className="flex flex-col items-center gap-4 sm:flex-row justify-between bg-primary-bg border border-line rounded-xl p-4 w-full">
         <div className="flex flex-col gap-1 items-center sm:items-start w-full sm:w-fit">
           <div className="border-2 border-primary text-primary p-2 rounded-full">

@@ -13,7 +13,7 @@ const Pagination = ({ totalPages, currentPage }: PaginationProps) => {
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   return (
-    <ul className="flex items-center space-x-1 font-light">
+    <ul className="flex items-center space-x-1 font-light px-8">
       <li
         className={cn(
           "border border-line rounded-full",
