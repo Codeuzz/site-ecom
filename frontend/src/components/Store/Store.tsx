@@ -120,9 +120,9 @@ const Store = () => {
                 loading="lazy"
                 className="rounded-xl w-full h-full object-cover aspect-square flex-1"
               />
-              <div className="flex flex-col  gap-1 text-text-2">
-                <p>{product.name}</p>
-                <p>{product.price}€</p>
+              <div className="flex flex-col  gap-1">
+                <p className="text-white">{product.name}</p>
+                <p className="text-text-2">{product.price}€</p>
               </div>
             </Link>
           ))}
