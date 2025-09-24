@@ -8,10 +8,14 @@ import { fetchProductById } from "@/queries/products-queries";
 import { useQuery } from "@tanstack/react-query";
 import { useCartContext } from "@/context/CartContext";
 import Button from "@/components/Button/Button";
+import { useState } from "react";
+import ChevronRightIcon from "@icons/chevron-right.svg?react";
+import ChevronLeftIcon from "@icons/chevron-left.svg?react";
 
 const ProductPage = () => {
   const { id } = useParams();
   const { setCart } = useCartContext();
+  const [imgIndex, setImgIndex] = useState(0);
 
   if (!id) {
     return <p className="text-red-700">Product {id} not found</p>;
@@ -55,6 +59,15 @@ const ProductPage = () => {
   } else if (isLoading) {
     return <h3>...Loading</h3>;
   }
+
+  const prev = () => {
+    console.log(product.productImage.length, imgIndex);
+    setImgIndex(
+      (imgIndex - 1 + product?.productImage.length) %
+        product?.productImage.length
+    );
+  };
+  const next = () => setImgIndex((imgIndex + 1) % product?.productImage.length);
   return (
     <div className="flex flex-col p-10 gap-5">
       <div className="flex gap-2.5 items-center text-text-2">
@@ -65,17 +78,41 @@ const ProductPage = () => {
         <p className="text-base">{product.name}</p>
       </div>
       <div className="flex flex-col-reverse sm:flex-row gap-16">
-        <div className="flex flex-col gap-4 bg-primary-bg p-5 rounded-xl max-w-[600px] w-[600px] flex-1">
-          {product.productImage.map((image) => (
-            <img
-              src={image.url}
-              alt={product.name}
-              loading="lazy"
-              className="w-full h-full"
-            />
-          ))}
+        <div className="flex-1 relative max-w-[650px] w-[650px] overflow-x-hidden px-7 py-4 bg-primary-bg rounded-xl">
+          <div
+            className="flex transition-transform duration-500 rounded-xl w-full"
+            style={{ transform: `translateX(-${imgIndex * 100}%)` }}
+          >
+            {product.productImage.map((image) => (
+              <img
+                key={image.id}
+                src={image.url}
+                alt={image.alt}
+                className=" flex-shrink-0 w-full"
+              />
+            ))}
+          </div>
+          {product.productImage.length > 1 && (
+            <>
+              <Button
+                style="white"
+                action={prev}
+                className="absolute left-0 top-1/2 -translate-y-1/2 py-1.5 px-1 rounded-full"
+              >
+                <ChevronLeftIcon />
+              </Button>
+              <Button
+                style="white"
+                action={next}
+                className="absolute right-0 top-1/2 -translate-y-1/2 py-1.5 px-1 rounded-full"
+              >
+                <ChevronRightIcon />
+              </Button>
+            </>
+          )}
         </div>
-        <div className="flex flex-col gap-6 flex-1">
+
+        <div className="flex flex-col gap-6 ">
           <h2>{product.name}</h2>
           <h3>{product.category.name}</h3>
           <p className="text-base text-primary">{product.price}€</p>
