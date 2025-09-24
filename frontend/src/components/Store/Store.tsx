@@ -13,6 +13,7 @@ import api from "@/api/axios";
 import { Link, useParams } from "react-router-dom";
 import { useProductsContext } from "@/context/ProductsContext";
 import { fetchProductsImages } from "@/queries/products-queries";
+import Pagination from "../Pagination";
 
 const Store = () => {
   const { categoryName } = useParams();
@@ -127,6 +128,7 @@ const Store = () => {
           ))}
         </div>
       </div>
+      <Pagination totalPages={9} currentPage={2} />
     </div>
   );
 };
