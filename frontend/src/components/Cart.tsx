@@ -89,20 +89,23 @@ const Cart = ({ open, onClose }: CartProps) => {
                   className="bg-primary border-b border-line flex py-2 justify-between"
                   key={cartItem.item.id}
                 >
-                  <div className="flex gap-2">
+                  <Link
+                    to={`/product/${cartItem.item.id}`}
+                    className="flex gap-2"
+                  >
                     <img
                       className="max-w-24"
                       src={imagesMap[cartItem.item.id]}
                     />
-                    <div className="flex flex-col justify-between">
+                    <div className="flex flex-col gap-1 justify-center">
                       <p className="!font-semibold !text-lg">
                         {cartItem.item.name}
                       </p>
-                      <span className="text-black font-semibold">
+                      <p className="text-white">
                         {cartItem.quantity * cartItem.item.price}€
-                      </span>
+                      </p>
                     </div>
-                  </div>
+                  </Link>
                   <div className="flex gap-2 items-center">
                     <Button
                       style="white"

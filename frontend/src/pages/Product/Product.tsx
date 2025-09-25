@@ -20,7 +20,7 @@ const ProductPage = () => {
 
   const { data: product, isLoading } =
     useQuery<ProductWithCategoryAndImagesType>({
-      queryKey: ["product"],
+      queryKey: ["product", id],
       queryFn: () => fetchProductById(id),
       enabled: !!id,
     });
