@@ -6,7 +6,7 @@ import RegisterPage from "./pages/Register/Register.tsx";
 import { ProtectedRoute } from "./components/ProtectedRoute.tsx";
 import AccountPage from "./pages/Account/Account.tsx";
 import StoreManagementPage from "./pages/StoreManagement/StoreManagement.tsx";
-import Store from "./components/Store/Store.tsx";
+import Store from "@pages/Store/Store.tsx";
 import ProductPage from "./pages/Product/Product.tsx";
 
 function App() {
