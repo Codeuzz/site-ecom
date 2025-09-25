@@ -45,3 +45,18 @@ export const fetchProductById = async (
     throw new Error(`Error fetching product: ${message}`);
   }
 };
+
+export const fetchProductsWithDetails = async (): Promise<
+  ProductWithCategoryAndImagesType[]
+> => {
+  try {
+    const res = await api.get<{ data: ProductWithCategoryAndImagesType[] }>(
+      `/products/with-details`
+    );
+
+    return res.data.data;
+  } catch (err: any) {
+    const message = err instanceof Error ? err.message : "Unknown error";
+    throw new Error(`Error fetching product: ${message}`);
+  }
+};

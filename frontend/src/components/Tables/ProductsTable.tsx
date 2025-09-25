@@ -1,4 +1,14 @@
+import { fetchProductsWithDetails } from "@/queries/products-queries";
+import type { ProductWithCategoryAndImagesType } from "@/types/Types";
+import { useQuery } from "@tanstack/react-query";
+
 const ProductsTable = () => {
+  const { data: products } = useQuery<ProductWithCategoryAndImagesType[]>({
+    queryKey: ["productsWithDetails"],
+    queryFn: fetchProductsWithDetails,
+  });
+
+  console.log(products);
   return (
     <table>
       <thead>

@@ -33,6 +33,19 @@ const productsController = {
       APIResponse(response, null, "Error getting products", 500);
     }
   },
+
+  getAllWithDetails: async (request: Request, response: Response) => {
+    try {
+      logger.info("[GET] Get all products");
+
+      const products = await productsModel.getAllWithDetails();
+
+      APIResponse(response, products, "OK");
+    } catch (error: any) {
+      logger.error("Error getting products: " + error.message);
+      APIResponse(response, null, "Error getting products", 500);
+    }
+  },
   create: async (request: Request, response: Response) => {
     try {
       logger.info("[POST] Attempting to create product");

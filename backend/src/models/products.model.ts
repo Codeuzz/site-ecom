@@ -13,6 +13,19 @@ export const productsModel = {
       throw new Error("Could not fetch products");
     }
   },
+  getAllWithDetails: () => {
+    try {
+      return database.query.products.findMany({
+        with: {
+          category: true,
+          productImage: true,
+        },
+      });
+    } catch (err: any) {
+      logger.error(`Error getting products: ${err.message}`);
+      throw new Error("Could not fetch products");
+    }
+  },
   get: async (id: string) => {
     try {
       return await database.query.products.findFirst({
