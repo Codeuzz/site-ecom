@@ -2,7 +2,7 @@ import ProductsTable from "@/components/Tables/ProductsTable";
 
 const StoreManagementPage = () => {
   return (
-    <div className="flex flex-col">
+    <div className="min-h-screen bg-gray-50 flex flex-col">
       <p>Store Management</p>
       <ProductsTable />
     </div>
