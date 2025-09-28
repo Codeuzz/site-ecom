@@ -23,7 +23,9 @@ const Button = ({
       disabled={disabled}
       onClick={action}
     >
-      <span>{children}</span>
+      <span className="flex items-center justify-center gap-0.5">
+        {children}
+      </span>
     </button>
   );
 };

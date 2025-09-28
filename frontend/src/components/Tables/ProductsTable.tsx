@@ -25,7 +25,7 @@ const ProductsTable = () => {
   return (
     <table>
       <thead>
-        <tr className=" bg-gray-200 text-gray-500">
+        <tr className=" bg-gray-200 text-gray-00">
           <th className="flex gap-2 items-center text-start p-2 font-medium">
             <input
               type="checkbox"
