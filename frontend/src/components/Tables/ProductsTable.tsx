@@ -19,33 +19,53 @@ const ProductsTable = () => {
     return <p>not found</p>;
   }
 
+  console.log(products[0].productImage[0]);
+
   console.log(products);
   return (
     <table>
       <thead>
-        <tr>
-          <th>Product</th>
-          <th>Sold</th>
-          <th>Category</th>
-          <th>Stock</th>
-          <th>Price</th>
-          <th>Action</th>
+        <tr className=" bg-gray-200 text-gray-500">
+          <th className="flex gap-2 items-center text-start p-2 font-medium">
+            <input
+              type="checkbox"
+              className="w-3.5 h-3.5 hover:cursor-pointer"
+            />
+            <span>Product</span>
+          </th>
+          <th className="text-start p-2 font-medium">Sold</th>
+          <th className="text-start p-2 font-medium">Category</th>
+          <th className="text-start p-2 font-medium">Stock</th>
+          <th className="text-start p-2 font-medium">Price</th>
+          <th className="text-start p-2 font-medium flex justify-end items-center">
+            Action
+          </th>
         </tr>
       </thead>
       <tbody>
         {products.map((product) => (
-          <tr>
-            <td>
-              {product.productImage.length && (
-                <img src={product.productImage[0].url} />
+          <tr className="border-b border-b-gray-200 font-medium">
+            <td className="flex gap-2 items-center px-2 py-1">
+              <input
+                type="checkbox"
+                className="w-3.5 h-3.5 hover:cursor-pointer"
+              />
+              {product.productImage.length ? (
+                <img
+                  className="w-10 h-10"
+                  src={product.productImage[0].url}
+                  alt={product.productImage[0].altText}
+                />
+              ) : (
+                <img className="w-10 h-10" alt={product.name} />
               )}
               <p>{product.name}</p>
             </td>
-            <td>--</td>
-            <td>{product.category.name}</td>
-            <td>--</td>
-            <td>{product.price}</td>
-            <td>
+            <td className="px-2 py-1">--</td>
+            <td className="px-2 py-1">{product.category.name}</td>
+            <td className="px-2 py-1">--</td>
+            <td className="px-2 py-1">{product.price}€</td>
+            <td className="px-2 py-1 flex justify-end">
               <button>
                 <DotVerticalIcon />
               </button>

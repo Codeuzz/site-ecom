@@ -20,7 +20,7 @@ export type ProductImageType = {
   id: string;
   productId: string;
   url: string;
-  alt?: string;
+  altText?: string;
   createdAt: string;
 };
 
