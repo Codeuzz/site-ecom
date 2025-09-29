@@ -23,9 +23,9 @@ const ProductsTable = () => {
 
   console.log(products);
   return (
-    <table>
+    <table className="w-full">
       <thead>
-        <tr className=" bg-gray-200 text-gray-00">
+        <tr className=" bg-light-gray text-gray-500">
           <th className="flex gap-2 items-center text-start p-2 font-medium">
             <input
               type="checkbox"
@@ -67,7 +67,7 @@ const ProductsTable = () => {
             <td className="px-2 py-1">{product.price}€</td>
             <td className="px-2 py-1 flex justify-end">
               <button>
-                <DotVerticalIcon />
+                <DotVerticalIcon className="text-gray-500" />
               </button>
             </td>
           </tr>

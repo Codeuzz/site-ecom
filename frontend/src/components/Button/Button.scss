@@ -24,6 +24,11 @@ button.button {
     color: $text-2;
   }
 
+  &.btn-light {
+    background-color: $light-gray;
+    color: rgba(0, 0, 0, 0.651);
+  }
+
   &:hover,
   &:focus {
     opacity: 80%;
