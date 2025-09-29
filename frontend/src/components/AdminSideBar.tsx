@@ -10,6 +10,7 @@ import type { UserType } from "@/types/Types";
 import { fetchUserById } from "@/queries/users.queries";
 import { useAuth } from "@/hooks/useAuth";
 import LogoutIcon from "@icons/login.svg?react";
+import { Link } from "react-router-dom";
 
 const AdminSideBar = () => {
   const { data: userRes } = useAuth();
@@ -93,7 +94,7 @@ const AdminSideBar = () => {
         </div>
       </div>
       {user && (
-        <div className="flex items-center justify-between w-full">
+        <div className="flex items-center justify-between w-full px-1">
           <div className="flex gap-1 items-center">
             <div className="border-2 border-primary text-primary p-2 rounded-full">
               <UserIcon />
@@ -106,13 +107,9 @@ const AdminSideBar = () => {
             </div>
           </div>
 
-          <Button
-            style="transparent"
-            action={() => {}}
-            className="border-none!"
-          >
+          <Link to="/account">
             <LogoutIcon className="text-text-2" />
-          </Button>
+          </Link>
         </div>
       )}
     </div>
