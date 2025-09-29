@@ -65,7 +65,7 @@ const ProductPage = () => {
         <div className="p-0.5 bg-text-2 rounded-full"></div>
         <p className="text-base">{product.name}</p>
       </div>
-      <div className="flex flex-col sm:flex-row gap-16 items-center sm:items-start">
+      <div className="flex flex-col sm:flex-row gap-16 items-center sm:items-start justify-center">
         <Carousel images={product.productImage} />
         <div className="flex flex-col gap-6 w-full px-7 sm:w-fit">
           <h2>{product.name}</h2>
