@@ -19,13 +19,15 @@ const Button = ({
 }: ButtonProps) => {
   return (
     <button
-      className={cn(`rounded-lg px-2.5 py-1.5 button btn-${style}`, className)}
+      className={cn(
+        `rounded-lg px-2.5 py-1.5 flex items-center justify-center gap-0.5 button btn-${style}`,
+        disabled && "hover:cursor-not-allowed!",
+        className
+      )}
       disabled={disabled}
       onClick={action}
     >
-      <span className="flex items-center justify-center gap-0.5">
-        {children}
-      </span>
+      {children}
     </button>
   );
 };
