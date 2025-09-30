@@ -1,23 +1,34 @@
-import { fetchProductsWithDetails } from "@/queries/products-queries";
 import type { ProductWithCategoryAndImagesType } from "@/types/Types";
-import { useQuery } from "@tanstack/react-query";
 import DotVerticalIcon from "@icons/dots-vertical.svg?react";
+import { useProductsContext } from "@/context/ProductsContext";
+import { useState } from "react";
 
-const ProductsTable = () => {
-  const { data: products, isLoading } = useQuery<
-    ProductWithCategoryAndImagesType[]
-  >({
-    queryKey: ["productsWithDetails"],
-    queryFn: fetchProductsWithDetails,
-  });
+interface ProductsTableProps {
+  products: ProductWithCategoryAndImagesType[];
+  isLoading: boolean;
+}
+
+const ProductsTable = ({ products, isLoading }: ProductsTableProps) => {
+  const { searchTerm } = useProductsContext();
+  const [filter, setFilter] = useState<"category" | "price" | null>(null);
 
   if (isLoading) {
     return <p>Loading</p>;
   }
 
-  if (!products) {
-    return <p>not found</p>;
-  }
+  const sortedProducts = products.sort((a, b) =>
+    a.category.name.localeCompare(b.category.name)
+  );
+
+  const searchedProducts = sortedProducts.filter((p) =>
+    p.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const filteredProducts = searchTerm
+    ? searchedProducts
+    : filter
+    ? sortedProducts
+    : products;
 
   console.log(products[0].productImage[0]);
 
@@ -43,7 +54,7 @@ const ProductsTable = () => {
         </tr>
       </thead>
       <tbody>
-        {products.map((product) => (
+        {filteredProducts.map((product) => (
           <tr className="border-b border-b-gray-200 font-medium">
             <td className="flex gap-2 items-center px-2 py-1">
               <input

@@ -4,8 +4,23 @@ import SearchIcon from "@icons/search.svg?react";
 import PlusIcon from "@icons/plus.svg?react";
 import SortIcon from "@icons/sort.svg?react";
 import AdminSideBar from "@/components/AdminSideBar";
+import type { ProductWithCategoryAndImagesType } from "@/types/Types";
+import { fetchProductsWithDetails } from "@/queries/products-queries";
+import { useQuery } from "@tanstack/react-query";
+import { useProductsContext } from "@/context/ProductsContext";
 
 const StoreManagementPage = () => {
+  const { searchTerm, setSearchTerm } = useProductsContext();
+  const { data: products, isLoading } = useQuery<
+    ProductWithCategoryAndImagesType[]
+  >({
+    queryKey: ["productsWithDetails"],
+    queryFn: fetchProductsWithDetails,
+  });
+
+  if (!products) {
+    return <p>not found</p>;
+  }
   return (
     <div className="min-h-screen bg-gray-50 flex gap-2">
       <AdminSideBar />
@@ -36,6 +51,8 @@ const StoreManagementPage = () => {
                 type="text"
                 placeholder="Search anything"
                 className="focus:outline-0"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
             <div>
@@ -45,7 +62,7 @@ const StoreManagementPage = () => {
               </Button>
             </div>
           </div>
-          <ProductsTable />
+          <ProductsTable products={products} isLoading={isLoading} />
         </div>
       </div>
     </div>
