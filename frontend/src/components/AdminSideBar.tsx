@@ -65,7 +65,7 @@ const AdminSideBar = () => {
               disabled={true}
               style="transparent"
               action={() => {}}
-              className="w-full border-none! border-l border-l-light-gray hover:bg-white/10! text-gray-400! 
+              className="w-full border-none! border-l border-l-light-gray text-gray-400! 
           gap-2 font-light! justify-start"
             >
               <CornerDownRightIcon className="w-4 h-4" />
@@ -75,7 +75,7 @@ const AdminSideBar = () => {
               disabled={true}
               style="transparent"
               action={() => {}}
-              className="w-full border-none! border-l border-l-light-gray hover:bg-white/10! text-gray-400! 
+              className="w-full border-none! border-l border-l-light-gray text-gray-400! 
           gap-2 font-light! justify-start"
             >
               <CornerDownRightIcon className="w-4 h-4" />
@@ -86,7 +86,7 @@ const AdminSideBar = () => {
             disabled={true}
             style="transparent"
             action={() => {}}
-            className="w-full border-none! hover:bg-white/10! text-gray-400! font-light! justify-start gap-2"
+            className="w-full border-none! text-gray-400! font-light! justify-start gap-2"
           >
             <SettingsIcon />
             <p>Settings</p>
