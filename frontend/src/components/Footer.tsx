@@ -1,10 +1,18 @@
 import { Link } from "react-router-dom";
 import Button from "./Button/Button";
+import { cn } from "@/utils/common";
 
-const Footer = () => {
+interface FooterProps {
+  className?: string;
+}
+
+const Footer = ({ className }: FooterProps) => {
   return (
     <footer
-      className="bg-primary-bg flex flex-col p-6 gap-10 md:flex-row md:justify-between w-full md:p-16 mt-20"
+      className={cn(
+        "bg-primary-bg flex flex-col p-6 gap-10 md:flex-row md:justify-between w-full md:p-16 mt-20",
+        className
+      )}
       aria-label="Footer navigation"
     >
       <div className="flex flex-col gap-5 flex-1">

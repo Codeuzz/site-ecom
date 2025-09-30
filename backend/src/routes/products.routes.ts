@@ -7,6 +7,8 @@ const router = Router();
 
 router.get("/", productsController.getAll);
 
+router.get("/with-details", productsController.getAllWithDetails);
+
 router.get("/:id", productsController.get);
 
 router.post("/", isAuthenticated, isAdmin, productsController.create);

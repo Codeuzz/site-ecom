@@ -6,7 +6,7 @@ interface ButtonProps {
   action: () => void;
   children: ReactNode;
   className?: string;
-  style: "white" | "dark" | "transparent" | "purple";
+  style: "white" | "dark" | "transparent" | "purple" | "light";
   disabled?: boolean;
 }
 
@@ -19,11 +19,15 @@ const Button = ({
 }: ButtonProps) => {
   return (
     <button
-      className={cn(`rounded-lg px-4 py-2 button btn-${style}`, className)}
+      className={cn(
+        `rounded-lg px-2.5 py-1.5 flex items-center justify-center gap-0.5 button btn-${style}`,
+        disabled && "hover:cursor-not-allowed!",
+        className
+      )}
       disabled={disabled}
       onClick={action}
     >
-      <span>{children}</span>
+      {children}
     </button>
   );
 };
