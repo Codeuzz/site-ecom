@@ -8,9 +8,11 @@ import type { ProductWithCategoryAndImagesType } from "@/types/Types";
 import { fetchProductsWithDetails } from "@/queries/products-queries";
 import { useQuery } from "@tanstack/react-query";
 import { useProductsContext } from "@/context/ProductsContext";
+import { useEffect, useState } from "react";
 
 const StoreManagementPage = () => {
   const { searchTerm, setSearchTerm } = useProductsContext();
+  const [filters, setFilters] = useState<("category" | "price" | "sold")[]>([]);
   const { data: products, isLoading } = useQuery<
     ProductWithCategoryAndImagesType[]
   >({
@@ -18,9 +20,14 @@ const StoreManagementPage = () => {
     queryFn: fetchProductsWithDetails,
   });
 
+  useEffect(() => {
+    return () => setSearchTerm("");
+  }, []);
+
   if (!products) {
     return <p>not found</p>;
   }
+
   return (
     <div className="min-h-screen bg-gray-50 flex gap-2">
       <AdminSideBar />
@@ -62,7 +69,11 @@ const StoreManagementPage = () => {
               </Button>
             </div>
           </div>
-          <ProductsTable products={products} isLoading={isLoading} />
+          <ProductsTable
+            filters={filters}
+            products={products}
+            isLoading={isLoading}
+          />
         </div>
       </div>
     </div>

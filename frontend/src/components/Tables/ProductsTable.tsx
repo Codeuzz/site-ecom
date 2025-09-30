@@ -1,38 +1,47 @@
 import type { ProductWithCategoryAndImagesType } from "@/types/Types";
 import DotVerticalIcon from "@icons/dots-vertical.svg?react";
 import { useProductsContext } from "@/context/ProductsContext";
-import { useState } from "react";
 
 interface ProductsTableProps {
   products: ProductWithCategoryAndImagesType[];
   isLoading: boolean;
+  filters: ("category" | "price" | "sold")[];
 }
 
-const ProductsTable = ({ products, isLoading }: ProductsTableProps) => {
+const ProductsTable = ({
+  products,
+  isLoading,
+  filters,
+}: ProductsTableProps) => {
   const { searchTerm } = useProductsContext();
-  const [filter, setFilter] = useState<"category" | "price" | null>(null);
 
   if (isLoading) {
     return <p>Loading</p>;
   }
 
-  const sortedProducts = products.sort((a, b) =>
-    a.category.name.localeCompare(b.category.name)
-  );
+  let sortedProducts = [...products];
+
+  if (filters.includes("category")) {
+    sortedProducts.sort((a, b) =>
+      a.category.name.localeCompare(b.category.name)
+    );
+  }
+
+  if (filters.includes("price")) {
+    sortedProducts.sort((a, b) => a.price - b.price);
+  }
+
+  // if (filters.includes("sold")) {
+  //   sortedProducts.sort((a, b) => b.sold - a.sold);
+  // }
 
   const searchedProducts = sortedProducts.filter((p) =>
     p.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const filteredProducts = searchTerm
-    ? searchedProducts
-    : filter
-    ? sortedProducts
-    : products;
+  const filteredProducts =
+    searchTerm.length > 0 ? searchedProducts : sortedProducts;
 
-  console.log(products[0].productImage[0]);
-
-  console.log(products);
   return (
     <table className="w-full">
       <thead>
