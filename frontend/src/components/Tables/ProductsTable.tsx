@@ -5,14 +5,10 @@ import { useProductsContext } from "@/context/ProductsContext";
 interface ProductsTableProps {
   products: ProductWithCategoryAndImagesType[];
   isLoading: boolean;
-  filters: ("category" | "price" | "sold")[];
+  sortBy: "category" | "price" | "sold" | null;
 }
 
-const ProductsTable = ({
-  products,
-  isLoading,
-  filters,
-}: ProductsTableProps) => {
+const ProductsTable = ({ products, isLoading, sortBy }: ProductsTableProps) => {
   const { searchTerm } = useProductsContext();
 
   if (isLoading) {
@@ -21,24 +17,20 @@ const ProductsTable = ({
 
   let sortedProducts = [...products];
 
-  if (filters.includes("category")) {
+  if (sortBy === "category") {
     sortedProducts.sort((a, b) =>
       a.category.name.localeCompare(b.category.name)
     );
-  }
-
-  if (filters.includes("price")) {
+  } else if (sortBy === "price") {
     sortedProducts.sort((a, b) => a.price - b.price);
   }
-
-  // if (filters.includes("sold")) {
+  // else if (sortBy === "sold") {
   //   sortedProducts.sort((a, b) => b.sold - a.sold);
   // }
 
   const searchedProducts = sortedProducts.filter((p) =>
     p.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
-
   const filteredProducts =
     searchTerm.length > 0 ? searchedProducts : sortedProducts;
 

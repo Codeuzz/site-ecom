@@ -9,10 +9,14 @@ import { fetchProductsWithDetails } from "@/queries/products-queries";
 import { useQuery } from "@tanstack/react-query";
 import { useProductsContext } from "@/context/ProductsContext";
 import { useEffect, useState } from "react";
+import { cn } from "@/utils/common";
 
 const StoreManagementPage = () => {
   const { searchTerm, setSearchTerm } = useProductsContext();
-  const [filters, setFilters] = useState<("category" | "price" | "sold")[]>([]);
+  const [sortBy, setSortBy] = useState<"category" | "price" | "sold" | null>(
+    null
+  );
+  const [isFilterOpen, setFilterOpen] = useState<boolean>(false);
   const { data: products, isLoading } = useQuery<
     ProductWithCategoryAndImagesType[]
   >({
@@ -27,6 +31,12 @@ const StoreManagementPage = () => {
   if (!products) {
     return <p>not found</p>;
   }
+
+  const sortOptions: ("category" | "price" | "sold" | null)[] = [
+    "sold",
+    "category",
+    "price",
+  ];
 
   return (
     <div className="min-h-screen bg-gray-50 flex gap-2">
@@ -63,14 +73,37 @@ const StoreManagementPage = () => {
               />
             </div>
             <div>
-              <Button style="light" action={() => "Sort"}>
-                <span>Sort</span>
-                <SortIcon className="w-4 h-4" />
-              </Button>
+              <div className="relative">
+                <Button style="light" action={() => setFilterOpen(true)}>
+                  <span>Sort</span>
+                  <SortIcon className="w-4 h-4" />
+                </Button>
+                {isFilterOpen && (
+                  <div className="rounded-lg absolute flex flex-col items-start top-9 right-2 shadow-md bg-gray-50">
+                    {sortOptions.map((sortChoice) => (
+                      <button
+                        disabled={sortChoice === "sold"}
+                        onClick={() => {
+                          setSortBy(sortChoice);
+                          setFilterOpen(false);
+                        }}
+                        className={cn(
+                          "py-2 px-3 hover:bg-gray-100 text-start w-full font-medium rounded-lg",
+                          sortBy === sortChoice && "bg-light-gray",
+                          sortChoice === "sold" &&
+                            "hover:cursor-not-allowed! hover:bg-gray-50"
+                        )}
+                      >
+                        {sortChoice}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
           <ProductsTable
-            filters={filters}
+            sortBy={sortBy}
             products={products}
             isLoading={isLoading}
           />
