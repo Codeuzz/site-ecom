@@ -94,7 +94,7 @@ const LoginPage = () => {
 
           <button
             type="submit"
-            className="py-2 text-text bg-primary rounded-xl"
+            className="py-2 text-black bg-primary rounded-xl"
             disabled={isPending}
           >
             Submit
