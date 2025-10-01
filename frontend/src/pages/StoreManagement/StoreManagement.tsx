@@ -50,7 +50,7 @@ const StoreManagementPage = () => {
             Store Management
           </h3>
           <div className="flex gap-2 items-center">
-            <Button action={() => setAddProductOpen(true)} style="purple">
+            <Button action={() => setAddProductOpen(true)} style="blue">
               <PlusIcon className="w-4 h-4 font-semibold" />
               <span className="font-medium">New Product</span>
             </Button>
