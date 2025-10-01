@@ -10,6 +10,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useProductsContext } from "@/context/ProductsContext";
 import { useEffect, useState } from "react";
 import { cn } from "@/utils/common";
+import AddProductModal from "@/modals/AddProductModal";
 
 const StoreManagementPage = () => {
   const { searchTerm, setSearchTerm } = useProductsContext();
@@ -17,6 +18,8 @@ const StoreManagementPage = () => {
     null
   );
   const [isFilterOpen, setFilterOpen] = useState<boolean>(false);
+  const [isAddProductOpen, setAddProductOpen] = useState<boolean>(false);
+
   const { data: products, isLoading } = useQuery<
     ProductWithCategoryAndImagesType[]
   >({
@@ -39,7 +42,7 @@ const StoreManagementPage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 flex gap-2">
+    <div className="min-h-screen bg-gray-50 flex gap-2 relative">
       <AdminSideBar />
       <div className="flex flex-col gap-4 p-4 flex-1">
         <div className="flex justify-between items-center">
@@ -47,12 +50,12 @@ const StoreManagementPage = () => {
             Store Management
           </h3>
           <div className="flex gap-2 items-center">
-            <Button action={() => ""} style="purple">
+            <Button action={() => setAddProductOpen(true)} style="purple">
               <PlusIcon className="w-4 h-4 font-semibold" />
               <span className="font-medium">New Product</span>
             </Button>
             <Button
-              action={() => ""}
+              action={() => setAddProductOpen(true)}
               style="transparent"
               className="p-2 border-light-gray!"
             >
@@ -109,6 +112,10 @@ const StoreManagementPage = () => {
           />
         </div>
       </div>
+      <AddProductModal
+        open={isAddProductOpen}
+        onClose={() => setAddProductOpen(false)}
+      />
     </div>
   );
 };
