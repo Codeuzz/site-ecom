@@ -86,7 +86,7 @@ const EditDetails = ({ user }: EditDetailsProps) => {
 
         <button
           type="submit"
-          className="py-2 text-text bg-primary rounded-lg"
+          className="py-2 text-black bg-primary rounded-lg"
           disabled={isPending}
         >
           Submit
