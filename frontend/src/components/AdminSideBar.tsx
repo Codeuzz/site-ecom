@@ -30,14 +30,13 @@ const AdminSideBar = () => {
   return (
     <div className="bg-primary-bg h-screen w-60 py-3 px-2 flex flex-col justify-between">
       <div className=" flex flex-col gap-1">
-        <Button
-          style="transparent"
-          action={() => {}}
-          className="w-full border-none! text-white! justify-start"
+        <Link
+          to="/home"
+          className="w-full text-white! justify-start flex gap-0.5 items-center"
         >
           <PackageIcon />
           <p>Shopy</p>
-        </Button>
+        </Link>
         <div className="flex flex-col gap-2 p-4">
           <Button
             style="transparent"

@@ -16,13 +16,14 @@ const Footer = ({ className }: FooterProps) => {
       aria-label="Footer navigation"
     >
       <div className="flex flex-col gap-5 flex-1">
-        <h3>Earn up to $50 per Purchase as an Affiliate</h3>
+        <h3>Subscribe to Our Newsletter</h3>
         <p className="text-text-2">
-          Promote our template and earn real money! Dean offers a vary lucrative
-          affiliate program that let's you get 20-30% of our revenue.
+          Join our newsletter to receive exclusive discounts, early access to
+          new arrivals, and the latest store. Everything delivered straight to
+          your inbox.
         </p>
         <Button className="w-fit" style="white" action={() => {}}>
-          Become an affiliate
+          Subscribe
         </Button>
       </div>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-start gap-10 md:justify-end flex-1">
@@ -38,22 +39,22 @@ const Footer = ({ className }: FooterProps) => {
             Products
           </Link>
           <Link to="/reviews/new" className="text-text-2 text-sm">
-            Leave Review
+            Customer Reviews
           </Link>
         </nav>
         <nav className="flex flex-col gap-6 lg:px-8">
           <p className="text-white font-semibold">Information</p>
           <Link to="/home" className="text-text-2 text-sm">
-            By base Supply
+            About Us
           </Link>
           <Link to="/home" className="text-text-2 text-sm">
-            Design by Framer
+            Meet the Team
           </Link>
           <Link to="/home" className="text-text-2 text-sm">
-            Buy this template
+            Gift Cards
           </Link>
           <Link to="/home" className="text-text-2 text-sm">
-            X (twitter)
+            Follow us on X
           </Link>
         </nav>
       </div>
