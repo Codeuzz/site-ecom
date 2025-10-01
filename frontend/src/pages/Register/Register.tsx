@@ -4,7 +4,7 @@ import EyeOffIcon from "@icons/eye-off.svg?react";
 import { registerSchema } from "@/schemas/register-schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import type { RegisterFormType } from "@/types/register-form-types";
+import type { RegisterFormType } from "@/types/forms/register-form-types";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import api from "@/api/axios";
 import FieldErrorMessage from "@/components/FieldErrorMessage";

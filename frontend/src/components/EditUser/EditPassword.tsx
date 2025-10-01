@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import type {
   EditPasswordFormType,
   EditPasswordPayload,
-} from "@customTypes/edit-password-form-types";
+} from "@/types/forms/edit-password-form-types";
 import { editPasswordSchema } from "@schemas/edit-password-schema";
 import { useMutation } from "@tanstack/react-query";
 import api from "@/api/axios";

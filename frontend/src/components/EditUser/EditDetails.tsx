@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import type { EditDetailsFormType } from "@customTypes/edit-details-form-types";
+import type { EditDetailsFormType } from "@/types/forms/edit-details-form-types";
 import { editDetailsSchema } from "@schemas/edit-details-schema";
 import { useMutation } from "@tanstack/react-query";
 import api from "@/api/axios";
