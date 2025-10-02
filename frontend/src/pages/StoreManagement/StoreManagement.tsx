@@ -42,9 +42,9 @@ const StoreManagementPage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 flex gap-2 relative">
+    <div className="min-h-screen bg-gray-50 flex gap-2 relative h-screen">
       <AdminSideBar />
-      <div className="flex flex-col gap-4 p-4 flex-1">
+      <div className="flex flex-col gap-4 p-4 flex-1 overflow-y-auto">
         <div className="flex justify-between items-center">
           <h3 className="font-semibold text-black! text-lg!">
             Store Management

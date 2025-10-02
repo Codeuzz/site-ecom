@@ -56,7 +56,10 @@ const ProductsTable = ({ products, isLoading, sortBy }: ProductsTableProps) => {
       </thead>
       <tbody>
         {filteredProducts.map((product) => (
-          <tr className="border-b border-b-gray-200 font-medium">
+          <tr
+            className="border-b border-b-gray-200 font-medium"
+            key={product.id}
+          >
             <td className="flex gap-2 items-center px-2 py-1">
               <input
                 type="checkbox"

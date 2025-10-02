@@ -8,7 +8,7 @@ interface ButtonProps {
   className?: string;
   style: "white" | "dark" | "transparent" | "purple" | "light" | "blue";
   disabled?: boolean;
-  submit?: boolean;
+  type?: "submit" | "reset" | "button";
 }
 
 const Button = ({
@@ -17,11 +17,11 @@ const Button = ({
   className,
   style,
   disabled = false,
-  submit = false,
+  type = "button",
 }: ButtonProps) => {
   return (
     <button
-      type={submit ? "submit" : "button"}
+      type={type}
       className={cn(
         `rounded-lg px-2.5 py-1.5 flex items-center justify-center gap-0.5 button btn-${style}`,
         disabled && "hover:cursor-not-allowed!",

@@ -1,7 +1,13 @@
 import Button from "@/components/Button/Button";
 import { fetchCategories } from "@/queries/categories-queries";
+import { createProduct } from "@/queries/products-queries";
+import { NewProductSchema } from "@/schemas/new-product-schema";
+import type { NewProductFormType } from "@/types/forms/new-product-form-types";
+
 import Modal from "@components/Modal";
-import { useQuery } from "@tanstack/react-query";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { useForm, type SubmitHandler } from "react-hook-form";
 
 interface AddProductModalProps {
   open: boolean;
@@ -12,14 +18,37 @@ const AddProductModal = ({ open, onClose }: AddProductModalProps) => {
     queryKey: ["categories"],
     queryFn: fetchCategories,
   });
-  if (!open || isLoading || !categories) return null;
+
+  const mutation = useMutation({
+    mutationFn: createProduct,
+    onSuccess: (data) => {
+      console.log("Product created:", data);
+    },
+    onError: (err) => {
+      console.error("Error creating product:", err);
+    },
+  });
+
+  const { register, handleSubmit, reset } = useForm<NewProductFormType>({
+    resolver: zodResolver(NewProductSchema),
+  });
+
+  const onSubmit: SubmitHandler<NewProductFormType> = (data) => {
+    console.log("data submitted:", data);
+    mutation.mutate(data);
+    reset();
+    onClose();
+  };
+
+  if (!open || !categories || isLoading) return null;
   return (
     <Modal title="Add New Product" onClose={onClose}>
-      <form className="flex flex-col gap-3">
+      <form className="flex flex-col gap-3" onSubmit={handleSubmit(onSubmit)}>
         <div className="grid grid-cols-2 gap-3">
           <label className="flex flex-col">
             <span className="font-medium text-sm">Name</span>{" "}
             <input
+              {...register("name")}
               type="text"
               className="border border-line-2 rounded-lg focus:outline-none p-1"
             />
@@ -27,13 +56,17 @@ const AddProductModal = ({ open, onClose }: AddProductModalProps) => {
           <label className="flex flex-col">
             <span className="font-medium text-sm">Price</span>{" "}
             <input
-              type="text"
+              {...register("price")}
+              type="number"
               className="border border-line-2 rounded-lg focus:outline-none p-1"
             />
           </label>
           <label className="flex flex-col">
             <span className="font-medium text-sm">Category</span>{" "}
-            <select className="border border-line-2 rounded-lg focus:outline-none p-1 capitalize">
+            <select
+              {...register("categoryId")}
+              className="border border-line-2 rounded-lg focus:outline-none p-1 capitalize"
+            >
               {categories.map((cat) => (
                 <option value={cat.id} key={cat.id}>
                   {cat.name}
@@ -44,7 +77,7 @@ const AddProductModal = ({ open, onClose }: AddProductModalProps) => {
         </div>
 
         <Button
-          submit
+          type="submit"
           style="blue"
           action={() => ""}
           className="self-end p-2.5"

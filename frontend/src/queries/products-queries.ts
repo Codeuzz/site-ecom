@@ -1,4 +1,5 @@
 import api from "@/api/axios";
+import type { NewProductFormType } from "@/types/forms/new-product-form-types";
 import type {
   ProductImageType,
   ProductWithCategoryAndImagesType,
@@ -54,6 +55,24 @@ export const fetchProductsWithDetails = async (): Promise<
       `/products/with-details`
     );
 
+    return res.data.data;
+  } catch (err: any) {
+    const message = err instanceof Error ? err.message : "Unknown error";
+    throw new Error(`Error fetching product: ${message}`);
+  }
+};
+
+export const createProduct = async ({
+  name,
+  price,
+  categoryId,
+}: NewProductFormType): Promise<NewProductFormType> => {
+  try {
+    const res = await api.post<{ data: NewProductFormType }>("/products", {
+      name,
+      price,
+      categoryId,
+    });
     return res.data.data;
   } catch (err: any) {
     const message = err instanceof Error ? err.message : "Unknown error";
