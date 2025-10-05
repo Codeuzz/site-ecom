@@ -1,4 +1,5 @@
 import Button from "@/components/Button/Button";
+import FieldErrorMessage from "@/components/FieldErrorMessage";
 import { fetchCategories } from "@/queries/categories-queries";
 import { createProduct } from "@/queries/products-queries";
 import { NewProductSchema } from "@/schemas/new-product-schema";
@@ -29,12 +30,13 @@ const AddProductModal = ({ open, onClose }: AddProductModalProps) => {
     },
   });
 
-  const { register, handleSubmit, reset } = useForm<NewProductFormType>({
-    resolver: zodResolver(NewProductSchema),
-  });
+  const { register, handleSubmit, reset, formState } =
+    useForm<NewProductFormType>({
+      resolver: zodResolver(NewProductSchema),
+    });
 
   const onSubmit: SubmitHandler<NewProductFormType> = (data) => {
-    console.log("data submitted:", data);
+    console.log("data submitted:", data.image?.[0]);
     mutation.mutate(data);
     reset();
     onClose();
@@ -44,6 +46,35 @@ const AddProductModal = ({ open, onClose }: AddProductModalProps) => {
   return (
     <Modal title="Add New Product" onClose={onClose}>
       <form className="flex flex-col gap-3" onSubmit={handleSubmit(onSubmit)}>
+        <label className="flex flex-col">
+          <span className="font-medium text-sm">Image</span>
+          <FieldErrorMessage error={formState.errors.image} />
+          <input
+            type="file"
+            accept="image/*"
+            {...register("image")}
+            className="border rounded-lg p-1"
+            onChange={async (e) => {
+              const file = e.target.files?.[0];
+              if (!file) return;
+
+              const formData = new FormData();
+              formData.append("file", file);
+              formData.append("upload_preset", "images-site-ecom");
+
+              const res = await fetch(
+                "https://api.cloudinary.com/v1_1/dj9prxvdl/image/upload",
+                {
+                  method: "POST",
+                  body: formData,
+                }
+              );
+
+              const data = await res.json();
+              console.log("Cloudinary URL:", data);
+            }}
+          />
+        </label>
         <div className="grid grid-cols-2 gap-3">
           <label className="flex flex-col">
             <span className="font-medium text-sm">Name</span>{" "}

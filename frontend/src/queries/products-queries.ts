@@ -66,12 +66,14 @@ export const createProduct = async ({
   name,
   price,
   categoryId,
+  image,
 }: NewProductFormType): Promise<NewProductFormType> => {
   try {
     const res = await api.post<{ data: NewProductFormType }>("/products", {
       name,
       price,
       categoryId,
+      image,
     });
     return res.data.data;
   } catch (err: any) {
