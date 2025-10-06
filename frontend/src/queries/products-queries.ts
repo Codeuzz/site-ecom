@@ -1,6 +1,7 @@
 import api from "@/api/axios";
 import type { NewProductFormType } from "@/types/forms/new-product-form-types";
 import type {
+  ImagePayloadType,
   ProductImageType,
   ProductWithCategoryAndImagesType,
 } from "@/types/Types";
@@ -26,6 +27,29 @@ export const fetchImagesByProductId = async (
   } catch (err: any) {
     const message = err instanceof Error ? err.message : "Unknown error";
     throw new Error(`Error fetching product images: ${message}`);
+  }
+};
+
+export const createProductImage = async ({
+  productId,
+  url,
+  altText,
+}: ImagePayloadType) => {
+  try {
+    if (!productId) {
+      console.log("productId is necessary");
+    }
+    const res = await api.post<{ data: ImagePayloadType }>(`/product-images/`, {
+      productId,
+      url,
+      altText,
+    });
+
+    console.log("image res.data: ", res.data);
+    return res.data.data;
+  } catch (err: any) {
+    const message = err instanceof Error ? err.message : "Unknown error";
+    throw new Error(`Error posting product images: ${message}`);
   }
 };
 
@@ -66,14 +90,12 @@ export const createProduct = async ({
   name,
   price,
   categoryId,
-  image,
 }: NewProductFormType): Promise<NewProductFormType> => {
   try {
     const res = await api.post<{ data: NewProductFormType }>("/products", {
       name,
       price,
       categoryId,
-      image,
     });
     return res.data.data;
   } catch (err: any) {

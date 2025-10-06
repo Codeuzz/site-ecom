@@ -1,13 +1,14 @@
 import Button from "@/components/Button/Button";
 import FieldErrorMessage from "@/components/FieldErrorMessage";
 import { fetchCategories } from "@/queries/categories-queries";
-import { createProduct } from "@/queries/products-queries";
+import { createProduct, createProductImage } from "@/queries/products-queries";
 import { NewProductSchema } from "@/schemas/new-product-schema";
 import type { NewProductFormType } from "@/types/forms/new-product-form-types";
 
 import Modal from "@components/Modal";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import axios from "axios";
 import { useForm, type SubmitHandler } from "react-hook-form";
 
 interface AddProductModalProps {
@@ -19,8 +20,9 @@ const AddProductModal = ({ open, onClose }: AddProductModalProps) => {
     queryKey: ["categories"],
     queryFn: fetchCategories,
   });
+  const queryClient = useQueryClient();
 
-  const mutation = useMutation({
+  const productMutation = useMutation({
     mutationFn: createProduct,
     onSuccess: (data) => {
       console.log("Product created:", data);
@@ -30,16 +32,55 @@ const AddProductModal = ({ open, onClose }: AddProductModalProps) => {
     },
   });
 
+  const imageMutation = useMutation({
+    mutationFn: createProductImage,
+    onSuccess: (data) => {
+      console.log("Image created:", data);
+      queryClient.invalidateQueries({ queryKey: ["productsWithDetails"] });
+    },
+    onError: (err) => {
+      console.error("Error creating image:", err);
+    },
+  });
+
   const { register, handleSubmit, reset, formState } =
     useForm<NewProductFormType>({
       resolver: zodResolver(NewProductSchema),
     });
 
-  const onSubmit: SubmitHandler<NewProductFormType> = (data) => {
-    console.log("data submitted:", data.image?.[0]);
-    mutation.mutate(data);
+  const onSubmit: SubmitHandler<NewProductFormType> = async ({
+    name,
+    price,
+    categoryId,
+    image,
+  }) => {
+    console.log("data submitted:", image?.[0]);
+    const formData = new FormData();
+    let url;
+    if (image) {
+      formData.append("file", image?.[0]);
+      formData.append("upload_preset", "images-site-ecom");
+      const res = await axios.post(
+        "https://api.cloudinary.com/v1_1/dj9prxvdl/image/upload",
+        formData
+      );
+
+      url = res.data.secure_url;
+    }
+
+    const product: any = await productMutation.mutateAsync({
+      name,
+      price,
+      categoryId,
+      image: url,
+    });
+    console.log("product ici: ", product);
+    const productId = await product[0].id;
+    const altText = name;
+    imageMutation.mutate({ productId, url, altText });
     reset();
     onClose();
+    queryClient.invalidateQueries({ queryKey: ["productsWithDetails"] });
   };
 
   if (!open || !categories || isLoading) return null;
@@ -54,25 +95,22 @@ const AddProductModal = ({ open, onClose }: AddProductModalProps) => {
             accept="image/*"
             {...register("image")}
             className="border rounded-lg p-1"
-            onChange={async (e) => {
-              const file = e.target.files?.[0];
-              if (!file) return;
+            // onChange={async (e) => {
+            //   const file = e.target.files?.[0];
+            //   if (!file) return;
 
-              const formData = new FormData();
-              formData.append("file", file);
-              formData.append("upload_preset", "images-site-ecom");
+            //   const formData = new FormData();
+            //   formData.append("file", file);
+            //   formData.append("upload_preset", "images-site-ecom");
 
-              const res = await fetch(
-                "https://api.cloudinary.com/v1_1/dj9prxvdl/image/upload",
-                {
-                  method: "POST",
-                  body: formData,
-                }
-              );
+            //   const res = await axios.post(
+            //     "https://api.cloudinary.com/v1_1/dj9prxvdl/image/upload",
+            //     formData
+            //   );
 
-              const data = await res.json();
-              console.log("Cloudinary URL:", data);
-            }}
+            //   const data = res.data;
+            //   console.log("Cloudinary URL:", data.secure_url);
+            // }}
           />
         </label>
         <div className="grid grid-cols-2 gap-3">
