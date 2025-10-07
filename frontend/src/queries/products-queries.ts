@@ -3,6 +3,7 @@ import type { NewProductFormType } from "@/types/forms/new-product-form-types";
 import type {
   ImagePayloadType,
   ProductImageType,
+  ProductsType,
   ProductWithCategoryAndImagesType,
 } from "@/types/Types";
 
@@ -86,6 +87,26 @@ export const fetchProductsWithDetails = async (): Promise<
   }
 };
 
+export const fetchProducts = async (
+  ids?: string[]
+): Promise<ProductsType[]> => {
+  try {
+    if (ids) {
+      const res = await Promise.all(
+        ids.map((id) => api.get<{ data: ProductsType }>(`/products/${id}`))
+      );
+      return res.map((r) => r.data.data);
+    } else {
+      const res = await api.get<{ data: ProductsType[] }>(`/products/`);
+
+      return res.data.data;
+    }
+  } catch (err: any) {
+    const message = err instanceof Error ? err.message : "Unknown error";
+    throw new Error(`Error fetching product: ${message}`);
+  }
+};
+
 export const createProduct = async ({
   name,
   price,
@@ -98,6 +119,18 @@ export const createProduct = async ({
       categoryId,
     });
     return res.data.data;
+  } catch (err: any) {
+    const message = err instanceof Error ? err.message : "Unknown error";
+    throw new Error(`Error fetching product: ${message}`);
+  }
+};
+
+export const deleteProducts = async (selectedIds: string[]) => {
+  try {
+    const res = await Promise.all(
+      selectedIds.map((id) => api.delete(`/products/${id}`))
+    );
+    return res.map((r) => r.data.data);
   } catch (err: any) {
     const message = err instanceof Error ? err.message : "Unknown error";
     throw new Error(`Error fetching product: ${message}`);

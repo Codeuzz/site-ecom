@@ -3,14 +3,16 @@ import ProductsTable from "@/components/Tables/ProductsTable";
 import SearchIcon from "@icons/search.svg?react";
 import PlusIcon from "@icons/plus.svg?react";
 import SortIcon from "@icons/sort.svg?react";
+import TrashIcon from "@icons/trash.svg?react";
 import AdminSideBar from "@/components/AdminSideBar";
 import type { ProductWithCategoryAndImagesType } from "@/types/Types";
 import { fetchProductsWithDetails } from "@/queries/products-queries";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useProductsContext } from "@/context/ProductsContext";
 import { useEffect, useState } from "react";
 import { cn } from "@/utils/common";
 import AddProductModal from "@/modals/AddProductModal";
+import ConfirmDeleteModal from "@/modals/ConfirmDeleteModal";
 
 const StoreManagementPage = () => {
   const { searchTerm, setSearchTerm } = useProductsContext();
@@ -19,6 +21,10 @@ const StoreManagementPage = () => {
   );
   const [isFilterOpen, setFilterOpen] = useState<boolean>(false);
   const [isAddProductOpen, setAddProductOpen] = useState<boolean>(false);
+  const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
+  const [isConfirmDeleteOpen, setConfirmDeleteOpen] = useState<boolean>(false);
+
+  const queryClient = useQueryClient();
 
   const { data: products, isLoading } = useQuery<
     ProductWithCategoryAndImagesType[]
@@ -76,8 +82,20 @@ const StoreManagementPage = () => {
               />
             </div>
             <div>
-              <div className="relative">
-                <Button style="light" action={() => setFilterOpen(true)}>
+              <div className="relative flex gap-4 items-center">
+                {selectedProducts.length > 0 && (
+                  <Button
+                    style="transparent"
+                    className="border-none! p-0"
+                    action={() => setConfirmDeleteOpen(true)}
+                  >
+                    <TrashIcon className="text-red-500" />
+                  </Button>
+                )}
+                <Button
+                  style="light"
+                  action={() => setFilterOpen(!isFilterOpen)}
+                >
                   <span>Sort</span>
                   <SortIcon className="w-4 h-4" />
                 </Button>
@@ -91,7 +109,7 @@ const StoreManagementPage = () => {
                           setFilterOpen(false);
                         }}
                         className={cn(
-                          "py-2 px-3 hover:bg-gray-100 text-start w-full font-medium rounded-lg",
+                          "py-2 px-3 hover:bg-gray-100 text-start w-full font-medium rounded-lg capitalize",
                           sortBy === sortChoice && "bg-light-gray",
                           sortChoice === "sold" &&
                             "hover:cursor-not-allowed! hover:bg-gray-50"
@@ -109,12 +127,22 @@ const StoreManagementPage = () => {
             sortBy={sortBy}
             products={products}
             isLoading={isLoading}
+            selectedProducts={selectedProducts}
+            setSelectedProducts={setSelectedProducts}
           />
         </div>
       </div>
       <AddProductModal
         open={isAddProductOpen}
         onClose={() => setAddProductOpen(false)}
+      />
+      <ConfirmDeleteModal
+        selectedProducts={selectedProducts}
+        open={isConfirmDeleteOpen}
+        onClose={() => {
+          queryClient.invalidateQueries({ queryKey: ["products"] });
+          setConfirmDeleteOpen(false);
+        }}
       />
     </div>
   );

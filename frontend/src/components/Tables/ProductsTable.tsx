@@ -6,10 +6,24 @@ interface ProductsTableProps {
   products: ProductWithCategoryAndImagesType[];
   isLoading: boolean;
   sortBy: "category" | "price" | "sold" | null;
+  selectedProducts: string[];
+  setSelectedProducts: React.Dispatch<React.SetStateAction<string[]>>;
 }
 
-const ProductsTable = ({ products, isLoading, sortBy }: ProductsTableProps) => {
+const ProductsTable = ({
+  products,
+  isLoading,
+  sortBy,
+  selectedProducts,
+  setSelectedProducts,
+}: ProductsTableProps) => {
   const { searchTerm } = useProductsContext();
+
+  const handleCheck = (id: string) => {
+    setSelectedProducts((prev) =>
+      prev.includes(id) ? prev.filter((pid) => pid !== id) : [...prev, id]
+    );
+  };
 
   if (isLoading) {
     return <p>Loading</p>;
@@ -34,6 +48,10 @@ const ProductsTable = ({ products, isLoading, sortBy }: ProductsTableProps) => {
   const filteredProducts =
     searchTerm.length > 0 ? searchedProducts : sortedProducts;
 
+  const allSelected = filteredProducts.every((p) =>
+    selectedProducts.includes(p.id)
+  );
+
   return (
     <table className="w-full">
       <thead>
@@ -42,6 +60,13 @@ const ProductsTable = ({ products, isLoading, sortBy }: ProductsTableProps) => {
             <input
               type="checkbox"
               className="w-3.5 h-3.5 hover:cursor-pointer"
+              onChange={() => {
+                if (allSelected) {
+                  setSelectedProducts([]);
+                } else {
+                  setSelectedProducts(filteredProducts.map((p) => p.id));
+                }
+              }}
             />
             <span>Product</span>
           </th>
@@ -63,6 +88,8 @@ const ProductsTable = ({ products, isLoading, sortBy }: ProductsTableProps) => {
             <td className="flex gap-2 items-center px-2 py-1">
               <input
                 type="checkbox"
+                checked={selectedProducts.includes(product.id)}
+                onChange={() => handleCheck(product.id)}
                 className="w-3.5 h-3.5 hover:cursor-pointer"
               />
               {product.productImage.length ? (
