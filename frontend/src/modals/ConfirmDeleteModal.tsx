@@ -7,30 +7,36 @@ interface ConfirmDeleteModalProps {
   onClose: () => void;
   open: boolean;
   selectedProducts: string[];
+  resetSelected: () => void;
 }
 
 const ConfirmDeleteModal = ({
   onClose,
   open,
   selectedProducts,
+  resetSelected,
 }: ConfirmDeleteModalProps) => {
   const queryClient = useQueryClient();
-  const { data: products } = useQuery({
+  const { data: products, isLoading } = useQuery({
     queryKey: ["products"],
     queryFn: () => fetchProducts(selectedProducts),
+    enabled: selectedProducts.length > 0,
   });
 
   const deleteProductsMutation = useMutation({
     mutationFn: deleteProducts,
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ["productsWithDetails"] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["productsWithDetails"] });
+      onClose();
+      resetSelected();
+    },
   });
 
   const handleDelete = () => {
     if (selectedProducts.length > 0)
       deleteProductsMutation.mutate(selectedProducts);
   };
-  if (!open || !products) return null;
+  if (!open || !products || isLoading) return null;
   return (
     <Modal
       title="Are you sure you want to delete these products ?"

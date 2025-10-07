@@ -143,6 +143,7 @@ const StoreManagementPage = () => {
           queryClient.invalidateQueries({ queryKey: ["products"] });
           setConfirmDeleteOpen(false);
         }}
+        resetSelected={() => setSelectedProducts([])}
       />
     </div>
   );

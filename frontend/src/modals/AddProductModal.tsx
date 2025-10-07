@@ -37,6 +37,8 @@ const AddProductModal = ({ open, onClose }: AddProductModalProps) => {
     onSuccess: (data) => {
       console.log("Image created:", data);
       queryClient.invalidateQueries({ queryKey: ["productsWithDetails"] });
+      reset();
+      onClose();
     },
     onError: (err) => {
       console.error("Error creating image:", err);
@@ -78,8 +80,6 @@ const AddProductModal = ({ open, onClose }: AddProductModalProps) => {
     const productId = await product[0].id;
     const altText = name;
     imageMutation.mutate({ productId, url, altText });
-    reset();
-    onClose();
     queryClient.invalidateQueries({ queryKey: ["productsWithDetails"] });
   };
 
