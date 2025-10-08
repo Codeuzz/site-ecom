@@ -18,7 +18,7 @@ const ConfirmDeleteModal = ({
 }: ConfirmDeleteModalProps) => {
   const queryClient = useQueryClient();
   const { data: products, isLoading } = useQuery({
-    queryKey: ["products"],
+    queryKey: ["products", selectedProducts],
     queryFn: () => fetchProducts(selectedProducts),
     enabled: selectedProducts.length > 0,
   });
