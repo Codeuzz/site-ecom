@@ -27,7 +27,7 @@ const authController = {
 
       // generate jwt
       const accessToken = jwt.sign({ id: user.id }, JWT_SECRET, {
-        expiresIn: "1h",
+        expiresIn: "3h",
       });
 
       response.cookie("accessToken", accessToken, {
