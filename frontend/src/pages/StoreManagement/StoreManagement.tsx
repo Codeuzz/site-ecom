@@ -100,7 +100,7 @@ const StoreManagementPage = () => {
                   <SortIcon className="w-4 h-4" />
                 </Button>
                 {isFilterOpen && (
-                  <div className="rounded-lg absolute flex flex-col items-start top-9 right-2 shadow-md bg-gray-50">
+                  <div className="rounded-lg absolute flex flex-col items-start top-9 right-2 shadow-md bg-gray-50 border border-gray-200 z-10">
                     {sortOptions.map((sortChoice) => (
                       <button
                         disabled={sortChoice === "sold"}
@@ -129,6 +129,7 @@ const StoreManagementPage = () => {
             isLoading={isLoading}
             selectedProducts={selectedProducts}
             setSelectedProducts={setSelectedProducts}
+            setConfirmDeleteOpen={setConfirmDeleteOpen}
           />
         </div>
       </div>

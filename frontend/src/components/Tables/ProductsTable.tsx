@@ -1,6 +1,8 @@
 import type { ProductWithCategoryAndImagesType } from "@/types/Types";
 import DotVerticalIcon from "@icons/dots-vertical.svg?react";
 import { useProductsContext } from "@/context/ProductsContext";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 interface ProductsTableProps {
   products: ProductWithCategoryAndImagesType[];
@@ -8,6 +10,7 @@ interface ProductsTableProps {
   sortBy: "category" | "price" | "sold" | null;
   selectedProducts: string[];
   setSelectedProducts: React.Dispatch<React.SetStateAction<string[]>>;
+  setConfirmDeleteOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const ProductsTable = ({
@@ -16,8 +19,14 @@ const ProductsTable = ({
   sortBy,
   selectedProducts,
   setSelectedProducts,
+  setConfirmDeleteOpen,
 }: ProductsTableProps) => {
   const { searchTerm } = useProductsContext();
+  const [isActionOpen, setActionOpen] = useState<{
+    open: boolean;
+    id: string;
+  } | null>(null);
+  const navigate = useNavigate();
 
   const handleCheck = (id: string) => {
     setSelectedProducts((prev) =>
@@ -51,6 +60,18 @@ const ProductsTable = ({
   const allSelected = filteredProducts.every((p) =>
     selectedProducts.includes(p.id)
   );
+
+  const actionOptions: { name: string; action: (id: string) => void }[] = [
+    { name: "details", action: (id) => navigate(`/product/${id}`) },
+    { name: "update", action: () => "" },
+    {
+      name: "delete",
+      action: (id) => {
+        setSelectedProducts([id]);
+        setConfirmDeleteOpen(true);
+      },
+    },
+  ];
 
   return (
     <table className="w-full">
@@ -107,10 +128,28 @@ const ProductsTable = ({
             <td className="px-2 py-1">{product.category.name}</td>
             <td className="px-2 py-1">--</td>
             <td className="px-2 py-1">{product.price}€</td>
-            <td className="px-2 py-1 flex justify-end">
-              <button>
+            <td className="px-2 py-1 flex justify-end relative">
+              <button
+                onClick={() =>
+                  isActionOpen?.id === product.id
+                    ? setActionOpen(null)
+                    : setActionOpen({ open: true, id: product.id })
+                }
+              >
                 <DotVerticalIcon className="text-gray-500" />
               </button>
+              {isActionOpen?.open && isActionOpen.id === product.id && (
+                <div className="rounded-lg absolute flex flex-col items-start top-5 right-8 shadow-xl bg-gray-50 border border-gray-200 z-10">
+                  {actionOptions.map((action) => (
+                    <button
+                      className="px-3 py-2 hover:bg-gray-100 text-start w-full font-medium rounded-lg capitalize"
+                      onClick={() => action.action(product.id)}
+                    >
+                      {action.name}
+                    </button>
+                  ))}
+                </div>
+              )}
             </td>
           </tr>
         ))}
