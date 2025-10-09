@@ -25,6 +25,6 @@ server.use(cookieParser());
 
 server.use("/api", router);
 
-server.listen(PORT, () =>
+server.listen(PORT, "::", () =>
   logger.info(`API listening on port: ${PORT} http://localhost:8000`)
 );
