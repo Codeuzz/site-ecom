@@ -29,3 +29,6 @@ jobs:
           cd backend
           npm ci
         # npm test
+
+      - name: Deploy Frontend to Vercel
+        run: vercel deploy --prod --token=${{ secrets.VERCEL_TOKEN }} --cwd frontend
