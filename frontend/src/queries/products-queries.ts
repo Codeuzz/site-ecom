@@ -1,5 +1,6 @@
 import api from "@/api/axios";
 import type { NewProductFormType } from "@/types/forms/new-product-form-types";
+import type { UpdateProductFormType } from "@/types/forms/update-product-form-type";
 import type {
   ImagePayloadType,
   ProductImageType,
@@ -134,5 +135,24 @@ export const deleteProducts = async (selectedIds: string[]) => {
   } catch (err: any) {
     const message = err instanceof Error ? err.message : "Unknown error";
     throw new Error(`Error fetching product: ${message}`);
+  }
+};
+
+export const updateProduct = async ({
+  id,
+  data,
+}: {
+  id: string;
+  data: UpdateProductFormType;
+}) => {
+  try {
+    const res = await api.patch<{ data: UpdateProductFormType }>(
+      `/products/${id}`,
+      data
+    );
+    return res.data.data;
+  } catch (err: any) {
+    const message = err instanceof Error ? err.message : "Unknown error";
+    throw new Error(`Error updating product: ${message}`);
   }
 };
