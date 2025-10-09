@@ -52,3 +52,9 @@ export type CartItemType = {
   item: ProductsType;
   quantity: number;
 };
+
+export type ImagePayloadType = {
+  productId: string;
+  url: string;
+  altText?: string;
+};

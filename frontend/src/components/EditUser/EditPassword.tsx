@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import type {
   EditPasswordFormType,
   EditPasswordPayload,
-} from "@customTypes/edit-password-form-types";
+} from "@/types/forms/edit-password-form-types";
 import { editPasswordSchema } from "@schemas/edit-password-schema";
 import { useMutation } from "@tanstack/react-query";
 import api from "@/api/axios";
@@ -125,7 +125,7 @@ const EditPassword = ({ user }: EditPasswordProps) => {
 
         <button
           type="submit"
-          className="py-2 text-text bg-primary rounded-lg"
+          className="py-2 text-black bg-primary rounded-lg"
           disabled={isPending}
         >
           Submit

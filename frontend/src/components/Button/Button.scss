@@ -3,7 +3,7 @@ button.button {
   font-weight: 600;
 
   &.btn-purple {
-    color: $text;
+    color: black;
     background-color: $primary-color;
   }
 
@@ -27,6 +27,11 @@ button.button {
   &.btn-light {
     background-color: $light-gray;
     color: rgba(0, 0, 0, 0.651);
+  }
+
+  &.btn-blue {
+    background-color: $new-blue;
+    color: $text;
   }
 
   &:hover,

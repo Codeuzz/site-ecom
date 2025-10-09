@@ -10,26 +10,29 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   const hideNav = location.pathname.startsWith("/store-management");
 
   return (
-    <>
-      <Banner
-        link="/products"
-        text="Get unlimited access to all products"
-        className={cn(hideNav ? "hidden" : "")}
-      />
+    <div className="flex flex-col h-screen justify-between">
+      <div>
+        <Banner
+          link="/products"
+          text="Get unlimited access to all products"
+          className={cn(hideNav ? "hidden" : "")}
+        />
 
-      {!hideNav && (
-        <>
-          <div className="block lg:hidden">
-            <PhoneNav />
-          </div>
-          <div className="hidden lg:block">
-            <Navbar />
-          </div>
-        </>
-      )}
-      {children}
+        {!hideNav && (
+          <>
+            <div className="block lg:hidden">
+              <PhoneNav />
+            </div>
+            <div className="hidden lg:block">
+              <Navbar />
+            </div>
+          </>
+        )}
+        {children}
+      </div>
+
       <Footer className={cn(hideNav ? "hidden" : "")} />
-    </>
+    </div>
   );
 };
 

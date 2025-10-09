@@ -28,7 +28,7 @@ const AdminSideBar = () => {
   }
 
   return (
-    <div className="bg-primary-bg h-screen w-60 py-3 px-2 flex flex-col justify-between">
+    <div className="bg-primary-bg h-full left-0 w-60 py-3 px-2 flex flex-col justify-between">
       <div className=" flex flex-col gap-1">
         <Link
           to="/home"

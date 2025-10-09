@@ -11,7 +11,7 @@ const Banner = ({ text, link, className }: BannerProps) => {
   return (
     <div
       className={cn(
-        "w-full flex gap-2 bg-[#A529E3] text-white items-center justify-center py-2 font-semibold",
+        "w-full flex gap-2 bg-primary text-black items-center justify-center py-2 font-semibold",
         className
       )}
     >

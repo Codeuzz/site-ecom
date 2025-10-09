@@ -10,7 +10,7 @@ const Footer = ({ className }: FooterProps) => {
   return (
     <footer
       className={cn(
-        "bg-primary-bg flex flex-col p-6 gap-10 md:flex-row md:justify-between w-full md:p-16 mt-20",
+        "bg-primary-bg flex flex-col p-6 gap-10 md:flex-row md:justify-between w-full md:p-16 mt-20 self-end",
         className
       )}
       aria-label="Footer navigation"

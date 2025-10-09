@@ -22,7 +22,7 @@ div.search {
 
   div {
     color: $text-2;
-    select {
+    select.category {
       @include body-1;
       padding: 0 4px;
 
@@ -34,7 +34,7 @@ div.search {
   }
 }
 
-select {
+select.category {
   @include body-1;
   background-color: $primary-background;
 }

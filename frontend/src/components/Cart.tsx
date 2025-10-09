@@ -101,7 +101,7 @@ const Cart = ({ open, onClose }: CartProps) => {
                       <p className="!font-semibold !text-lg">
                         {cartItem.item.name}
                       </p>
-                      <p className="text-white">
+                      <p className="text-black">
                         {cartItem.quantity * cartItem.item.price}€
                       </p>
                     </div>
@@ -114,7 +114,7 @@ const Cart = ({ open, onClose }: CartProps) => {
                     >
                       <MinusIcon className="w-3 h-3" />
                     </Button>
-                    <p className="text-white font-semibold text-lg">
+                    <p className="text-black font-semibold text-lg">
                       {cartItem.quantity}
                     </p>
                     <Button
@@ -141,7 +141,7 @@ const Cart = ({ open, onClose }: CartProps) => {
             )}
           </div>
         </div>
-        <div className="p-4 w-full text-white">
+        <div className="p-4 w-full text-black">
           <Link to="/checkout/address">
             <span className=" bg-primary-bg px py-2 rounded-lg flex flex-row items-center justify-center gap-2 text-text">
               <ArrowRightIcon className="w-4 h-4" />

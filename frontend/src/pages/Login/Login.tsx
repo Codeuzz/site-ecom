@@ -5,7 +5,7 @@ import EyeOffIcon from "@icons/eye-off.svg?react";
 import { loginSchema } from "@/schemas/login-schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import type { LoginFormType } from "@/types/login-form-types";
+import type { LoginFormType } from "@/types/forms/login-form-types";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import api from "@/api/axios";
 import FieldErrorMessage from "@/components/FieldErrorMessage";
@@ -94,7 +94,7 @@ const LoginPage = () => {
 
           <button
             type="submit"
-            className="py-2 text-text bg-primary rounded-xl"
+            className="py-2 text-black bg-primary rounded-xl"
             disabled={isPending}
           >
             Submit

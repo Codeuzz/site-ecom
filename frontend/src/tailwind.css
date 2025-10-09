@@ -3,13 +3,14 @@
 @theme {
   --color-desktop: #161616;
   --color-primary-bg: #1c1c1c;
-  --color-secondary-bg: #2c2c2c;
+  --color-secondary-bg: #1f1f1f;
   --color-light-gray: #e5e7ebb2;
+  --color-new-blue: #0168ef;
 
   --color-text: #ffffff;
-  --color-text-2: #9ba1a5;
+  --color-text-2: #a7abaf;
 
-  --color-primary: #a529e3;
+  --color-primary: #cb6bff;
   --color-white: #ffffff;
   --color-black: #121212;
 

@@ -43,7 +43,11 @@ const Search = ({ className }: SearchProps) => {
     <div className="search w-full flex-col-reverse sm:flex-row items-center">
       <div className={cn(className, "flex items-center")}>
         {IconComponent && <IconComponent />}
-        <select value={currentCategory} onChange={handleChange}>
+        <select
+          className="category"
+          value={currentCategory}
+          onChange={handleChange}
+        >
           {(Object.keys(labels) as Categories[]).map((key) => (
             <option key={key} value={key}>
               {labels[key]}
