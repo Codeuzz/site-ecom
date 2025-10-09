@@ -30,5 +30,8 @@ jobs:
           npm ci
         # npm test
 
+      - name: Install Vercel CLI
+        run: npm install -g vercel
+
       - name: Deploy Frontend to Vercel
         run: vercel deploy --prod --token=${{ secrets.VERCEL_TOKEN }} --cwd frontend
