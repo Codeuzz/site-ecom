@@ -11,9 +11,17 @@ const ORIGIN = env.ORIGIN;
 
 const server = express();
 
+const allowedOrigins = [
+  process.env.ORIGIN,
+  process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined,
+].filter(Boolean);
+
 server.use(
   cors({
-    origin: ORIGIN,
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) callback(null, true);
+      else callback(new Error("Not allowed by CORS"));
+    },
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     credentials: true,
   })
