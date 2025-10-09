@@ -32,7 +32,7 @@ const authController = {
 
       response.cookie("accessToken", accessToken, {
         httpOnly: true,
-        sameSite: "none", // protection CSRF
+        sameSite: NODE_ENV === "production" ? "none" : "lax", // protection CSRF
         secure: NODE_ENV === "production", // in prod only send cookie in https
       });
       logger.success("Successfully logged in!");
