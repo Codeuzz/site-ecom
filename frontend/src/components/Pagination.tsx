@@ -1,5 +1,3 @@
-import { Link } from "react-router-dom";
-
 import ChevronRightIcon from "@icons/chevron-right.svg?react";
 import ChevronLeftIcon from "@icons/chevron-left.svg?react";
 import { cn } from "@/utils/common";
@@ -7,9 +5,14 @@ import { cn } from "@/utils/common";
 interface PaginationProps {
   totalPages: number;
   currentPage: number;
+  onPageChange: (page: number) => void;
 }
 
-const Pagination = ({ totalPages, currentPage }: PaginationProps) => {
+const Pagination = ({
+  totalPages,
+  currentPage,
+  onPageChange,
+}: PaginationProps) => {
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   return (
@@ -22,12 +25,12 @@ const Pagination = ({ totalPages, currentPage }: PaginationProps) => {
             : "text-white bg-primary-bg border-primary"
         )}
       >
-        <Link
-          to={`?page=${Math.max(currentPage - 1, 1)}`}
+        <button
+          onClick={() => onPageChange(Math.max(currentPage - 1, 1))}
           className="w-9 h-9 flex items-center justify-center"
         >
           <ChevronLeftIcon className="w-4 h-4" />
-        </Link>
+        </button>
       </li>
 
       {pages.map((page) => (
@@ -40,12 +43,12 @@ const Pagination = ({ totalPages, currentPage }: PaginationProps) => {
               : "border-line text-text-2 bg-primary-bg hover:opacity-70"
           )}
         >
-          <Link
-            to={`?page=${page}`}
+          <button
+            onClick={() => onPageChange(page)}
             className="w-7 h-7 flex items-center justify-center"
           >
             {page}
-          </Link>
+          </button>
         </li>
       ))}
 
@@ -57,12 +60,12 @@ const Pagination = ({ totalPages, currentPage }: PaginationProps) => {
             : "text-white bg-primary-bg border-primary"
         )}
       >
-        <Link
-          to={`?page=${Math.min(currentPage + 1, totalPages)}`}
+        <button
+          onClick={() => onPageChange(Math.min(currentPage + 1, totalPages))}
           className="w-9 h-9 flex items-center justify-center"
         >
           <ChevronRightIcon className="w-4 h-4" />
-        </Link>
+        </button>
       </li>
     </ul>
   );
