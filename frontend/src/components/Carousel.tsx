@@ -24,7 +24,7 @@ const Carousel = ({ images }: CarouselProps) => {
           <img
             key={image.id}
             src={image.url}
-            alt={image.alt}
+            alt={image.altText}
             className=" flex-shrink-0 w-full"
           />
         ))}
