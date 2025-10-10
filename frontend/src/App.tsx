@@ -8,6 +8,7 @@ import AccountPage from "./pages/Account/Account.tsx";
 import StoreManagementPage from "./pages/StoreManagement/StoreManagement.tsx";
 import Store from "@pages/Store/Store.tsx";
 import ProductPage from "./pages/Product/Product.tsx";
+import OrderManagementPage from "./pages/StoreManagement/OrderManagement.tsx";
 
 function App() {
   return (
@@ -29,10 +30,18 @@ function App() {
         }
       />
       <Route
-        path="/store-management"
+        path="/dashboard/store-management"
         element={
           <ProtectedRoute>
             <StoreManagementPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/dashboard/order-management"
+        element={
+          <ProtectedRoute>
+            <OrderManagementPage />
           </ProtectedRoute>
         }
       />

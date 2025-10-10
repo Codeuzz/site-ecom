@@ -7,7 +7,7 @@ import { cn } from "./utils/common";
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
-  const hideNav = location.pathname.startsWith("/store-management");
+  const hideNav = location.pathname.startsWith("/dashboard");
 
   return (
     <div className="flex flex-col h-screen justify-between">

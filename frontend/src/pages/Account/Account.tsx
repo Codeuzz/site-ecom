@@ -39,7 +39,10 @@ const AccountPage = () => {
           <span className="text-text-2 text-sm">{user.email}</span>
         </div>
         <div className="flex flex-col gap-2 w-full sm:w-fit">
-          <Button style="white" action={() => navigate("/store-management")}>
+          <Button
+            style="white"
+            action={() => navigate("/dashboard/store-management")}
+          >
             Manage store
           </Button>
           <Button style="purple" action={logOut}>
