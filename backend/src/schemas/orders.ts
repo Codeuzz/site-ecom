@@ -17,7 +17,7 @@ export const orderStatusEnum = pgEnum("order_status", [
 
 export const orders = pgTable("orders", {
   id: uuid("id").defaultRandom().primaryKey(),
-  guestKey: uuid("guest_key").notNull(),
+  guestKey: uuid("guest_key").defaultRandom(),
   total: numeric("total").notNull(),
   status: orderStatusEnum("status").notNull().default("pending"),
   shippingAddress: text("shipping_address").notNull(),
