@@ -1,50 +1,48 @@
 import Button from "@/components/Button/Button";
-import ProductsTable from "@/components/Tables/ProductsTable";
 import SearchIcon from "@icons/search.svg?react";
 import PlusIcon from "@icons/plus.svg?react";
 import SortIcon from "@icons/sort.svg?react";
 import TrashIcon from "@icons/trash.svg?react";
 import AdminSideBar from "@/components/AdminSideBar";
-import type { ProductWithCategoryAndImagesType } from "@/types/Types";
-import { fetchProductsWithDetails } from "@/queries/products-queries";
+import type { OrderType } from "@/types/Types";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useProductsContext } from "@/context/ProductsContext";
 import { useEffect, useState } from "react";
 import { cn } from "@/utils/common";
 import AddProductModal from "@/modals/AddProductModal";
 import ConfirmDeleteModal from "@/modals/ConfirmDeleteModal";
+import { fetchOrders } from "@/queries/orders-queries";
+import OrdersTable from "@/components/Tables/OrdersTable";
 
 const OrderManagementPage = () => {
   const { searchTerm, setSearchTerm } = useProductsContext();
-  const [sortBy, setSortBy] = useState<"category" | "price" | "sold" | null>(
+  const [sortBy, setSortBy] = useState<"date" | "total" | "status" | null>(
     null
   );
   const [isFilterOpen, setFilterOpen] = useState<boolean>(false);
   const [isAddProductOpen, setAddProductOpen] = useState<boolean>(false);
-  const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
+  const [selectedOrders, setSelectedOrders] = useState<string[]>([]);
   const [isConfirmDeleteOpen, setConfirmDeleteOpen] = useState<boolean>(false);
 
   const queryClient = useQueryClient();
 
-  const { data: products, isLoading } = useQuery<
-    ProductWithCategoryAndImagesType[]
-  >({
-    queryKey: ["productsWithDetails"],
-    queryFn: fetchProductsWithDetails,
+  const { data: orders, isLoading } = useQuery<OrderType[]>({
+    queryKey: ["orders"],
+    queryFn: () => fetchOrders(),
   });
 
   useEffect(() => {
     return () => setSearchTerm("");
   }, []);
 
-  if (!products) {
+  if (!orders) {
     return <p>not found</p>;
   }
 
-  const sortOptions: ("category" | "price" | "sold" | null)[] = [
-    "sold",
-    "category",
-    "price",
+  const sortOptions: ("date" | "total" | "status" | null)[] = [
+    "date",
+    "total",
+    "status",
   ];
 
   return (
@@ -83,7 +81,7 @@ const OrderManagementPage = () => {
             </div>
             <div>
               <div className="relative flex gap-4 items-center">
-                {selectedProducts.length > 0 && (
+                {selectedOrders.length > 0 && (
                   <Button
                     style="transparent"
                     className="border-none! p-0"
@@ -104,16 +102,13 @@ const OrderManagementPage = () => {
                     {sortOptions.map((sortChoice) => (
                       <button
                         key={sortChoice}
-                        disabled={sortChoice === "sold"}
                         onClick={() => {
                           setSortBy(sortChoice);
                           setFilterOpen(false);
                         }}
                         className={cn(
                           "py-2 px-3 hover:bg-gray-100 text-start w-full font-medium rounded-lg capitalize",
-                          sortBy === sortChoice && "bg-light-gray",
-                          sortChoice === "sold" &&
-                            "hover:cursor-not-allowed! hover:bg-gray-50"
+                          sortBy === sortChoice && "bg-light-gray"
                         )}
                       >
                         {sortChoice}
@@ -124,12 +119,12 @@ const OrderManagementPage = () => {
               </div>
             </div>
           </div>
-          <ProductsTable
+          <OrdersTable
             sortBy={sortBy}
-            products={products}
+            orders={orders}
             isLoading={isLoading}
-            selectedProducts={selectedProducts}
-            setSelectedProducts={setSelectedProducts}
+            selectedOrders={selectedOrders}
+            setSelectedOrders={setSelectedOrders}
             setConfirmDeleteOpen={setConfirmDeleteOpen}
           />
         </div>
@@ -139,13 +134,13 @@ const OrderManagementPage = () => {
         onClose={() => setAddProductOpen(false)}
       />
       <ConfirmDeleteModal
-        selectedProducts={selectedProducts}
+        selectedProducts={selectedOrders}
         open={isConfirmDeleteOpen}
         onClose={() => {
-          queryClient.invalidateQueries({ queryKey: ["products"] });
+          queryClient.invalidateQueries({ queryKey: ["orders"] });
           setConfirmDeleteOpen(false);
         }}
-        resetSelected={() => setSelectedProducts([])}
+        resetSelected={() => setSelectedOrders([])}
       />
     </div>
   );

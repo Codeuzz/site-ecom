@@ -1,7 +1,4 @@
-import type {
-  OrderType,
-  ProductWithCategoryAndImagesType,
-} from "@/types/Types";
+import type { OrderType } from "@/types/Types";
 import DotVerticalIcon from "@icons/dots-vertical.svg?react";
 import { useProductsContext } from "@/context/ProductsContext";
 import { useState } from "react";
@@ -9,10 +6,7 @@ import { useNavigate } from "react-router-dom";
 import UpdateProductModal from "@/modals/UpdateProductModal";
 
 interface OrdersTableProps {
-  products: ProductWithCategoryAndImagesType[];
   isLoading: boolean;
-  selectedProducts: string[];
-  setSelectedProducts: React.Dispatch<React.SetStateAction<string[]>>;
   setConfirmDeleteOpen: React.Dispatch<React.SetStateAction<boolean>>;
 
   orders: OrderType[];
@@ -58,7 +52,7 @@ const OrdersTable = ({
   if (sortBy === "date") {
     sortedOrders.sort(
       (a, b) =>
-        new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+        new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
     );
   } else if (sortBy === "total") {
     sortedOrders.sort((a, b) => a.total - b.total);
@@ -101,6 +95,20 @@ const OrdersTable = ({
       },
     },
   ];
+
+  const formatDate = (date: Date) => {
+    const now = new Date();
+    const isToday =
+      date.getDate() === now.getDate() &&
+      date.getMonth() === now.getMonth() &&
+      date.getFullYear() === now.getFullYear();
+    const dayText = isToday ? "Today" : date.toLocaleDateString("en-US");
+    const timeText = date.toLocaleTimeString("en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    return `${dayText} at ${timeText}`;
+  };
 
   return (
     <>
@@ -145,13 +153,17 @@ const OrdersTable = ({
                   className="w-4 h-4 hover:cursor-pointer"
                 />
 
-                <p>{order.orderNumber}</p>
+                <p className="font-semibold!">#{order.orderNumber}</p>
               </td>
-              <td className="px-2 py-1">{order.createdAt}</td>
-              <td className="px-2 py-1">{order.guestKey}</td>
-              <td className="px-2 py-1">{order.status}</td>
-              <td className="px-2 py-1">{order.total}€</td>
-              <td className="px-2 py-1 flex justify-end relative">
+              <td className="px-2 py-1 font-normal">
+                {formatDate(new Date(order.created_at))}
+              </td>
+              <td className="px-2 py-1 font-normal">
+                {order.guestKey.split("-")[0]}
+              </td>
+              <td className="px-2 py-1 font-normal">{order.status}</td>
+              <td className="px-2 py-1 font-normal">{order.total}€</td>
+              <td className="px-2 py-1 font-normal flex justify-end relative">
                 <button
                   onClick={() =>
                     isActionOpen?.id === order.id

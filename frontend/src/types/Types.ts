@@ -75,5 +75,5 @@ export type OrderType = {
   shippingAddress: string;
   email: string;
   updatedAt: string;
-  createdAt: string;
+  created_at: Date;
 };
