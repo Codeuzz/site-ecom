@@ -13,14 +13,22 @@ const server = express();
 
 const allowedOrigins = [
   process.env.ORIGIN,
-  process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined,
+  /^https:\/\/shopy-git-tek-[\w-]+-codeuzzs-projects\.vercel\.app$/,
 ].filter(Boolean);
 
 server.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) callback(null, true);
-      else callback(new Error("Not allowed by CORS"));
+      if (!origin) return callback(null, true);
+      if (
+        allowedOrigins.some((allowed) =>
+          allowed instanceof RegExp ? allowed.test(origin) : allowed === origin
+        )
+      ) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
     },
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     credentials: true,
