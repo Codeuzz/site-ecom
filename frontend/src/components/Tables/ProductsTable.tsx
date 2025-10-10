@@ -91,7 +91,7 @@ const ProductsTable = ({
             <th className="flex gap-2 items-center text-start p-2 font-medium">
               <input
                 type="checkbox"
-                className="w-3.5 h-3.5 hover:cursor-pointer"
+                className="w-4 h-4 hover:cursor-pointer"
                 onChange={() => {
                   if (allSelected) {
                     setSelectedProducts([]);
@@ -114,7 +114,8 @@ const ProductsTable = ({
         <tbody>
           {filteredProducts.map((product) => (
             <tr
-              className="border-b border-b-gray-200 font-medium"
+              className="border-b border-b-gray-200 font-medium hover:bg-gray-100"
+              onClick={() => handleCheck(product.id)}
               key={product.id}
             >
               <td className="flex gap-2 items-center px-2 py-1">
@@ -122,7 +123,7 @@ const ProductsTable = ({
                   type="checkbox"
                   checked={selectedProducts.includes(product.id)}
                   onChange={() => handleCheck(product.id)}
-                  className="w-3.5 h-3.5 hover:cursor-pointer"
+                  className="w-4 h-4 hover:cursor-pointer"
                 />
                 {product.productImage.length ? (
                   <img
