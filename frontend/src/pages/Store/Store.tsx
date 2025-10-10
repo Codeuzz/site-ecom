@@ -8,9 +8,9 @@ import Header from "@components/Header/Header";
 import Filter from "@components/Filter/Filter";
 import { useQuery } from "@tanstack/react-query";
 import "./Store.scss";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import api from "@/api/axios";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useProductsContext } from "@/context/ProductsContext";
 import { fetchProductsImages } from "@/queries/products-queries";
 import Pagination from "../../components/Pagination";
@@ -19,6 +19,16 @@ const Store = () => {
   const { categoryName } = useParams();
   const [filterValue, setFilterValue] = useState<FilterSelectedType>("recent");
   const { searchTerm } = useProductsContext();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const currentPage = parseInt(searchParams.get("page") || "1", 10);
+  useEffect(() => {
+    setSearchParams({ page: "1" });
+  }, [categoryName]);
+
+  const handlePageChange = (page: number) => {
+    setSearchParams({ page: page.toString() });
+  };
 
   const { data: category } = useQuery<CategoryType | null>({
     queryKey: ["categories", categoryName],
@@ -43,12 +53,8 @@ const Store = () => {
     queryKey: ["products", category?.id],
     queryFn: async () => {
       const res = await api.get<{ data: ProductsType[] }>("/products");
-      if (categoryName === "all") {
-        return res.data.data;
-      }
-      return res.data.data.filter(
-        (item: ProductsType) => item.categoryId === category!.id
-      );
+      if (categoryName === "all") return res.data.data;
+      return res.data.data.filter((item) => item.categoryId === category!.id);
     },
   });
 
@@ -89,6 +95,13 @@ const Store = () => {
     p.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
+  const totalPages = Math.ceil(searchedProducts.length / 9);
+
+  const paginatedProducts = useMemo(
+    () => searchedProducts.slice((currentPage - 1) * 9, currentPage * 9),
+    [searchedProducts, currentPage]
+  );
+
   if (isLoading) return <h3>Loading...</h3>;
   if (isError) return <h3>Error loading products</h3>;
 
@@ -108,7 +121,7 @@ const Store = () => {
         <Filter handleChange={setFilterValue} filterValue={filterValue} />
 
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 xs:gap-x-4 xs:gap-y-6 w-fit ">
-          {searchedProducts.map((product) => (
+          {paginatedProducts.map((product) => (
             <Link
               to={`/product/${product.id}`}
               key={product.id}
@@ -128,7 +141,11 @@ const Store = () => {
           ))}
         </div>
       </div>
-      <Pagination totalPages={9} currentPage={2} />
+      <Pagination
+        totalPages={totalPages}
+        currentPage={currentPage}
+        onPageChange={handlePageChange}
+      />
     </div>
   );
 };

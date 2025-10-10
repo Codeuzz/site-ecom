@@ -11,9 +11,25 @@ const ORIGIN = env.ORIGIN;
 
 const server = express();
 
+const allowedOrigins = [
+  process.env.ORIGIN,
+  /^https:\/\/shopy-git-tek-[\w-]+-codeuzzs-projects\.vercel\.app$/,
+].filter(Boolean);
+
 server.use(
   cors({
-    origin: ORIGIN,
+    origin: (origin, callback) => {
+      if (!origin) return callback(null, true);
+      if (
+        allowedOrigins.some((allowed) =>
+          allowed instanceof RegExp ? allowed.test(origin) : allowed === origin
+        )
+      ) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     credentials: true,
   })
