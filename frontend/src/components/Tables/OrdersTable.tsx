@@ -1,0 +1,196 @@
+import type {
+  OrderType,
+  ProductWithCategoryAndImagesType,
+} from "@/types/Types";
+import DotVerticalIcon from "@icons/dots-vertical.svg?react";
+import { useProductsContext } from "@/context/ProductsContext";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import UpdateProductModal from "@/modals/UpdateProductModal";
+
+interface OrdersTableProps {
+  products: ProductWithCategoryAndImagesType[];
+  isLoading: boolean;
+  selectedProducts: string[];
+  setSelectedProducts: React.Dispatch<React.SetStateAction<string[]>>;
+  setConfirmDeleteOpen: React.Dispatch<React.SetStateAction<boolean>>;
+
+  orders: OrderType[];
+  sortBy: "date" | "total" | "status" | null;
+  selectedOrders: string[];
+  setSelectedOrders: React.Dispatch<React.SetStateAction<string[]>>;
+}
+
+const OrdersTable = ({
+  isLoading,
+  sortBy,
+  setConfirmDeleteOpen,
+
+  orders,
+  selectedOrders,
+  setSelectedOrders,
+}: OrdersTableProps) => {
+  const { searchTerm } = useProductsContext();
+
+  const [isUpdateModalOpen, setUpdateModalOpen] = useState<{
+    orderId: string;
+    open: boolean;
+  }>({ orderId: "", open: false });
+
+  const [isActionOpen, setActionOpen] = useState<{
+    open: boolean;
+    id: string;
+  } | null>(null);
+  const navigate = useNavigate();
+
+  const handleCheck = (id: string) => {
+    setSelectedOrders((prev) =>
+      prev.includes(id) ? prev.filter((pid) => pid !== id) : [...prev, id]
+    );
+  };
+
+  if (isLoading) {
+    return <p>Loading</p>;
+  }
+
+  let sortedOrders = [...orders];
+
+  if (sortBy === "date") {
+    sortedOrders.sort(
+      (a, b) =>
+        new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+    );
+  } else if (sortBy === "total") {
+    sortedOrders.sort((a, b) => a.total - b.total);
+  } else if (sortBy === "status") {
+    const order = ["pending", "paid", "shipped", "completed", "cancelled"];
+    sortedOrders.sort(
+      (a, b) => order.indexOf(a.status) - order.indexOf(b.status)
+    );
+  }
+
+  const searchedOrders = sortedOrders.filter(
+    (o) =>
+      o.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      searchTerm.includes(String(o.orderNumber)) ||
+      searchTerm.includes(o.guestKey)
+  );
+
+  // MUST MAKE SEARCHTERM CONTEXT FOR ORDERS
+
+  const filteredOrders = searchTerm.length > 0 ? searchedOrders : sortedOrders;
+
+  const allSelected = filteredOrders.every((p) =>
+    selectedOrders.includes(p.id)
+  );
+
+  const actionOptions: { name: string; action: (id: string) => void }[] = [
+    {
+      name: "details",
+      action: (id) => navigate(`/dashboard/order-management/orders/${id}`),
+    },
+    {
+      name: "update",
+      action: (id) => setUpdateModalOpen({ orderId: id, open: true }),
+    },
+    {
+      name: "delete",
+      action: (id) => {
+        setSelectedOrders([id]);
+        setConfirmDeleteOpen(true);
+      },
+    },
+  ];
+
+  return (
+    <>
+      <table className="w-full">
+        <thead>
+          <tr className=" bg-light-gray text-gray-500">
+            <th className="flex gap-2 items-center text-start p-2 font-medium">
+              <input
+                type="checkbox"
+                className="w-4 h-4 hover:cursor-pointer"
+                onChange={() => {
+                  if (allSelected) {
+                    setSelectedOrders([]);
+                  } else {
+                    setSelectedOrders(filteredOrders.map((p) => p.id));
+                  }
+                }}
+              />
+              <span>Order</span>
+            </th>
+            <th className="text-start p-2 font-medium">Date</th>
+            <th className="text-start p-2 font-medium">Guest Key</th>
+            <th className="text-start p-2 font-medium">Status</th>
+            <th className="text-start p-2 font-medium">Total</th>
+            <th className="text-start p-2 font-medium flex justify-end items-center">
+              Action
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {orders.map((order) => (
+            <tr
+              className="border-b border-b-gray-200 font-medium hover:bg-gray-100"
+              onClick={() => handleCheck(order.id)}
+              key={order.id}
+            >
+              <td className="flex gap-2 items-center px-2 py-1">
+                <input
+                  type="checkbox"
+                  checked={selectedOrders.includes(order.id)}
+                  onChange={() => handleCheck(order.id)}
+                  className="w-4 h-4 hover:cursor-pointer"
+                />
+
+                <p>{order.orderNumber}</p>
+              </td>
+              <td className="px-2 py-1">{order.createdAt}</td>
+              <td className="px-2 py-1">{order.guestKey}</td>
+              <td className="px-2 py-1">{order.status}</td>
+              <td className="px-2 py-1">{order.total}€</td>
+              <td className="px-2 py-1 flex justify-end relative">
+                <button
+                  onClick={() =>
+                    isActionOpen?.id === order.id
+                      ? setActionOpen(null)
+                      : setActionOpen({ open: true, id: order.id })
+                  }
+                >
+                  <DotVerticalIcon className="text-gray-500" />
+                </button>
+                {isActionOpen?.open && isActionOpen.id === order.id && (
+                  <div className="rounded-lg absolute flex flex-col items-start top-5 right-8 shadow-xl bg-gray-50 border border-gray-200 z-10">
+                    {actionOptions.map((action) => (
+                      <button
+                        key={action.name}
+                        className="px-3 py-2 hover:bg-gray-100 text-start w-full font-medium rounded-lg capitalize"
+                        onClick={() => action.action(order.id)}
+                      >
+                        {action.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <UpdateProductModal
+        open={isUpdateModalOpen?.open}
+        onClose={() =>
+          setUpdateModalOpen((prev) => ({
+            ...prev,
+            open: false,
+          }))
+        }
+        productId={isUpdateModalOpen.orderId}
+      />
+    </>
+  );
+};
+
+export default OrdersTable;

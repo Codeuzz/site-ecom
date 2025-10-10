@@ -58,3 +58,22 @@ export type ImagePayloadType = {
   url: string;
   altText?: string;
 };
+
+export type OrderStatusEnum =
+  | "pending"
+  | "paid"
+  | "shipped"
+  | "completed"
+  | "cancelled";
+
+export type OrderType = {
+  id: string;
+  orderNumber: number;
+  guestKey: string;
+  total: number;
+  status: OrderStatusEnum;
+  shippingAddress: string;
+  email: string;
+  updatedAt: string;
+  createdAt: string;
+};
