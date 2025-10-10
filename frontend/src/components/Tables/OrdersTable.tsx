@@ -139,7 +139,7 @@ const OrdersTable = ({
           </tr>
         </thead>
         <tbody>
-          {orders.map((order) => (
+          {filteredOrders.map((order) => (
             <tr
               className="border-b border-b-gray-200 font-medium hover:bg-gray-100"
               onClick={() => handleCheck(order.id)}
