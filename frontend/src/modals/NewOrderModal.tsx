@@ -4,10 +4,11 @@ import { createOrder, createOrderItems } from "@/queries/orders-queries";
 import { fetchProductsWithDetails } from "@/queries/products-queries";
 import { NewOrderSchema } from "@/schemas/new-order-schema";
 import type { NewOrderFormType } from "@/types/forms/new-order-form-types";
-
+import TrashIcon from "@icons/trash.svg?react";
 import Modal from "@components/Modal";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 
 interface NewOrderModalProps {
@@ -15,10 +16,13 @@ interface NewOrderModalProps {
   onClose: () => void;
 }
 const NewOrderModal = ({ open, onClose }: NewOrderModalProps) => {
+  const [selectedProductId, setSelectedProductId] = useState("");
+  const [selectedProductsIds, setSelectedProductsIds] = useState<string[]>([]);
   const { data: products, isLoading } = useQuery({
     queryKey: ["products"],
     queryFn: fetchProductsWithDetails,
   });
+
   const queryClient = useQueryClient();
 
   const orderMutation = useMutation({
@@ -50,26 +54,83 @@ const NewOrderModal = ({ open, onClose }: NewOrderModalProps) => {
       resolver: zodResolver(NewOrderSchema),
     });
 
-  // must fix newOrderId type & name
   const onSubmit: SubmitHandler<NewOrderFormType> = async (
     data: NewOrderFormType
   ) => {
     const newOrder: { id: string } = await orderMutation.mutateAsync(data);
     await orderItemsMutation.mutateAsync({
-      items: ["8c3b1a04-64f0-40ce-9ef8-3eb11c4079a2"],
+      items: selectedProductsIds,
       orderId: newOrder.id,
     });
     queryClient.invalidateQueries({ queryKey: ["productsWithDetails"] });
   };
 
   if (!open || !products || isLoading) return null;
+
+  const selectedProducts = products?.filter((p) =>
+    selectedProductsIds.includes(p.id)
+  );
   return (
     <Modal
-      title="Place a New Order"
+      title="Create an Order"
       subtitle="Enter customer information and order details to proceed."
       onClose={onClose}
     >
       <form className="flex flex-col gap-6" onSubmit={handleSubmit(onSubmit)}>
+        <div className="flex flex-col gap-4 items-center">
+          <div className="flex gap-5 items-end justify-center">
+            <label className="flex flex-col items-center">
+              <span className="font-medium">Select Products</span>
+              <select
+                className="border border-line-2 rounded-lg focus:outline-none p-1 capitalize"
+                value={selectedProductId}
+                onChange={(e) => setSelectedProductId(e.target.value)}
+              >
+                {products.map((product) => (
+                  <option key={product.id} value={product.id}>
+                    {product.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <Button
+              action={() =>
+                selectedProductId &&
+                setSelectedProductsIds((prev) => [...prev, selectedProductId])
+              }
+              style="blue"
+              className="px-4 "
+            >
+              Add
+            </Button>
+          </div>
+          {selectedProducts.length > 0 && (
+            <ul className="shadow-inner shadow-new-blue p-4 rounded-lg max-h-30 overflow-y-auto scrollbar-thin  scrollbar-thumb-blue-500 scrollbar-track-gray-200 ">
+              {selectedProducts.map((product) => (
+                <li className="flex gap-2 items-center" key={product.id}>
+                  <button
+                    className="text-text-2 hover:text-red-500"
+                    onClick={() =>
+                      setSelectedProductsIds((prev) =>
+                        prev.filter((id) => id !== product.id)
+                      )
+                    }
+                  >
+                    <TrashIcon />
+                  </button>
+                  <img
+                    className="w-10 h-10"
+                    src={product.productImage[0].url}
+                    alt={product.productImage[0].altText}
+                    loading="lazy"
+                  />
+                  <p>{product.name}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
         <div className="flex gap-3">
           <label className="flex flex-col flex-1">
             <div className="flex gap-2 items-center">

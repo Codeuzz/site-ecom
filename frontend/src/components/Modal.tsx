@@ -24,7 +24,7 @@ const Modal = ({
 
       <div
         className={cn(
-          "relative w-[600px] h-fit rounded-lg shadow-lg flex flex-col gap-2 translate-y-full bg-gray-50",
+          "relative w-[600px] h-fit rounded-lg shadow-lg flex flex-col gap-2 top-1/4 bg-gray-50",
           className
         )}
       >
