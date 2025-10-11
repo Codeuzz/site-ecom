@@ -28,8 +28,8 @@ export const createOrder = async (
   data: NewOrderFormType
 ): Promise<{ id: string }> => {
   try {
-    const res = await api.post<{ data: { id: string } }>("/orders", data);
-    return res.data.data;
+    const res = await api.post<{ data: { id: string }[] }>("/orders", data);
+    return res.data.data[0];
   } catch (err: any) {
     const message = err instanceof Error ? err.message : "Unknown error";
     throw new Error(`Error creating order: ${message}`);
@@ -41,7 +41,7 @@ export const createOrderItems = async (
   orderId: string
 ): Promise<{ id: string }[]> => {
   try {
-    const res = await Promise.all(
+    const results = await Promise.all(
       items.map(async (itemId) => {
         const product: ProductWithCategoryAndImagesType =
           await fetchProductById(itemId);
@@ -62,7 +62,7 @@ export const createOrderItems = async (
         return res.data.data;
       })
     );
-    return res;
+    return results;
   } catch (err: any) {
     const message = err instanceof Error ? err.message : "Unknown error";
     throw new Error(`Error creating order: ${message}`);

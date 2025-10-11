@@ -54,11 +54,10 @@ const NewOrderModal = ({ open, onClose }: NewOrderModalProps) => {
   const onSubmit: SubmitHandler<NewOrderFormType> = async (
     data: NewOrderFormType
   ) => {
-    const newOrderId: any = await orderMutation.mutateAsync(data);
-    console.log("newOrderId:", newOrderId);
+    const newOrder: { id: string } = await orderMutation.mutateAsync(data);
     await orderItemsMutation.mutateAsync({
       items: ["8c3b1a04-64f0-40ce-9ef8-3eb11c4079a2"],
-      orderId: newOrderId[0].id,
+      orderId: newOrder.id,
     });
     queryClient.invalidateQueries({ queryKey: ["productsWithDetails"] });
   };
