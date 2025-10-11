@@ -65,9 +65,9 @@ const OrdersTable = ({
 
   const searchedOrders = sortedOrders.filter(
     (o) =>
+      searchTerm.includes(o.guestKey.split("-")[0]) ||
       o.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      searchTerm.includes(String(o.orderNumber)) ||
-      searchTerm.includes(o.guestKey)
+      searchTerm.includes(String(o.orderNumber))
   );
 
   // MUST MAKE SEARCHTERM CONTEXT FOR ORDERS
@@ -130,6 +130,7 @@ const OrdersTable = ({
               <span>Order</span>
             </th>
             <th className="text-start p-2 font-medium">Date</th>
+            <th className="text-start p-2 font-medium">Client</th>
             <th className="text-start p-2 font-medium">Guest Key</th>
             <th className="text-start p-2 font-medium">Status</th>
             <th className="text-start p-2 font-medium">Total</th>
@@ -158,6 +159,7 @@ const OrdersTable = ({
               <td className="px-2 py-1 font-normal">
                 {formatDate(new Date(order.created_at))}
               </td>
+              <td className="px-2 py-1 font-normal">{order.email}</td>
               <td className="px-2 py-1 font-normal">
                 {order.guestKey.split("-")[0]}
               </td>
