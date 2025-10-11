@@ -35,15 +35,29 @@ const OrderManagementPage = () => {
     return () => setSearchTerm("");
   }, []);
 
-  if (!orders) {
-    return <p>not found</p>;
-  }
-
   const sortOptions: ("date" | "total" | "status" | null)[] = [
     "date",
     "total",
     "status",
   ];
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex gap-2 relative h-screen">
+        <AdminSideBar />
+        <div className="flex-1"></div>
+      </div>
+    );
+  } else if (!orders) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex gap-2 relative h-screen">
+        <AdminSideBar />
+        <div className="flex-1">
+          <p className="text-red-500">Orders not found</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 flex gap-2 relative h-screen">
