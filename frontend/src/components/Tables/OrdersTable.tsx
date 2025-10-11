@@ -147,6 +147,7 @@ const OrdersTable = ({
               <td className="flex gap-2 items-center px-2 py-1">
                 <input
                   type="checkbox"
+                  readOnly
                   checked={selectedOrders.includes(order.id)}
                   className="w-4 h-4 hover:cursor-pointer"
                 />

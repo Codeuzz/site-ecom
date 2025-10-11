@@ -39,7 +39,6 @@ const ProductsTable = ({
     setSelectedProducts((prev) =>
       prev.includes(id) ? prev.filter((pid) => pid !== id) : [...prev, id]
     );
-    console.log(id, selectedProducts);
   };
 
   if (isLoading) {
@@ -119,6 +118,7 @@ const ProductsTable = ({
               <td className="flex gap-2 items-center px-2 py-1">
                 <input
                   type="checkbox"
+                  readOnly
                   checked={selectedProducts.includes(product.id)}
                   className="w-4 h-4 hover:cursor-pointer"
                 />

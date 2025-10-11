@@ -58,10 +58,10 @@ export const createProductImage = async ({
 export const fetchProductById = async (
   id: string
 ): Promise<ProductWithCategoryAndImagesType> => {
+  if (!id) {
+    throw new Error("productId is required");
+  }
   try {
-    if (!id) {
-      console.log("productId is necessary");
-    }
     const res = await api.get<{ data: ProductWithCategoryAndImagesType }>(
       `/products/${id}`
     );
