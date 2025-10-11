@@ -1,6 +1,10 @@
 import api from "@/api/axios";
 import type { NewOrderFormType } from "@/types/forms/new-order-form-types";
-import type { OrderType } from "@/types/Types";
+import type {
+  OrderType,
+  ProductWithCategoryAndImagesType,
+} from "@/types/Types";
+import { fetchProductById } from "./products-queries";
 
 export const fetchOrders = async (ids?: string[]): Promise<OrderType[]> => {
   try {
@@ -26,6 +30,39 @@ export const createOrder = async (
   try {
     const res = await api.post<{ data: { id: string } }>("/orders", data);
     return res.data.data;
+  } catch (err: any) {
+    const message = err instanceof Error ? err.message : "Unknown error";
+    throw new Error(`Error creating order: ${message}`);
+  }
+};
+
+export const createOrderItems = async (
+  items: string[],
+  orderId: string
+): Promise<{ id: string }[]> => {
+  try {
+    const res = await Promise.all(
+      items.map(async (itemId) => {
+        const product: ProductWithCategoryAndImagesType =
+          await fetchProductById(itemId);
+
+        const newOrderItemData = {
+          orderId: orderId,
+          productId: itemId,
+          name: product.name,
+          quantity: 1,
+          price: product.price,
+          imageUrl: product.productImage[0]?.url || "",
+        };
+
+        const res = await api.post<{ data: { id: string } }>(
+          `/order-items/`,
+          newOrderItemData
+        );
+        return res.data.data;
+      })
+    );
+    return res;
   } catch (err: any) {
     const message = err instanceof Error ? err.message : "Unknown error";
     throw new Error(`Error creating order: ${message}`);

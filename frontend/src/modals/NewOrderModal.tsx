@@ -1,10 +1,7 @@
 import Button from "@/components/Button/Button";
 import FieldErrorMessage from "@/components/FieldErrorMessage";
-import { createOrder } from "@/queries/orders-queries";
-import {
-  createProductImage,
-  fetchProductsWithDetails,
-} from "@/queries/products-queries";
+import { createOrder, createOrderItems } from "@/queries/orders-queries";
+import { fetchProductsWithDetails } from "@/queries/products-queries";
 import { NewOrderSchema } from "@/schemas/new-order-schema";
 import type { NewOrderFormType } from "@/types/forms/new-order-form-types";
 
@@ -35,15 +32,16 @@ const NewOrderModal = ({ open, onClose }: NewOrderModalProps) => {
   });
 
   const orderItemsMutation = useMutation({
-    mutationFn: createProductImage,
+    mutationFn: ({ items, orderId }: { items: string[]; orderId: string }) =>
+      createOrderItems(items, orderId),
     onSuccess: (data) => {
-      console.log("Image created:", data);
+      console.log("Order items were created:", data);
       queryClient.invalidateQueries({ queryKey: ["orders"] });
       reset();
       onClose();
     },
     onError: (err) => {
-      console.error("Error creating image:", err);
+      console.error("Error creating order items:", err);
     },
   });
 
@@ -52,10 +50,16 @@ const NewOrderModal = ({ open, onClose }: NewOrderModalProps) => {
       resolver: zodResolver(NewOrderSchema),
     });
 
+  // must fix newOrderId type & name
   const onSubmit: SubmitHandler<NewOrderFormType> = async (
     data: NewOrderFormType
   ) => {
-    orderMutation.mutate(data);
+    const newOrderId: any = await orderMutation.mutateAsync(data);
+    console.log("newOrderId:", newOrderId);
+    await orderItemsMutation.mutateAsync({
+      items: ["8c3b1a04-64f0-40ce-9ef8-3eb11c4079a2"],
+      orderId: newOrderId[0].id,
+    });
     queryClient.invalidateQueries({ queryKey: ["productsWithDetails"] });
   };
 
