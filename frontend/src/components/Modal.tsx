@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Button from "./Button/Button";
 import { cn } from "@/utils/common";
+import CrossIcon from "@icons/cross.svg?react";
 
 interface ModalProps {
   title: string;
@@ -32,8 +33,8 @@ const Modal = ({
             <h3>{title}</h3>
             <p>{subtitle}</p>
           </div>
-          <Button style="white" action={onClose} className="text-text-2">
-            X
+          <Button style="white" action={onClose} className="text-text-2 p-1">
+            <CrossIcon />
           </Button>
         </div>
 

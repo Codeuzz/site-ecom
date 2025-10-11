@@ -67,7 +67,7 @@ const NewOrderModal = ({ open, onClose }: NewOrderModalProps) => {
   return (
     <Modal
       title="Place a New Order"
-      subtitle="Enter customer information and order details to proceed"
+      subtitle="Enter customer information and order details to proceed."
       onClose={onClose}
     >
       <form className="flex flex-col gap-6" onSubmit={handleSubmit(onSubmit)}>
