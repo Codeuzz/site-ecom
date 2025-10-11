@@ -1,4 +1,5 @@
 import api from "@/api/axios";
+import type { NewOrderFormType } from "@/types/forms/new-order-form-types";
 import type { OrderType } from "@/types/Types";
 
 export const fetchOrders = async (ids?: string[]): Promise<OrderType[]> => {
@@ -16,5 +17,17 @@ export const fetchOrders = async (ids?: string[]): Promise<OrderType[]> => {
   } catch (err: any) {
     const message = err instanceof Error ? err.message : "Unknown error";
     throw new Error(`Error fetching orders: ${message}`);
+  }
+};
+
+export const createOrder = async (
+  data: NewOrderFormType
+): Promise<{ id: string }> => {
+  try {
+    const res = await api.post<{ data: { id: string } }>("/orders", data);
+    return res.data.data;
+  } catch (err: any) {
+    const message = err instanceof Error ? err.message : "Unknown error";
+    throw new Error(`Error creating order: ${message}`);
   }
 };

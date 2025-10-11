@@ -9,10 +9,10 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useProductsContext } from "@/context/ProductsContext";
 import { useEffect, useState } from "react";
 import { cn } from "@/utils/common";
-import AddProductModal from "@/modals/AddProductModal";
 import ConfirmDeleteModal from "@/modals/ConfirmDeleteModal";
 import { fetchOrders } from "@/queries/orders-queries";
 import OrdersTable from "@/components/Tables/OrdersTable";
+import NewOrderModal from "@/modals/NewOrderModal";
 
 const OrderManagementPage = () => {
   const { searchTerm, setSearchTerm } = useProductsContext();
@@ -20,7 +20,7 @@ const OrderManagementPage = () => {
     null
   );
   const [isFilterOpen, setFilterOpen] = useState<boolean>(false);
-  const [isAddProductOpen, setAddProductOpen] = useState<boolean>(false);
+  const [isNewOrder, setNewOrder] = useState<boolean>(false);
   const [selectedOrders, setSelectedOrders] = useState<string[]>([]);
   const [isConfirmDeleteOpen, setConfirmDeleteOpen] = useState<boolean>(false);
 
@@ -68,12 +68,12 @@ const OrderManagementPage = () => {
             Order Management
           </h3>
           <div className="flex gap-2 items-center">
-            <Button action={() => setAddProductOpen(true)} style="blue">
+            <Button action={() => setNewOrder(true)} style="blue">
               <PlusIcon className="w-4 h-4 font-semibold" />
               <span className="font-medium">New Order</span>
             </Button>
             <Button
-              action={() => setAddProductOpen(true)}
+              action={() => setNewOrder(true)}
               style="transparent"
               className="p-2 border-light-gray!"
             >
@@ -143,10 +143,7 @@ const OrderManagementPage = () => {
           />
         </div>
       </div>
-      <AddProductModal
-        open={isAddProductOpen}
-        onClose={() => setAddProductOpen(false)}
-      />
+      <NewOrderModal open={isNewOrder} onClose={() => setNewOrder(false)} />
       <ConfirmDeleteModal
         selectedProducts={selectedOrders}
         open={isConfirmDeleteOpen}

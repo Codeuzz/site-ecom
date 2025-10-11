@@ -122,7 +122,7 @@ export const createProduct = async ({
     return res.data.data;
   } catch (err: any) {
     const message = err instanceof Error ? err.message : "Unknown error";
-    throw new Error(`Error fetching product: ${message}`);
+    throw new Error(`Error creating product: ${message}`);
   }
 };
 

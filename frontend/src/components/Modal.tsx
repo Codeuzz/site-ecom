@@ -28,7 +28,7 @@ const Modal = ({
         )}
       >
         <div className="flex justify-between items-start p-4 rounded-t-lg bg-new-blue">
-          <div className="flex flex-col gap-1 justify-start">
+          <div className="flex flex-col gap-3 justify-start text-white">
             <h3>{title}</h3>
             <p>{subtitle}</p>
           </div>

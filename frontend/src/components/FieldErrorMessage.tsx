@@ -7,7 +7,7 @@ type ErrorMessageProps = {
 const FieldErrorMessage = ({ error }: ErrorMessageProps) => {
   if (!error) return null;
   const message = typeof error === "string" ? error : error.message;
-  return <span className="text-red-500 text-sm mt-1">{message}</span>;
+  return <span className="text-red-500 text-sm">{message}</span>;
 };
 
 export default FieldErrorMessage;
