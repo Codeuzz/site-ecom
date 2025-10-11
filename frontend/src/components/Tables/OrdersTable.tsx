@@ -4,6 +4,7 @@ import { useProductsContext } from "@/context/ProductsContext";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import UpdateProductModal from "@/modals/UpdateProductModal";
+import { cn } from "@/utils/common";
 
 interface OrdersTableProps {
   isLoading: boolean;
@@ -161,7 +162,25 @@ const OrdersTable = ({
               <td className="px-2 py-1 font-normal">
                 {order.guestKey.split("-")[0]}
               </td>
-              <td className="px-2 py-1 font-normal">{order.status}</td>
+              <td className={cn("flex items-center py-1")}>
+                <span
+                  className={cn(
+                    "rounded-full px-2 py-0.5 text-center font-normal",
+                    {
+                      "bg-yellow-100 text-yellow-800":
+                        order.status === "pending",
+                      "bg-blue-100 text-blue-800": order.status === "paid",
+                      "bg-purple-100 text-purple-800":
+                        order.status === "shipped",
+                      "bg-green-100 text-green-800":
+                        order.status === "completed",
+                      "bg-red-100 text-red-800": order.status === "cancelled",
+                    }
+                  )}
+                >
+                  {order.status}
+                </span>
+              </td>
               <td className="px-2 py-1 font-normal">{order.total}€</td>
               <td className="px-2 py-1 font-normal flex justify-end relative">
                 <button
