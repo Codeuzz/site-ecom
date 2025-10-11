@@ -39,6 +39,7 @@ const ProductsTable = ({
     setSelectedProducts((prev) =>
       prev.includes(id) ? prev.filter((pid) => pid !== id) : [...prev, id]
     );
+    console.log(id, selectedProducts);
   };
 
   if (isLoading) {
@@ -54,9 +55,6 @@ const ProductsTable = ({
   } else if (sortBy === "price") {
     sortedProducts.sort((a, b) => a.price - b.price);
   }
-  // else if (sortBy === "sold") {
-  //   sortedProducts.sort((a, b) => b.sold - a.sold);
-  // }
 
   const searchedProducts = sortedProducts.filter((p) =>
     p.name.toLowerCase().includes(searchTerm.toLowerCase())
@@ -122,7 +120,6 @@ const ProductsTable = ({
                 <input
                   type="checkbox"
                   checked={selectedProducts.includes(product.id)}
-                  onChange={() => handleCheck(product.id)}
                   className="w-4 h-4 hover:cursor-pointer"
                 />
                 {product.productImage.length ? (

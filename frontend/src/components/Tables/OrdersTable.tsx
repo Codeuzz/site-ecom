@@ -43,10 +43,6 @@ const OrdersTable = ({
     );
   };
 
-  if (isLoading) {
-    return <p>Loading</p>;
-  }
-
   let sortedOrders = [...orders];
 
   if (sortBy === "date") {
@@ -69,8 +65,6 @@ const OrdersTable = ({
       o.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
       searchTerm.includes(String(o.orderNumber))
   );
-
-  // MUST MAKE SEARCHTERM CONTEXT FOR ORDERS
 
   const filteredOrders = searchTerm.length > 0 ? searchedOrders : sortedOrders;
 
@@ -109,6 +103,10 @@ const OrdersTable = ({
     });
     return `${dayText} at ${timeText}`;
   };
+
+  if (isLoading) {
+    return <p>Loading</p>;
+  }
 
   return (
     <>
@@ -150,7 +148,6 @@ const OrdersTable = ({
                 <input
                   type="checkbox"
                   checked={selectedOrders.includes(order.id)}
-                  onChange={() => handleCheck(order.id)}
                   className="w-4 h-4 hover:cursor-pointer"
                 />
 
