@@ -187,6 +187,7 @@ Country`}
           style="blue"
           action={() => ""}
           className="self-end p-2.5"
+          disabled={orderMutation.isPending}
         >
           Submit
         </Button>

@@ -142,15 +142,17 @@ const OrdersTable = ({
           {filteredOrders.map((order) => (
             <tr
               className="border-b border-b-gray-200 font-medium hover:bg-gray-100"
-              onClick={() => handleCheck(order.id)}
               key={order.id}
             >
-              <td className="flex gap-2 items-center px-2 py-1">
+              <td
+                className="flex gap-2 items-center px-2 py-1 hover:cursor-pointer"
+                onClick={() => handleCheck(order.id)}
+              >
                 <input
                   type="checkbox"
                   readOnly
                   checked={selectedOrders.includes(order.id)}
-                  className="w-4 h-4 hover:cursor-pointer"
+                  className="w-4 h-4"
                 />
 
                 <p className="font-semibold!">#{order.orderNumber}</p>
