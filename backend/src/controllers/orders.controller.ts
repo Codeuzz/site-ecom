@@ -81,6 +81,22 @@ const ordersController = {
       APIResponse(response, null, "Error updating order", 500);
     }
   },
+
+  getByGuestKey: async (request: Request, response: Response) => {
+    try {
+      const { guestKey } = request.params;
+
+      logger.info("[GET] Get order by guestKey");
+      if (!guestKey) {
+        return APIResponse(response, 400, "order guestKey is required");
+      }
+      let order = await ordersModel.getByGuestKey(guestKey);
+      APIResponse(response, order, "OK");
+    } catch (error: any) {
+      logger.error("Error getting order: " + error.message);
+      APIResponse(response, null, "Error getting order", 500);
+    }
+  },
 };
 
 export default ordersController;

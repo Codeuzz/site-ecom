@@ -2,6 +2,7 @@ import api from "@/api/axios";
 import type { NewOrderFormType } from "@/types/forms/new-order-form-types";
 import type {
   OrderType,
+  OrderTypeWithItems,
   ProductWithCategoryAndImagesType,
 } from "@/types/Types";
 import { fetchProductById } from "./products-queries";
@@ -78,5 +79,23 @@ export const deleteOrders = async (selectedIds: string[]) => {
   } catch (err: any) {
     const message = err instanceof Error ? err.message : "Unknown error";
     throw new Error(`Error deleting orders: ${message}`);
+  }
+};
+
+export const fetchOrderByGuestKey = async (
+  guestKey: string
+): Promise<OrderTypeWithItems> => {
+  if (!guestKey) {
+    throw new Error("product guestKey is required");
+  }
+  try {
+    const res = await api.get<{ data: OrderTypeWithItems }>(
+      `/orders/view/${guestKey}`
+    );
+
+    return res.data.data;
+  } catch (err: any) {
+    const message = err instanceof Error ? err.message : "Unknown error";
+    throw new Error(`Error fetching product: ${message}`);
   }
 };

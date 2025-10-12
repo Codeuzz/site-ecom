@@ -9,6 +9,7 @@ import StoreManagementPage from "./pages/StoreManagement/StoreManagement.tsx";
 import Store from "@pages/Store/Store.tsx";
 import ProductPage from "./pages/Product/Product.tsx";
 import OrderManagementPage from "./pages/StoreManagement/OrderManagement.tsx";
+import OrderDetails from "./pages/OrderDetails.tsx";
 
 function App() {
   return (
@@ -45,6 +46,7 @@ function App() {
           </ProtectedRoute>
         }
       />
+      <Route path="/orders/view/:guestKey" element={<OrderDetails />} />
       <Route path="/sign-in" element={<LoginPage />} />
       <Route path="/store/:categoryName" element={<Store />} />
       <Route path="/product/:id" element={<ProductPage />} />

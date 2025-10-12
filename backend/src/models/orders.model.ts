@@ -24,6 +24,18 @@ export const ordersModel = {
     }
   },
 
+  getByGuestKey: async (guestKey: string) => {
+    try {
+      return await database.query.orders.findFirst({
+        where: eq(orders.guestKey, guestKey),
+        with: { orderItems: true },
+      });
+    } catch (err: any) {
+      logger.error(`Error getting order: ${err.message}`);
+      throw new Error("Could not fetch order");
+    }
+  },
+
   create: (order: NewOrder) => {
     try {
       return database.insert(orders).values(order).returning({

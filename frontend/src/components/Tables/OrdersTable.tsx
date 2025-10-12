@@ -76,7 +76,7 @@ const OrdersTable = ({
   const actionOptions: { name: string; action: (id: string) => void }[] = [
     {
       name: "details",
-      action: (id) => navigate(`/dashboard/order-management/orders/${id}`),
+      action: (guestKey) => navigate(`/orders/view/${guestKey}`),
     },
     {
       name: "update",
@@ -200,7 +200,11 @@ const OrdersTable = ({
                       <button
                         key={action.name}
                         className="px-3 py-2 hover:bg-gray-100 text-start w-full font-medium rounded-lg capitalize"
-                        onClick={() => action.action(order.id)}
+                        onClick={() =>
+                          action.name === "details"
+                            ? action.action(order.guestKey)
+                            : action.action(order.id)
+                        }
                       >
                         {action.name}
                       </button>

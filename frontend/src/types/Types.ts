@@ -77,3 +77,27 @@ export type OrderType = {
   updatedAt: string;
   created_at: Date;
 };
+
+export type OrderItemType = {
+  id: string;
+  imageUrl: string;
+  name: string;
+  price: number;
+  orderId: string;
+  productId: string;
+  quantity: number;
+  created_at: Date;
+};
+
+export type OrderTypeWithItems = {
+  id: string;
+  orderNumber: number;
+  guestKey: string;
+  total: number;
+  status: OrderStatusEnum;
+  shippingAddress: string;
+  email: string;
+  updatedAt: string;
+  created_at: Date;
+  orderItems: OrderItemType[];
+};
