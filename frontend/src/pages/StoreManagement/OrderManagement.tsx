@@ -9,10 +9,10 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useProductsContext } from "@/context/ProductsContext";
 import { useEffect, useState } from "react";
 import { cn } from "@/utils/common";
-import ConfirmDeleteModal from "@/modals/ConfirmDeleteModal";
 import { fetchOrders } from "@/queries/orders-queries";
 import OrdersTable from "@/components/Tables/OrdersTable";
 import NewOrderModal from "@/modals/NewOrderModal";
+import ConfirmDeleteOrdersModal from "@/modals/ConfirmDeleteOrderModal";
 
 const OrderManagementPage = () => {
   const { searchTerm, setSearchTerm } = useProductsContext();
@@ -144,8 +144,8 @@ const OrderManagementPage = () => {
         </div>
       </div>
       <NewOrderModal open={isNewOrder} onClose={() => setNewOrder(false)} />
-      <ConfirmDeleteModal
-        selectedProducts={selectedOrders}
+      <ConfirmDeleteOrdersModal
+        selectedOrders={selectedOrders}
         open={isConfirmDeleteOpen}
         onClose={() => {
           queryClient.invalidateQueries({ queryKey: ["orders"] });

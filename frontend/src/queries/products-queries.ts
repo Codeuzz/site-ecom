@@ -134,7 +134,7 @@ export const deleteProducts = async (selectedIds: string[]) => {
     return res.map((r) => r.data.data);
   } catch (err: any) {
     const message = err instanceof Error ? err.message : "Unknown error";
-    throw new Error(`Error fetching product: ${message}`);
+    throw new Error(`Error deleting product: ${message}`);
   }
 };
 

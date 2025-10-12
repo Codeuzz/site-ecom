@@ -68,3 +68,15 @@ export const createOrderItems = async (
     throw new Error(`Error creating order: ${message}`);
   }
 };
+
+export const deleteOrders = async (selectedIds: string[]) => {
+  try {
+    const res = await Promise.all(
+      selectedIds.map((id) => api.delete(`/orders/${id}`))
+    );
+    return res.map((r) => r.data.data);
+  } catch (err: any) {
+    const message = err instanceof Error ? err.message : "Unknown error";
+    throw new Error(`Error deleting orders: ${message}`);
+  }
+};
