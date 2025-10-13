@@ -48,10 +48,10 @@ const ProductPage = () => {
     });
   };
 
-  if (!product || !id) {
+  if (isLoading) {
+    return <h3>Loading...</h3>;
+  } else if (!product || !id) {
     return <p className="text-red-700">Product {id} not found</p>;
-  } else if (isLoading) {
-    return <h3>...Loading</h3>;
   }
 
   return (

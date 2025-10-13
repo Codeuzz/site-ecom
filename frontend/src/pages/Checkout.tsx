@@ -1,18 +1,63 @@
 import Button from "@/components/Button/Button";
+import FieldErrorMessage from "@/components/FieldErrorMessage";
 import { useCartContext } from "@/context/CartContext";
+import { createOrder, createOrderItems } from "@/queries/orders-queries";
 import { fetchProductsImages } from "@/queries/products-queries";
+import { NewOrderSchema } from "@/schemas/new-order-schema";
+import type { NewOrderFormType } from "@/types/forms/new-order-form-types";
 import type { ProductImageType } from "@/types/Types";
-import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { useForm, type SubmitHandler } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 
 const CheckoutPage = () => {
   const { cart, setCart } = useCartContext();
+  const navigate = useNavigate();
 
   const { data: images = [] } = useQuery<ProductImageType[]>({
     queryKey: ["productImages", cart.cartItems.map((p) => p.item.id)],
     queryFn: fetchProductsImages,
     enabled: !!cart,
   });
+
+  const orderMutation = useMutation({
+    mutationFn: createOrder,
+    onSuccess: (data) => {
+      console.log("Order created:", data);
+    },
+    onError: (err) => {
+      console.error("Error creating order:", err);
+    },
+  });
+
+  const orderItemsMutation = useMutation({
+    mutationFn: ({ items, orderId }: { items: string[]; orderId: string }) =>
+      createOrderItems(items, orderId),
+    onSuccess: (data) => {
+      console.log("Order items were created:", data);
+      setCart({ cartItems: [] });
+      reset();
+    },
+    onError: (err) => {
+      console.error("Error creating order items:", err);
+    },
+  });
+
+  const { register, reset, getValues, formState } = useForm<NewOrderFormType>({
+    resolver: zodResolver(NewOrderSchema),
+  });
+  const onSubmit: SubmitHandler<NewOrderFormType> = async (
+    data: NewOrderFormType
+  ) => {
+    const newOrder: { id: string; guestKey: string } =
+      await orderMutation.mutateAsync(data);
+    await orderItemsMutation.mutateAsync({
+      items: cart.cartItems.map((item) => item.item.id),
+      orderId: newOrder.id,
+    });
+    navigate(`/orders/view/${newOrder.guestKey}`);
+  };
 
   const imagesMap = images.reduce<Record<string, string>>((acc, img) => {
     if (!acc[img.productId]) acc[img.productId] = img.url;
@@ -32,9 +77,11 @@ const CheckoutPage = () => {
           <h3 className="text-lg!">Shipping information</h3>
 
           <div className="flex flex-col justify-center gap-7">
+            <FieldErrorMessage error={formState.errors.email} />
             <label className="flex flex-col gap-1">
               <span className="text-white font-semibold">Email</span>
               <input
+                {...register("email")}
                 type="text"
                 placeholder="email"
                 className="border border-line-2 rounded-lg focus:outline-none p-2 placeholder:text-text-2 text-text-2"
@@ -43,6 +90,7 @@ const CheckoutPage = () => {
             <label className="flex flex-col gap-1">
               <span className="text-white font-semibold">Shipping address</span>
               <textarea
+                {...register("shippingAddress")}
                 rows={4}
                 placeholder={`Full Name
 Street Address
@@ -78,7 +126,18 @@ Country`}
             <p className="text-lg! font-semibold">Total: {total}€</p>
           </div>
         </div>
-        <Button style="blue" className="py-3 text-xl!" action={() => ""}>
+        <Button
+          style="blue"
+          className="py-3 text-xl!"
+          action={() =>
+            onSubmit({
+              total: total.toString(),
+              status: "paid",
+              shippingAddress: getValues("shippingAddress"),
+              email: getValues("email"),
+            })
+          }
+        >
           Pay Now
         </Button>
       </div>

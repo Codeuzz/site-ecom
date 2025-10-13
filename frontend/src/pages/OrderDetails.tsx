@@ -2,6 +2,7 @@ import { fetchOrderByGuestKey } from "@/queries/orders-queries";
 import { cn } from "@/utils/common";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router-dom";
+import NotFound from "./NotFound/NotFound";
 
 const OrderDetails = () => {
   const { guestKey } = useParams();
@@ -13,10 +14,8 @@ const OrderDetails = () => {
     queryFn: () => fetchOrderByGuestKey(guestKey),
   });
 
-  if (isLoading || !order) return null;
+  if (isLoading || !order) return <NotFound />;
   const orderDate = new Date(order.created_at);
-
-  console.log(order);
 
   return (
     <div className="p-8">
@@ -84,7 +83,9 @@ const OrderDetails = () => {
             <h3>Order Summary</h3>
             <div className="flex justify-between">
               <p className="text-lg! text-text-2">Subtotal:</p>
-              <p className="text-lg! text-text-2">{order.total}€</p>
+              <p className="text-lg! text-text-2">
+                {Number(order.total).toFixed(2)}€
+              </p>
             </div>
             <div className="flex gap-10">
               <p className="text-lg! text-text-2">Confirmation code:</p>

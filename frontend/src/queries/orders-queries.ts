@@ -27,9 +27,12 @@ export const fetchOrders = async (ids?: string[]): Promise<OrderType[]> => {
 
 export const createOrder = async (
   data: NewOrderFormType
-): Promise<{ id: string }> => {
+): Promise<{ id: string; guestKey: string }> => {
   try {
-    const res = await api.post<{ data: { id: string }[] }>("/orders", data);
+    const res = await api.post<{ data: { id: string; guestKey: string }[] }>(
+      "/orders",
+      data
+    );
     return res.data.data[0];
   } catch (err: any) {
     const message = err instanceof Error ? err.message : "Unknown error";
