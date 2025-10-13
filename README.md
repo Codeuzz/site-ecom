@@ -48,7 +48,7 @@ The application will be available at the following address: http://localhost:517
 - `/store/all` : List of all products
 - `/product/:id` : Details of a specific product + option to add to cart.
 - `/sign-in/` : Where the admins can log in.
-- `/dashboard/account` : Manage your own account.
+- `/account` : Manage your own account.
 - `/dashboard/store-management` : Manage all products.
 - `/dashboard/order-management` : Manage all orders.
 
