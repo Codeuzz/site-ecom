@@ -40,6 +40,7 @@ export const ordersModel = {
     try {
       return database.insert(orders).values(order).returning({
         id: orders.id,
+        guestKey: orders.guestKey,
       });
     } catch (err: any) {
       logger.error(`Error creating order ${err.message}`);

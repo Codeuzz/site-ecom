@@ -34,6 +34,7 @@ const authController = {
         httpOnly: true,
         sameSite: NODE_ENV === "production" ? "none" : "lax", // protection CSRF
         secure: NODE_ENV === "production", // in prod only send cookie in https
+        path: "/",
       });
       logger.success("Successfully logged in!");
       APIResponse(response, null, "You are now logged in", 200);
@@ -83,7 +84,12 @@ const authController = {
     }
   },
   logout: async (request: Request, response: Response) => {
-    response.clearCookie("accessToken");
+    response.clearCookie("accessToken", {
+      httpOnly: true,
+      sameSite: NODE_ENV === "production" ? "none" : "lax",
+      secure: NODE_ENV === "production",
+      path: "/",
+    });
     logger.success("Successfully logged out!");
     APIResponse(response, null, "You are now logged out", 200);
   },
