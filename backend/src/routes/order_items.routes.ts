@@ -9,7 +9,7 @@ router.get("/", isAuthenticated, isAdmin, orderItemsController.getAll);
 
 router.get("/:id", isAuthenticated, isAdmin, orderItemsController.get);
 
-router.post("/", isAuthenticated, isAdmin, orderItemsController.create);
+router.post("/", orderItemsController.create);
 
 router.patch("/:id", isAuthenticated, isAdmin, orderItemsController.update);
 

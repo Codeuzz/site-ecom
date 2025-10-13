@@ -10,6 +10,7 @@ import Store from "@pages/Store/Store.tsx";
 import ProductPage from "./pages/Product/Product.tsx";
 import OrderManagementPage from "./pages/StoreManagement/OrderManagement.tsx";
 import OrderDetails from "./pages/OrderDetails.tsx";
+import CheckoutPage from "./pages/Checkout.tsx";
 
 function App() {
   return (
@@ -50,6 +51,7 @@ function App() {
       <Route path="/sign-in" element={<LoginPage />} />
       <Route path="/store/:categoryName" element={<Store />} />
       <Route path="/product/:id" element={<ProductPage />} />
+      <Route path="/checkout" element={<CheckoutPage />} />
       <Route path="/*" element={<NotFound />} />
     </Routes>
   );
