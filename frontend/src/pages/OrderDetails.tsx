@@ -20,7 +20,7 @@ const OrderDetails = () => {
 
   return (
     <div className="p-8">
-      <div className="bg-primary-bg p-8 flex flex-col gap-6">
+      <div className="bg-primary-bg p-8 flex flex-col gap-6 rounded-md">
         <h2>Order #{order.orderNumber}</h2>
         <div className="flex gap-4 items-center">
           <p className="text-lg! text-white! flex gap-2 items-center border-r-3 border-r-line-2 pr-4">
@@ -77,6 +77,21 @@ const OrderDetails = () => {
                 __html: order.shippingAddress.replace(/\n/g, ",<br />"),
               }}
             ></p>
+          </div>
+        </div>
+        <div className="flex justify-start">
+          <div className="flex flex-col gap-2">
+            <h3>Order Summary</h3>
+            <div className="flex justify-between">
+              <p className="text-lg! text-text-2">Subtotal:</p>
+              <p className="text-lg! text-text-2">{order.total}€</p>
+            </div>
+            <div className="flex gap-10">
+              <p className="text-lg! text-text-2">Confirmation code:</p>
+              <p className="text-lg! text-text-2 uppercase">
+                {order.guestKey.split("-")[0]}
+              </p>
+            </div>
           </div>
         </div>
       </div>
