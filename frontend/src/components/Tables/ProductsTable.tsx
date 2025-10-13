@@ -54,9 +54,6 @@ const ProductsTable = ({
   } else if (sortBy === "price") {
     sortedProducts.sort((a, b) => a.price - b.price);
   }
-  // else if (sortBy === "sold") {
-  //   sortedProducts.sort((a, b) => b.sold - a.sold);
-  // }
 
   const searchedProducts = sortedProducts.filter((p) =>
     p.name.toLowerCase().includes(searchTerm.toLowerCase())
@@ -91,7 +88,7 @@ const ProductsTable = ({
             <th className="flex gap-2 items-center text-start p-2 font-medium">
               <input
                 type="checkbox"
-                className="w-3.5 h-3.5 hover:cursor-pointer"
+                className="w-4 h-4 hover:cursor-pointer"
                 onChange={() => {
                   if (allSelected) {
                     setSelectedProducts([]);
@@ -114,15 +111,18 @@ const ProductsTable = ({
         <tbody>
           {filteredProducts.map((product) => (
             <tr
-              className="border-b border-b-gray-200 font-medium"
+              className="border-b border-b-gray-200 font-medium hover:bg-gray-100"
               key={product.id}
             >
-              <td className="flex gap-2 items-center px-2 py-1">
+              <td
+                className="flex gap-2 items-center px-2 py-1 hover:cursor-pointer"
+                onClick={() => handleCheck(product.id)}
+              >
                 <input
                   type="checkbox"
+                  readOnly
                   checked={selectedProducts.includes(product.id)}
-                  onChange={() => handleCheck(product.id)}
-                  className="w-3.5 h-3.5 hover:cursor-pointer"
+                  className="w-4 h-4"
                 />
                 {product.productImage.length ? (
                   <img
@@ -139,7 +139,7 @@ const ProductsTable = ({
               <td className="px-2 py-1">{product.category.name}</td>
               <td className="px-2 py-1">--</td>
               <td className="px-2 py-1">{product.price}€</td>
-              <td className="px-2 py-1 flex justify-end relative">
+              <td className="px-2 py-1 flex justify-end">
                 <button
                   onClick={() =>
                     isActionOpen?.id === product.id

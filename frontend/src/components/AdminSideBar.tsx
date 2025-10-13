@@ -10,7 +10,7 @@ import type { UserType } from "@/types/Types";
 import { fetchUserById } from "@/queries/users.queries";
 import { useAuth } from "@/hooks/useAuth";
 import LogoutIcon from "@icons/login.svg?react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 const AdminSideBar = () => {
   const { data: userRes } = useAuth();
@@ -51,25 +51,28 @@ const AdminSideBar = () => {
             <ChevronDownIcon />
           </Button>
           <div className="flex flex-col pl-4 gap-2">
-            <Button
-              style="transparent"
-              action={() => {}}
-              className="w-full border-none! border-l border-l-light-gray hover:bg-white/10! text-white! 
-          gap-2 font-light! justify-start"
+            <NavLink
+              to="/dashboard/store-management"
+              className={({ isActive }) =>
+                `w-full border-none border-l border-l-light-gray gap-2 font-light justify-start flex p-1.5 ${
+                  isActive ? "text-white" : "text-gray-400"
+                } hover:bg-white/10`
+              }
             >
               <CornerDownRightIcon className="w-4 h-4" />
               <p>Store Management</p>
-            </Button>
-            <Button
-              disabled={true}
-              style="transparent"
-              action={() => {}}
-              className="w-full border-none! border-l border-l-light-gray text-gray-400! 
-          gap-2 font-light! justify-start"
+            </NavLink>
+            <NavLink
+              to="/dashboard/order-management"
+              className={({ isActive }) =>
+                `w-full border-none border-l border-l-light-gray gap-2 font-light justify-start flex p-1.5 ${
+                  isActive ? "text-white" : "text-gray-400"
+                } hover:bg-white/10`
+              }
             >
               <CornerDownRightIcon className="w-4 h-4" />
               <p>Order Management</p>
-            </Button>
+            </NavLink>
             <Button
               disabled={true}
               style="transparent"

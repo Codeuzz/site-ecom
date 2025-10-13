@@ -113,7 +113,15 @@ const Store = () => {
             ? category.name.charAt(0).toUpperCase() + category.name.slice(1)
             : "All Assets"
         }
-        text="Explore a variety of product mockups to showcase your designs in a professional and realistic way."
+        text={
+          categoryName === "products"
+            ? "Find a wide range of quality products, from daily essentials to unique items you’ll love."
+            : categoryName === "devices"
+            ? "Explore the latest devices and gadgets designed to fit your needs and lifestyle."
+            : categoryName === "apparels"
+            ? "Shop versatile apparel for every occasion, combining comfort, style, and quality."
+            : ""
+        }
         searchBar={true}
         textCentered={true}
       />

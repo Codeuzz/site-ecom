@@ -58,10 +58,10 @@ export const createProductImage = async ({
 export const fetchProductById = async (
   id: string
 ): Promise<ProductWithCategoryAndImagesType> => {
+  if (!id) {
+    throw new Error("productId is required");
+  }
   try {
-    if (!id) {
-      console.log("productId is necessary");
-    }
     const res = await api.get<{ data: ProductWithCategoryAndImagesType }>(
       `/products/${id}`
     );
@@ -122,7 +122,7 @@ export const createProduct = async ({
     return res.data.data;
   } catch (err: any) {
     const message = err instanceof Error ? err.message : "Unknown error";
-    throw new Error(`Error fetching product: ${message}`);
+    throw new Error(`Error creating product: ${message}`);
   }
 };
 
@@ -134,7 +134,7 @@ export const deleteProducts = async (selectedIds: string[]) => {
     return res.map((r) => r.data.data);
   } catch (err: any) {
     const message = err instanceof Error ? err.message : "Unknown error";
-    throw new Error(`Error fetching product: ${message}`);
+    throw new Error(`Error deleting product: ${message}`);
   }
 };
 

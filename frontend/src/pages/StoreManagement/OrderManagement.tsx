@@ -1,0 +1,160 @@
+import Button from "@/components/Button/Button";
+import SearchIcon from "@icons/search.svg?react";
+import PlusIcon from "@icons/plus.svg?react";
+import SortIcon from "@icons/sort.svg?react";
+import TrashIcon from "@icons/trash.svg?react";
+import AdminSideBar from "@/components/AdminSideBar";
+import type { OrderType } from "@/types/Types";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useProductsContext } from "@/context/ProductsContext";
+import { useEffect, useState } from "react";
+import { cn } from "@/utils/common";
+import { fetchOrders } from "@/queries/orders-queries";
+import OrdersTable from "@/components/Tables/OrdersTable";
+import NewOrderModal from "@/modals/NewOrderModal";
+import ConfirmDeleteOrdersModal from "@/modals/ConfirmDeleteOrderModal";
+
+const OrderManagementPage = () => {
+  const { searchTerm, setSearchTerm } = useProductsContext();
+  const [sortBy, setSortBy] = useState<"date" | "total" | "status" | null>(
+    null
+  );
+  const [isFilterOpen, setFilterOpen] = useState<boolean>(false);
+  const [isNewOrder, setNewOrder] = useState<boolean>(false);
+  const [selectedOrders, setSelectedOrders] = useState<string[]>([]);
+  const [isConfirmDeleteOpen, setConfirmDeleteOpen] = useState<boolean>(false);
+
+  const queryClient = useQueryClient();
+
+  const { data: orders, isLoading } = useQuery<OrderType[]>({
+    queryKey: ["orders"],
+    queryFn: () => fetchOrders(),
+  });
+
+  useEffect(() => {
+    return () => setSearchTerm("");
+  }, []);
+
+  const sortOptions: ("date" | "total" | "status" | null)[] = [
+    "date",
+    "total",
+    "status",
+  ];
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex gap-2 relative h-screen">
+        <AdminSideBar />
+        <div className="flex-1"></div>
+      </div>
+    );
+  } else if (!orders) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex gap-2 relative h-screen">
+        <AdminSideBar />
+        <div className="flex-1">
+          <p className="text-red-500">Orders not found</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50 flex gap-2 relative h-screen">
+      <AdminSideBar />
+      <div className="flex flex-col gap-4 p-4 flex-1 overflow-y-auto">
+        <div className="flex justify-between items-center">
+          <h3 className="font-semibold text-black! text-lg!">
+            Order Management
+          </h3>
+          <div className="flex gap-2 items-center">
+            <Button action={() => setNewOrder(true)} style="blue">
+              <PlusIcon className="w-4 h-4 font-semibold" />
+              <span className="font-medium">New Order</span>
+            </Button>
+            <Button
+              action={() => setNewOrder(true)}
+              style="transparent"
+              className="p-2 border-light-gray!"
+            >
+              <SearchIcon className="w-4 h-4" />
+            </Button>
+          </div>
+        </div>
+        <div className="border border-gray-200 rounded-2xl shadow-md">
+          <div className="p-4 flex justify-between">
+            <div className="flex items-center gap-2 bg-light-gray px-2 py-1 rounded-xl">
+              <SearchIcon className="w-4.5 h-4.5 text-gray-500" />
+              <input
+                type="text"
+                placeholder="Search anything"
+                className="focus:outline-0"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+            </div>
+            <div>
+              <div className="relative flex gap-4 items-center">
+                {selectedOrders.length > 0 && (
+                  <Button
+                    style="transparent"
+                    className="border-none! p-0"
+                    action={() => setConfirmDeleteOpen(true)}
+                  >
+                    <TrashIcon className="text-red-500" />
+                  </Button>
+                )}
+                <Button
+                  style="light"
+                  action={() => setFilterOpen(!isFilterOpen)}
+                >
+                  <span>Sort</span>
+                  <SortIcon className="w-4 h-4" />
+                </Button>
+                {isFilterOpen && (
+                  <div className="rounded-lg absolute flex flex-col items-start top-9 right-2 shadow-md bg-gray-50 border border-gray-200 z-10">
+                    {sortOptions.map((sortChoice) => (
+                      <button
+                        key={sortChoice}
+                        onClick={() => {
+                          setSortBy(sortChoice);
+                          setFilterOpen(false);
+                        }}
+                        className={cn(
+                          "py-2 px-3 hover:bg-gray-100 text-start w-full font-medium rounded-lg capitalize",
+                          sortBy === sortChoice && "bg-light-gray"
+                        )}
+                      >
+                        {sortChoice}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+          <OrdersTable
+            sortBy={sortBy}
+            orders={orders}
+            isLoading={isLoading}
+            selectedOrders={selectedOrders}
+            setSelectedOrders={setSelectedOrders}
+            setConfirmDeleteOpen={setConfirmDeleteOpen}
+          />
+        </div>
+      </div>
+      <NewOrderModal open={isNewOrder} onClose={() => setNewOrder(false)} />
+      <ConfirmDeleteOrdersModal
+        selectedOrders={selectedOrders}
+        open={isConfirmDeleteOpen}
+        onClose={() => {
+          queryClient.invalidateQueries({ queryKey: ["orders"] });
+          setConfirmDeleteOpen(false);
+        }}
+        resetSelected={() => setSelectedOrders([])}
+      />
+    </div>
+  );
+};
+
+export default OrderManagementPage;

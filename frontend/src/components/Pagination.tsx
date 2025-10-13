@@ -17,14 +17,7 @@ const Pagination = ({
 
   return (
     <ul className="flex items-center space-x-1 font-light px-8">
-      <li
-        className={cn(
-          "border border-line rounded-full",
-          currentPage === 1
-            ? "hidden"
-            : "text-white bg-primary-bg border-primary"
-        )}
-      >
+      <li className="border rounded-full text-white bg-primary-bg border-primary">
         <button
           onClick={() => onPageChange(Math.max(currentPage - 1, 1))}
           className="w-9 h-9 flex items-center justify-center"
@@ -52,14 +45,7 @@ const Pagination = ({
         </li>
       ))}
 
-      <li
-        className={cn(
-          "border border-line rounded-full",
-          currentPage === totalPages
-            ? "hidden"
-            : "text-white bg-primary-bg border-primary"
-        )}
-      >
+      <li className="border rounded-full text-white bg-primary-bg border-primary">
         <button
           onClick={() => onPageChange(Math.min(currentPage + 1, totalPages))}
           className="w-9 h-9 flex items-center justify-center"

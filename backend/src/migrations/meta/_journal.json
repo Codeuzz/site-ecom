@@ -57,6 +57,20 @@
       "when": 1757900917171,
       "tag": "0007_cloudy_true_believers",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1760088801661,
+      "tag": "0008_hard_ma_gnuci",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1760090723438,
+      "tag": "0009_jazzy_next_avengers",
+      "breakpoints": true
     }
   ]
 }

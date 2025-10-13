@@ -95,22 +95,6 @@ const AddProductModal = ({ open, onClose }: AddProductModalProps) => {
             accept="image/*"
             {...register("image")}
             className="border rounded-lg p-1"
-            // onChange={async (e) => {
-            //   const file = e.target.files?.[0];
-            //   if (!file) return;
-
-            //   const formData = new FormData();
-            //   formData.append("file", file);
-            //   formData.append("upload_preset", "images-site-ecom");
-
-            //   const res = await axios.post(
-            //     "https://api.cloudinary.com/v1_1/dj9prxvdl/image/upload",
-            //     formData
-            //   );
-
-            //   const data = res.data;
-            //   console.log("Cloudinary URL:", data.secure_url);
-            // }}
           />
         </label>
         <div className="grid grid-cols-2 gap-3">
@@ -150,6 +134,7 @@ const AddProductModal = ({ open, onClose }: AddProductModalProps) => {
           style="blue"
           action={() => ""}
           className="self-end p-2.5"
+          disabled={productMutation.isPending}
         >
           Submit
         </Button>

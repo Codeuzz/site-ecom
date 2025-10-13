@@ -1,0 +1,199 @@
+import Button from "@/components/Button/Button";
+import FieldErrorMessage from "@/components/FieldErrorMessage";
+import { createOrder, createOrderItems } from "@/queries/orders-queries";
+import { fetchProductsWithDetails } from "@/queries/products-queries";
+import { NewOrderSchema } from "@/schemas/new-order-schema";
+import type { NewOrderFormType } from "@/types/forms/new-order-form-types";
+import TrashIcon from "@icons/trash.svg?react";
+import Modal from "@components/Modal";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { useForm, type SubmitHandler } from "react-hook-form";
+
+interface NewOrderModalProps {
+  open: boolean;
+  onClose: () => void;
+}
+const NewOrderModal = ({ open, onClose }: NewOrderModalProps) => {
+  const [selectedProductId, setSelectedProductId] = useState("");
+  const [selectedProductsIds, setSelectedProductsIds] = useState<string[]>([]);
+  const { data: products, isLoading } = useQuery({
+    queryKey: ["products"],
+    queryFn: fetchProductsWithDetails,
+  });
+
+  const queryClient = useQueryClient();
+
+  const orderMutation = useMutation({
+    mutationFn: createOrder,
+    onSuccess: (data) => {
+      console.log("Order created:", data);
+    },
+    onError: (err) => {
+      console.error("Error creating order:", err);
+    },
+  });
+
+  const orderItemsMutation = useMutation({
+    mutationFn: ({ items, orderId }: { items: string[]; orderId: string }) =>
+      createOrderItems(items, orderId),
+    onSuccess: (data) => {
+      console.log("Order items were created:", data);
+      queryClient.invalidateQueries({ queryKey: ["orders"] });
+      reset();
+      onClose();
+    },
+    onError: (err) => {
+      console.error("Error creating order items:", err);
+    },
+  });
+
+  const { register, handleSubmit, reset, formState } =
+    useForm<NewOrderFormType>({
+      resolver: zodResolver(NewOrderSchema),
+    });
+
+  const onSubmit: SubmitHandler<NewOrderFormType> = async (
+    data: NewOrderFormType
+  ) => {
+    const newOrder: { id: string } = await orderMutation.mutateAsync(data);
+    await orderItemsMutation.mutateAsync({
+      items: selectedProductsIds,
+      orderId: newOrder.id,
+    });
+    queryClient.invalidateQueries({ queryKey: ["productsWithDetails"] });
+  };
+
+  if (!open || !products || isLoading) return null;
+
+  const selectedProducts = products?.filter((p) =>
+    selectedProductsIds.includes(p.id)
+  );
+  return (
+    <Modal
+      title="Create an Order"
+      subtitle="Enter customer information and order details to proceed."
+      onClose={onClose}
+    >
+      <form className="flex flex-col gap-6" onSubmit={handleSubmit(onSubmit)}>
+        <div className="flex flex-col gap-4 items-center">
+          <div className="flex gap-5 items-end justify-center">
+            <label className="flex flex-col items-center">
+              <span className="font-medium">Select Products</span>
+              <select
+                className="border border-line-2 rounded-lg focus:outline-none p-1 capitalize"
+                value={selectedProductId}
+                onChange={(e) => setSelectedProductId(e.target.value)}
+              >
+                {products.map((product) => (
+                  <option key={product.id} value={product.id}>
+                    {product.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <Button
+              action={() =>
+                selectedProductId &&
+                setSelectedProductsIds((prev) => [...prev, selectedProductId])
+              }
+              style="blue"
+              className="px-4 "
+            >
+              Add
+            </Button>
+          </div>
+          {selectedProducts.length > 0 && (
+            <ul className="shadow-inner shadow-new-blue p-4 rounded-lg max-h-30 overflow-y-auto scrollbar-thin  scrollbar-thumb-blue-500 scrollbar-track-gray-200 ">
+              {selectedProducts.map((product) => (
+                <li className="flex gap-2 items-center" key={product.id}>
+                  <button
+                    className="text-text-2 hover:text-red-500"
+                    onClick={() =>
+                      setSelectedProductsIds((prev) =>
+                        prev.filter((id) => id !== product.id)
+                      )
+                    }
+                  >
+                    <TrashIcon />
+                  </button>
+                  <img
+                    className="w-10 h-10"
+                    src={product.productImage[0].url}
+                    alt={product.productImage[0].altText}
+                    loading="lazy"
+                  />
+                  <p>{product.name}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div className="flex gap-3">
+          <label className="flex flex-col flex-1">
+            <div className="flex gap-2 items-center">
+              <span className="font-medium text-sm">Email</span>
+              <FieldErrorMessage error={formState.errors.email} />
+            </div>
+            <input
+              type="text"
+              {...register("email")}
+              className="border p-1 rounded-lg"
+            />
+          </label>
+          <label className="flex flex-col flex-1">
+            <span className="font-medium text-sm">Total</span>
+            <input
+              type="number"
+              {...register("total")}
+              className="border rounded-lg p-1"
+            />
+          </label>
+        </div>
+        <div className="flex gap-3">
+          <label className="flex flex-col flex-1">
+            <span className="font-medium text-sm">Shipping Address</span>
+            <textarea
+              rows={4}
+              placeholder={`Full Name
+Street Address
+City, ZIP Code
+Country`}
+              {...register("shippingAddress")}
+              className="border border-line-2 rounded-lg focus:outline-none p-1"
+            />
+          </label>
+          <label className="flex flex-col flex-1">
+            <span className="font-medium text-sm">Status</span>
+            <select
+              {...register("status")}
+              className="border border-line-2 rounded-lg focus:outline-none p-1 capitalize"
+            >
+              {["pending", "paid", "shipped", "completed", "cancelled"].map(
+                (status) => (
+                  <option key={status} value={status}>
+                    {status}
+                  </option>
+                )
+              )}
+            </select>
+          </label>
+        </div>
+
+        <Button
+          type="submit"
+          style="blue"
+          action={() => ""}
+          className="self-end p-2.5"
+          disabled={orderMutation.isPending}
+        >
+          Submit
+        </Button>
+      </form>
+    </Modal>
+  );
+};
+
+export default NewOrderModal;

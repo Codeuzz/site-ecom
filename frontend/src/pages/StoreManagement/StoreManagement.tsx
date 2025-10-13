@@ -37,16 +37,29 @@ const StoreManagementPage = () => {
     return () => setSearchTerm("");
   }, []);
 
-  if (!products) {
-    return <p>not found</p>;
-  }
-
   const sortOptions: ("category" | "price" | "sold" | null)[] = [
     "sold",
     "category",
     "price",
   ];
 
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex gap-2 relative h-screen">
+        <AdminSideBar />
+        <div className="flex-1"></div>
+      </div>
+    );
+  } else if (!products) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex gap-2 relative h-screen">
+        <AdminSideBar />
+        <div className="flex-1">
+          <p className="text-red-500">Products not found</p>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="min-h-screen bg-gray-50 flex gap-2 relative h-screen">
       <AdminSideBar />

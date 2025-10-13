@@ -2,12 +2,10 @@ import { cn } from "@/utils/common";
 import ChevronRight from "@icons/chevron-right.svg?react";
 import { Link } from "react-router-dom";
 interface BannerProps {
-  text: string;
-  link: string;
   className?: string;
 }
 
-const Banner = ({ text, link, className }: BannerProps) => {
+const Banner = ({ className }: BannerProps) => {
   return (
     <div
       className={cn(
@@ -15,7 +13,7 @@ const Banner = ({ text, link, className }: BannerProps) => {
         className
       )}
     >
-      <Link to={link}>{text}</Link>
+      <Link to="/store/all">Enjoy the full shopping experience.</Link>
       <ChevronRight className="w-4 h-4 " />
     </div>
   );

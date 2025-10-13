@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Button from "./Button/Button";
 import { cn } from "@/utils/common";
+import CrossIcon from "@icons/cross.svg?react";
 
 interface ModalProps {
   title: string;
@@ -23,17 +24,17 @@ const Modal = ({
 
       <div
         className={cn(
-          "relative w-[600px] h-fit rounded-lg shadow-lg flex flex-col gap-2 translate-y-full bg-gray-50",
+          "relative w-[600px] h-fit rounded-lg shadow-lg flex flex-col gap-2 top-1/4 bg-gray-50",
           className
         )}
       >
         <div className="flex justify-between items-start p-4 rounded-t-lg bg-new-blue">
-          <div className="flex flex-col gap-1 justify-start">
+          <div className="flex flex-col gap-3 justify-start text-white">
             <h3>{title}</h3>
             <p>{subtitle}</p>
           </div>
-          <Button style="white" action={onClose} className="text-text-2">
-            X
+          <Button style="white" action={onClose} className="text-text-2 p-1">
+            <CrossIcon />
           </Button>
         </div>
 

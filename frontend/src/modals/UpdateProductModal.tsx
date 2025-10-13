@@ -41,10 +41,10 @@ const UpdateProductModal = ({
   const productMutation = useMutation({
     mutationFn: updateProduct,
     onSuccess: (data) => {
-      console.log("Product created:", data);
+      console.log("Product updated:", data);
     },
     onError: (err) => {
-      console.error("Error creating product:", err);
+      console.error("Error updating product:", err);
     },
   });
 
@@ -163,6 +163,7 @@ const UpdateProductModal = ({
           style="blue"
           action={() => ""}
           className="self-end p-2.5"
+          disabled={productMutation.isPending}
         >
           Submit
         </Button>

@@ -14,9 +14,7 @@ const ProductPage = () => {
   const { id } = useParams();
   const { setCart } = useCartContext();
 
-  if (!id) {
-    return <p className="text-red-700">Product {id} not found</p>;
-  }
+  if (!id) return null;
 
   const { data: product, isLoading } =
     useQuery<ProductWithCategoryAndImagesType>({

@@ -25,9 +25,19 @@ const NotFound = () => {
           text="The page you are looking for is not available"
           textCentered={false}
         />
-        <Button style="white" className="py-4" action={() => navigate("/home")}>
-          Go Home
-        </Button>
+        <div className="flex gap-4 items-center">
+          <Button style="white" className="py-2.5" action={() => navigate(-1)}>
+            Go Back
+          </Button>
+          <h3 className="text-text-2!">/</h3>
+          <Button
+            style="white"
+            className="py-2.5"
+            action={() => navigate("/home")}
+          >
+            Go Home
+          </Button>
+        </div>
       </div>
     </div>
   );

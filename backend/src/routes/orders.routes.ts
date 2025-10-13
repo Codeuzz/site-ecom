@@ -9,7 +9,7 @@ router.get("/", isAuthenticated, isAdmin, ordersController.getAll);
 
 router.get("/:id", isAuthenticated, isAdmin, ordersController.get);
 
-// add route /view/:guestKey
+router.get("/view/:guestKey", ordersController.getByGuestKey);
 
 router.post("/", isAuthenticated, isAdmin, ordersController.create);
 
