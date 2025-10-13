@@ -199,7 +199,13 @@ const OrdersTable = ({
                     {actionOptions.map((action) => (
                       <button
                         key={action.name}
-                        className="px-3 py-2 hover:bg-gray-100 text-start w-full font-medium rounded-lg capitalize"
+                        className={cn(
+                          "px-3 py-2 text-start w-full font-medium rounded-lg capitalize",
+                          action.name === "update"
+                            ? "cursor-not-allowed"
+                            : "hover:bg-gray-100"
+                        )}
+                        disabled={action.name === "update"}
                         onClick={() =>
                           action.name === "details"
                             ? action.action(order.guestKey)
