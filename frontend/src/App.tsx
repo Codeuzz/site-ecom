@@ -54,7 +54,7 @@ function App() {
       <Route path="/product/:id" element={<ProductPage />} />
       <Route path="/checkout" element={<CheckoutPage />} />
       <Route path="/home" element={<HomePage />} />
-
+      <Route path="/" element={<HomePage />} />
       <Route path="/*" element={<NotFound />} />
     </Routes>
   );
