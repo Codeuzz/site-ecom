@@ -142,7 +142,7 @@ const Cart = ({ open, onClose }: CartProps) => {
           </div>
         </div>
         <div className="p-4 w-full text-black">
-          <Link to="/checkout/address">
+          <Link to="/checkout">
             <span className=" bg-primary-bg px py-2 rounded-lg flex flex-row items-center justify-center gap-2 text-text">
               <ArrowRightIcon className="w-4 h-4" />
 
