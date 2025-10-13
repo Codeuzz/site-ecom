@@ -31,6 +31,14 @@ const CheckoutPage = () => {
     },
   });
 
+  if (cart.cartItems.length === 0) {
+    return (
+      <div className="flex items-center justify-center p-5">
+        <h2>Ooopss your cart is empty :{"("}</h2>
+      </div>
+    );
+  }
+
   const orderItemsMutation = useMutation({
     mutationFn: ({ items, orderId }: { items: string[]; orderId: string }) =>
       createOrderItems(items, orderId),
@@ -44,12 +52,25 @@ const CheckoutPage = () => {
     },
   });
 
-  const { register, reset, getValues, formState } = useForm<NewOrderFormType>({
-    resolver: zodResolver(NewOrderSchema),
-  });
+  const { register, reset, getValues, formState, setError } =
+    useForm<NewOrderFormType>({
+      resolver: zodResolver(NewOrderSchema),
+    });
   const onSubmit: SubmitHandler<NewOrderFormType> = async (
     data: NewOrderFormType
   ) => {
+    if (!data.email || !data.shippingAddress || cart.cartItems.length === 0) {
+      if (!data.email) {
+        setError("email", { type: "required", message: "Email is required" });
+      }
+      if (!data.shippingAddress) {
+        setError("shippingAddress", {
+          type: "required",
+          message: "Shipping address is required",
+        });
+        return;
+      }
+    }
     const newOrder: { id: string; guestKey: string } =
       await orderMutation.mutateAsync(data);
     await orderItemsMutation.mutateAsync({
@@ -82,7 +103,8 @@ const CheckoutPage = () => {
               <span className="text-white font-semibold">Email</span>
               <input
                 {...register("email")}
-                type="text"
+                required
+                type="email"
                 placeholder="email"
                 className="border border-line-2 rounded-lg focus:outline-none p-2 placeholder:text-text-2 text-text-2"
               />
@@ -90,6 +112,7 @@ const CheckoutPage = () => {
             <label className="flex flex-col gap-1">
               <span className="text-white font-semibold">Shipping address</span>
               <textarea
+                required
                 {...register("shippingAddress")}
                 rows={4}
                 placeholder={`Full Name
