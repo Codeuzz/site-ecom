@@ -130,22 +130,23 @@ const Store = () => {
 
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 xs:gap-x-4 xs:gap-y-6 w-fit ">
           {paginatedProducts.map((product) => (
-            <Link
-              to={`/product/${product.id}`}
-              key={product.id}
-              className="flex flex-col gap-2  justify-between aspect-square max-w-70"
-            >
-              <img
-                src={imagesMap[product.id]}
-                alt={product.name}
-                loading="lazy"
-                className="rounded-xl w-full h-full object-cover aspect-square flex-1"
-              />
-              <div className="flex flex-col  gap-1">
-                <p className="text-white">{product.name}</p>
-                <p className="text-text-2">{product.price}€</p>
-              </div>
-            </Link>
+            <article key={product.id}>
+              <Link
+                to={`/product/${product.id}`}
+                className="flex flex-col gap-2  justify-between aspect-square max-w-70"
+              >
+                <img
+                  src={imagesMap[product.id]}
+                  alt={product.name}
+                  loading="lazy"
+                  className="rounded-xl w-full h-full object-cover aspect-square flex-1"
+                />
+                <div className="flex flex-col  gap-1">
+                  <p className="text-white">{product.name}</p>
+                  <p className="text-text-2">{product.price}€</p>
+                </div>
+              </Link>
+            </article>
           ))}
         </div>
       </div>
