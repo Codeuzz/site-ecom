@@ -139,7 +139,7 @@ const ProductsTable = ({
               <td className="px-2 py-1">{product.category.name}</td>
               <td className="px-2 py-1">--</td>
               <td className="px-2 py-1">{product.price}€</td>
-              <td className="px-2 py-1 flex justify-end">
+              <td className="px-2 py-1 flex justify-end relative">
                 <button
                   onClick={() =>
                     isActionOpen?.id === product.id
