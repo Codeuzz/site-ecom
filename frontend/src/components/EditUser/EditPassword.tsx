@@ -6,7 +6,7 @@ import type {
   EditPasswordPayload,
 } from "@/types/forms/edit-password-form-types";
 import { editPasswordSchema } from "@schemas/edit-password-schema";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import api from "@/api/axios";
 import FieldErrorMessage from "@/components/FieldErrorMessage";
 import type { UserType } from "@customTypes/Types";
@@ -21,6 +21,7 @@ const EditPassword = ({ user }: EditPasswordProps) => {
   const [serverError, setServerError] = useState<string | null>(null);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const queryClient = useQueryClient();
 
   const mutation = useMutation({
     mutationFn: (data: EditPasswordPayload) =>
@@ -45,6 +46,7 @@ const EditPassword = ({ user }: EditPasswordProps) => {
         console.log("Password was modified", res.data);
         setServerError(null);
         reset();
+        queryClient.invalidateQueries({ queryKey: ["user"] });
       },
       onError: (err: any) => {
         setServerError(err.response.data.message);

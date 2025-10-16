@@ -3,7 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import type { EditDetailsFormType } from "@/types/forms/edit-details-form-types";
 import { editDetailsSchema } from "@schemas/edit-details-schema";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import api from "@/api/axios";
 import FieldErrorMessage from "@/components/FieldErrorMessage";
 import type { UserType } from "@/types/Types";
@@ -14,6 +14,7 @@ interface EditDetailsProps {
 
 const EditDetails = ({ user }: EditDetailsProps) => {
   const [serverError, setServerError] = useState<string | null>(null);
+  const queryClient = useQueryClient();
 
   const mutation = useMutation({
     mutationFn: (data: EditDetailsFormType) =>
@@ -37,6 +38,7 @@ const EditDetails = ({ user }: EditDetailsProps) => {
         console.log("User was modified", res.data);
         setServerError(null);
         reset();
+        queryClient.invalidateQueries({ queryKey: ["user"] });
       },
       onError: (err: any) => {
         setServerError(err.response.data.message);
