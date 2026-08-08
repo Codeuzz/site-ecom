@@ -40,7 +40,7 @@ const OrdersTable = ({
 
   const handleCheck = (id: string) => {
     setSelectedOrders((prev) =>
-      prev.includes(id) ? prev.filter((pid) => pid !== id) : [...prev, id]
+      prev.includes(id) ? prev.filter((pid) => pid !== id) : [...prev, id],
     );
   };
 
@@ -49,14 +49,14 @@ const OrdersTable = ({
   if (sortBy === "date") {
     sortedOrders.sort(
       (a, b) =>
-        new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
+        new Date(a.created_at).getTime() - new Date(b.created_at).getTime(),
     );
   } else if (sortBy === "total") {
     sortedOrders.sort((a, b) => a.total - b.total);
   } else if (sortBy === "status") {
     const order = ["pending", "paid", "shipped", "completed", "cancelled"];
     sortedOrders.sort(
-      (a, b) => order.indexOf(a.status) - order.indexOf(b.status)
+      (a, b) => order.indexOf(a.status) - order.indexOf(b.status),
     );
   }
 
@@ -64,13 +64,13 @@ const OrdersTable = ({
     (o) =>
       searchTerm.includes(o.guestKey.split("-")[0]) ||
       o.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      searchTerm.includes(String(o.orderNumber))
+      searchTerm.includes(String(o.orderNumber)),
   );
 
   const filteredOrders = searchTerm.length > 0 ? searchedOrders : sortedOrders;
 
   const allSelected = filteredOrders.every((p) =>
-    selectedOrders.includes(p.id)
+    selectedOrders.includes(p.id),
   );
 
   const actionOptions: { name: string; action: (id: string) => void }[] = [
@@ -177,7 +177,7 @@ const OrdersTable = ({
                       "bg-green-100 text-green-800":
                         order.status === "completed",
                       "bg-red-100 text-red-800": order.status === "cancelled",
-                    }
+                    },
                   )}
                 >
                   {order.status}
@@ -203,7 +203,7 @@ const OrdersTable = ({
                           "px-3 py-2 text-start w-full font-medium rounded-lg capitalize",
                           action.name === "update"
                             ? "cursor-not-allowed"
-                            : "hover:bg-gray-100"
+                            : "hover:bg-gray-100",
                         )}
                         disabled={action.name === "update"}
                         onClick={() =>
