@@ -21,6 +21,7 @@ interface NewOrderModalProps {
 const NewOrderModal = ({ open, onClose }: NewOrderModalProps) => {
   const [selectedProductId, setSelectedProductId] = useState("");
   const [selectedProductsIds, setSelectedProductsIds] = useState<string[]>([]);
+  const [quantities, setQuantities] = useState<Record<string, number>>({});
   const { data: products, isLoading } = useQuery({
     queryKey: ["products"],
     queryFn: fetchProductsWithDetails,
@@ -39,8 +40,15 @@ const NewOrderModal = ({ open, onClose }: NewOrderModalProps) => {
   });
 
   const orderItemsMutation = useMutation({
-    mutationFn: ({ items, orderId }: { items: string[]; orderId: string }) =>
-      createOrderItems(items, orderId),
+    mutationFn: ({
+      items,
+      orderId,
+      quantities,
+    }: {
+      items: string[];
+      orderId: string;
+      quantities: Record<string, number>;
+    }) => createOrderItems(items, orderId, quantities),
     onSuccess: (data) => {
       console.log("Order items were created:", data);
     },
@@ -56,15 +64,34 @@ const NewOrderModal = ({ open, onClose }: NewOrderModalProps) => {
     await orderItemsMutation.mutateAsync({
       items: selectedProductsIds,
       orderId: newOrder.id,
+      quantities,
     });
     queryClient.invalidateQueries({ queryKey: ["orders"] });
-    // queryClient.invalidateQueries({ queryKey: ["products"] });
     setSelectedProductsIds([]);
     reset();
     onClose();
   };
 
-  const selectedProducts = products?.filter((p) =>
+  const addItem = () => {
+    if (!selectedProductId) return;
+    setSelectedProductsIds((prev) => [...prev, selectedProductId]);
+    setQuantities((prev) => ({
+      ...prev,
+      [selectedProductId]: prev[selectedProductId] ?? 1,
+    }));
+    console.log("added item");
+  };
+
+  const increment = (id: string) => {
+    console.log(quantities);
+
+    setQuantities((prev) => ({ ...prev, [id]: prev[id] + 1 }));
+  };
+
+  const decrement = (id: string) =>
+    setQuantities((prev) => ({ ...prev, [id]: Math.max(1, prev[id] - 1) }));
+
+  const addedProducts = products?.filter((p) =>
     selectedProductsIds.includes(p.id),
   );
 
@@ -74,19 +101,19 @@ const NewOrderModal = ({ open, onClose }: NewOrderModalProps) => {
     });
 
   useEffect(() => {
-    const totalPrice = selectedProducts?.reduce(
-      (sum, p) => sum + Number(p.price),
+    const totalPrice = addedProducts?.reduce(
+      (sum, p) => sum + Number(p.price) * (quantities[p.id] ?? 1),
       0,
     );
     setValue("total", Number.parseFloat(String(totalPrice)).toFixed(2));
-  }, [selectedProducts, setValue]);
+  }, [addedProducts, setValue]);
   useEffect(() => {
     if (products?.length && !selectedProductId) {
       setSelectedProductId(products[0].id);
     }
   }, [products]);
 
-  if (!open || !products || isLoading || !selectedProducts) return null;
+  if (!open || !products || isLoading || !addedProducts) return null;
 
   return (
     <Modal
@@ -111,22 +138,15 @@ const NewOrderModal = ({ open, onClose }: NewOrderModalProps) => {
                 ))}
               </select>
             </label>
-            <Button
-              action={() =>
-                selectedProductId &&
-                setSelectedProductsIds((prev) => [...prev, selectedProductId])
-              }
-              style="blue"
-              className="px-4 "
-            >
+            <Button action={addItem} style="blue" className="px-4 ">
               Add
             </Button>
           </div>
-          {selectedProducts.length > 0 && (
+          {addedProducts.length > 0 && (
             <ul className="shadow-inner shadow-new-blue py-4 rounded-lg max-h-30 overflow-y-auto scrollbar-thin  scrollbar-thumb-blue-500 scrollbar-track-gray-200 w-1/2">
-              {selectedProducts.map((product) => (
+              {addedProducts.map((product) => (
                 <li
-                  className="flex gap-2 justify-between border-b-1 border-blue-300 py-0.5 px-4"
+                  className="flex gap-2 items-center justify-between border-b-1 border-blue-300 py-0.5 px-4"
                   key={product.id}
                 >
                   <span className="flex gap-2 items-center">
@@ -148,10 +168,25 @@ const NewOrderModal = ({ open, onClose }: NewOrderModalProps) => {
                     />
                     <p>{product.name}</p>
                   </span>
-
-                  <span className="flex flex-col gap-0">
-                    <CaretUpIcon className="w-5 h-5" />
-                    <CaretDownIcon className="w-5 h-5" />
+                  <span className="flex gap-1 items-center">
+                    <p>{quantities[product.id]}</p>
+                    <span className="flex flex-col gap-0">
+                      <Button
+                        style="transparent"
+                        className="!border-none p-0"
+                        action={() => increment(product.id)}
+                      >
+                        <CaretUpIcon className="w-5 h-5" />
+                      </Button>
+                      <Button
+                        disabled={quantities[product.id] === 1}
+                        style="transparent"
+                        className="!border-none p-0"
+                        action={() => decrement(product.id)}
+                      >
+                        <CaretDownIcon className="w-5 h-5" />
+                      </Button>
+                    </span>
                   </span>
                 </li>
               ))}
