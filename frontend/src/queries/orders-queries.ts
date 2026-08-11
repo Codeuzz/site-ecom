@@ -11,7 +11,7 @@ export const fetchOrders = async (ids?: string[]): Promise<OrderType[]> => {
   try {
     if (ids) {
       const res = await Promise.all(
-        ids.map((id) => api.get<{ data: OrderType }>(`/orders/${id}`))
+        ids.map((id) => api.get<{ data: OrderType }>(`/orders/${id}`)),
       );
       return res.map((r) => r.data.data);
     } else {
@@ -26,12 +26,12 @@ export const fetchOrders = async (ids?: string[]): Promise<OrderType[]> => {
 };
 
 export const createOrder = async (
-  data: NewOrderFormType
+  data: NewOrderFormType,
 ): Promise<{ id: string; guestKey: string }> => {
   try {
     const res = await api.post<{ data: { id: string; guestKey: string }[] }>(
       "/orders",
-      data
+      data,
     );
     return res.data.data[0];
   } catch (err: any) {
@@ -42,7 +42,8 @@ export const createOrder = async (
 
 export const createOrderItems = async (
   items: string[],
-  orderId: string
+  orderId: string,
+  quantities: Record<string, number>,
 ): Promise<{ id: string }[]> => {
   try {
     const results = await Promise.all(
@@ -54,17 +55,17 @@ export const createOrderItems = async (
           orderId: orderId,
           productId: itemId,
           name: product.name,
-          quantity: 1,
+          quantity: quantities[itemId] ?? 1,
           price: product.price,
           imageUrl: product.productImage[0]?.url || "",
         };
 
         const res = await api.post<{ data: { id: string } }>(
           `/order-items/`,
-          newOrderItemData
+          newOrderItemData,
         );
         return res.data.data;
-      })
+      }),
     );
     return results;
   } catch (err: any) {
@@ -76,7 +77,7 @@ export const createOrderItems = async (
 export const deleteOrders = async (selectedIds: string[]) => {
   try {
     const res = await Promise.all(
-      selectedIds.map((id) => api.delete(`/orders/${id}`))
+      selectedIds.map((id) => api.delete(`/orders/${id}`)),
     );
     return res.map((r) => r.data.data);
   } catch (err: any) {
@@ -86,14 +87,14 @@ export const deleteOrders = async (selectedIds: string[]) => {
 };
 
 export const fetchOrderByGuestKey = async (
-  guestKey: string
+  guestKey: string,
 ): Promise<OrderTypeWithItems> => {
   if (!guestKey) {
     throw new Error("product guestKey is required");
   }
   try {
     const res = await api.get<{ data: OrderTypeWithItems }>(
-      `/orders/view/${guestKey}`
+      `/orders/view/${guestKey}`,
     );
 
     return res.data.data;
