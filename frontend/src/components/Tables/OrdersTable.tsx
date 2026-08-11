@@ -164,10 +164,10 @@ const OrdersTable = ({
               <td className="px-2 py-1 font-normal">
                 {order.guestKey.split("-")[0]}
               </td>
-              <td className={cn("flex items-center py-1")}>
+              <td className="py-1">
                 <span
                   className={cn(
-                    "rounded-full px-2 py-0.5 text-center font-normal",
+                    "rounded-full px-2 pb-0.5 text-center font-normal",
                     {
                       "bg-yellow-100 text-yellow-800":
                         order.status === "pending",

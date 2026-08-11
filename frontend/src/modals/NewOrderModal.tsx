@@ -25,6 +25,7 @@ const NewOrderModal = ({ open, onClose }: NewOrderModalProps) => {
     queryKey: ["products"],
     queryFn: fetchProductsWithDetails,
   });
+
   const queryClient = useQueryClient();
 
   const orderMutation = useMutation({
@@ -42,9 +43,6 @@ const NewOrderModal = ({ open, onClose }: NewOrderModalProps) => {
       createOrderItems(items, orderId),
     onSuccess: (data) => {
       console.log("Order items were created:", data);
-      queryClient.invalidateQueries({ queryKey: ["orders"] });
-      reset();
-      onClose();
     },
     onError: (err) => {
       console.error("Error creating order items:", err);
@@ -59,7 +57,11 @@ const NewOrderModal = ({ open, onClose }: NewOrderModalProps) => {
       items: selectedProductsIds,
       orderId: newOrder.id,
     });
-    queryClient.invalidateQueries({ queryKey: ["productsWithDetails"] });
+    queryClient.invalidateQueries({ queryKey: ["orders"] });
+    // queryClient.invalidateQueries({ queryKey: ["products"] });
+    setSelectedProductsIds([]);
+    reset();
+    onClose();
   };
 
   const selectedProducts = products?.filter((p) =>
@@ -76,9 +78,13 @@ const NewOrderModal = ({ open, onClose }: NewOrderModalProps) => {
       (sum, p) => sum + Number(p.price),
       0,
     );
-    console.log("changing total:", totalPrice, selectedProducts);
     setValue("total", Number.parseFloat(String(totalPrice)).toFixed(2));
   }, [selectedProducts, setValue]);
+  useEffect(() => {
+    if (products?.length && !selectedProductId) {
+      setSelectedProductId(products[0].id);
+    }
+  }, [products]);
 
   if (!open || !products || isLoading || !selectedProducts) return null;
 
