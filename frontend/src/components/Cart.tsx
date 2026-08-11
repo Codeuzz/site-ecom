@@ -43,7 +43,7 @@ const Cart = ({ open, onClose }: CartProps) => {
     setCart((prev) => ({
       ...prev,
       cartItems: prev.cartItems.map((p) =>
-        p.item.id === product.item.id ? { ...p, quantity: p.quantity + 1 } : p
+        p.item.id === product.item.id ? { ...p, quantity: p.quantity + 1 } : p,
       ),
     }));
   };
@@ -53,7 +53,9 @@ const Cart = ({ open, onClose }: CartProps) => {
       ...prev,
       cartItems: prev.cartItems
         .map((p) =>
-          p.item.id === product.item.id ? { ...p, quantity: p.quantity - 1 } : p
+          p.item.id === product.item.id
+            ? { ...p, quantity: p.quantity - 1 }
+            : p,
         )
         .filter((p) => p.quantity > 0),
     }));
@@ -66,7 +68,7 @@ const Cart = ({ open, onClose }: CartProps) => {
       <div
         className={cn(
           "z-10 fixed top-0 right-0 h-full w-full sm:w-1/2 md:w-1/3 lg:w-1/4 md:max-w-[500px] max-w-[500px] bg-primary transition-transform duration-300 ease-in-out  rounded-2xl flex flex-col justify-between",
-          open ? "translate-x-0" : "translate-x-full"
+          open ? "translate-x-0" : "translate-x-full",
         )}
       >
         <div className="flex flex-col overflow-y-auto">
@@ -142,7 +144,7 @@ const Cart = ({ open, onClose }: CartProps) => {
           </div>
         </div>
         <div className="p-4 w-full text-black">
-          <Link to="/checkout">
+          <Link to="/checkout" onClick={onClose}>
             <span className=" bg-primary-bg px py-2 rounded-lg flex flex-row items-center justify-center gap-2 text-text">
               <ArrowRightIcon className="w-4 h-4" />
 
@@ -152,7 +154,7 @@ const Cart = ({ open, onClose }: CartProps) => {
                 {cart.cartItems
                   .reduce(
                     (acc, curr) => acc + curr.quantity * curr.item.price,
-                    0
+                    0,
                   )
                   .toFixed(2)}
                 €

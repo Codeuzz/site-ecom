@@ -8,12 +8,31 @@ import type { NewOrderFormType } from "@/types/forms/new-order-form-types";
 import type { ProductImageType } from "@/types/Types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 
 const CheckoutPage = () => {
   const { cart, setCart } = useCartContext();
   const navigate = useNavigate();
+  const [quantities, setQuantities] = useState<Record<string, number>>({});
+
+  if (cart.cartItems.length === 0) {
+    return (
+      <div className="flex items-center justify-center p-5">
+        <h2>Ooopss your cart is empty :{"("}</h2>
+      </div>
+    );
+  }
+
+  useEffect(() => {
+    cart.cartItems.forEach((item) => {
+      setQuantities((prev) => ({
+        ...prev,
+        [item.item.id]: item.quantity,
+      }));
+    });
+  }, [cart]);
 
   const { data: images = [] } = useQuery<ProductImageType[]>({
     queryKey: ["productImages", cart.cartItems.map((p) => p.item.id)],
@@ -31,17 +50,16 @@ const CheckoutPage = () => {
     },
   });
 
-  if (cart.cartItems.length === 0) {
-    return (
-      <div className="flex items-center justify-center p-5">
-        <h2>Ooopss your cart is empty :{"("}</h2>
-      </div>
-    );
-  }
-
   const orderItemsMutation = useMutation({
-    mutationFn: ({ items, orderId }: { items: string[]; orderId: string }) =>
-      createOrderItems(items, orderId),
+    mutationFn: ({
+      items,
+      orderId,
+      quantities,
+    }: {
+      items: string[];
+      orderId: string;
+      quantities: Record<string, number>;
+    }) => createOrderItems(items, orderId, quantities),
     onSuccess: (data) => {
       console.log("Order items were created:", data);
       setCart({ cartItems: [] });
@@ -57,7 +75,7 @@ const CheckoutPage = () => {
       resolver: zodResolver(NewOrderSchema),
     });
   const onSubmit: SubmitHandler<NewOrderFormType> = async (
-    data: NewOrderFormType
+    data: NewOrderFormType,
   ) => {
     if (!data.email || !data.shippingAddress || cart.cartItems.length === 0) {
       if (!data.email) {
@@ -71,11 +89,13 @@ const CheckoutPage = () => {
         return;
       }
     }
+
     const newOrder: { id: string; guestKey: string } =
       await orderMutation.mutateAsync(data);
     await orderItemsMutation.mutateAsync({
       items: cart.cartItems.map((item) => item.item.id),
       orderId: newOrder.id,
+      quantities: quantities,
     });
     navigate(`/orders/view/${newOrder.guestKey}`);
   };
@@ -87,7 +107,7 @@ const CheckoutPage = () => {
 
   const total = cart.cartItems.reduce(
     (acc, cur) => acc + cur.quantity * cur.item.price,
-    0
+    0,
   );
 
   return (
