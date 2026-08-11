@@ -175,6 +175,7 @@ const NewOrderModal = ({ open, onClose }: NewOrderModalProps) => {
             <span className="font-medium text-sm">Total</span>
             <input
               type="number"
+              step="0.01"
               {...register("total")}
               className="border rounded-lg p-1"
               onChange={(e) => setValue("total", e.target.value)}
