@@ -227,6 +227,7 @@ Street Address
 City, ZIP Code
 Country`}
               {...register("shippingAddress")}
+              required
               className="border border-line-2 rounded-lg focus:outline-none p-1"
             />
           </label>
