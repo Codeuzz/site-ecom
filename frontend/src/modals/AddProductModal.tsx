@@ -64,7 +64,7 @@ const AddProductModal = ({ open, onClose }: AddProductModalProps) => {
       formData.append("upload_preset", "images-site-ecom");
       const res = await axios.post(
         "https://api.cloudinary.com/v1_1/dj9prxvdl/image/upload",
-        formData
+        formData,
       );
 
       url = res.data.secure_url;
@@ -111,6 +111,7 @@ const AddProductModal = ({ open, onClose }: AddProductModalProps) => {
             <input
               {...register("price")}
               type="number"
+              step="0.01"
               className="border border-line-2 rounded-lg focus:outline-none p-1"
             />
           </label>
