@@ -3,8 +3,8 @@ import DotVerticalIcon from "@icons/dots-vertical.svg?react";
 import { useProductsContext } from "@/context/ProductsContext";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import UpdateProductModal from "@/modals/UpdateProductModal";
 import { cn } from "@/utils/common";
+import UpdateOrderModal from "@/modals/UpdateOrderModal";
 
 interface OrdersTableProps {
   isLoading: boolean;
@@ -205,7 +205,6 @@ const OrdersTable = ({
                             ? "cursor-not-allowed"
                             : "hover:bg-gray-100",
                         )}
-                        disabled={action.name === "update"}
                         onClick={() =>
                           action.name === "details"
                             ? action.action(order.guestKey)
@@ -222,7 +221,7 @@ const OrdersTable = ({
           ))}
         </tbody>
       </table>
-      <UpdateProductModal
+      <UpdateOrderModal
         open={isUpdateModalOpen?.open}
         onClose={() =>
           setUpdateModalOpen((prev) => ({
@@ -230,7 +229,7 @@ const OrdersTable = ({
             open: false,
           }))
         }
-        productId={isUpdateModalOpen.orderId}
+        orderId={isUpdateModalOpen.orderId}
       />
     </>
   );
