@@ -100,6 +100,22 @@ export const fetchOrderByGuestKey = async (
     return res.data.data;
   } catch (err: any) {
     const message = err instanceof Error ? err.message : "Unknown error";
-    throw new Error(`Error fetching product: ${message}`);
+    throw new Error(`Error fetching order: ${message}`);
+  }
+};
+
+export const fetchOrderById = async (
+  id: string,
+): Promise<OrderTypeWithItems> => {
+  if (!id) {
+    throw new Error("order id is required");
+  }
+  try {
+    const res = await api.get<{ data: OrderTypeWithItems }>(`/orders/${id}`);
+
+    return res.data.data;
+  } catch (err: any) {
+    const message = err instanceof Error ? err.message : "Unknown error";
+    throw new Error(`Error fetching order: ${message}`);
   }
 };

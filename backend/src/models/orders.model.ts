@@ -17,6 +17,7 @@ export const ordersModel = {
     try {
       return await database.query.orders.findFirst({
         where: eq(orders.id, id),
+        with: { orderItems: true },
       });
     } catch (err: any) {
       logger.error(`Error getting order: ${err.message}`);
