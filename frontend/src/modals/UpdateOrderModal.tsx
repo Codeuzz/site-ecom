@@ -81,8 +81,17 @@ const UpdateOrderModal = ({
               className="border rounded-lg p-1"
             />
           </label>
+          <label className="flex flex-col">
+            <span className="font-medium text-sm">Total</span>
+            <FieldErrorMessage error={formState.errors.total} />
+            <input
+              type="number"
+              {...register("total")}
+              className="border rounded-lg p-1"
+            />
+          </label>
         </div>
-        <div className="flex flex-col bg-white border border-gray-200 rounded-2xl">
+        <div className="flex flex-col bg-white border border-gray-200 rounded-2xl max-h-74 overflow-y-auto">
           {order?.orderItems?.map((item, index) => (
             <div
               key={item.id}
@@ -98,7 +107,7 @@ const UpdateOrderModal = ({
 
               <div className="flex justify-around flex-1 items-center">
                 <p>
-                  {item.price}€ ×{" "}
+                  {item.price} € ×{" "}
                   <span className="py-0.5 px-1.5 bg-gray-200 rounded-full">
                     {item.quantity}
                   </span>
