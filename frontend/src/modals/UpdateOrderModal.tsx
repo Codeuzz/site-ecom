@@ -1,6 +1,6 @@
 import Modal from "@/components/Modal";
 import { fetchOrderById } from "@/queries/orders-queries";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 interface UpdateOrderModalProps {
   orderId: string;
@@ -14,15 +14,15 @@ const UpdateOrderModal = ({
   open,
 }: UpdateOrderModalProps) => {
   const { data: order } = useQuery({
-    queryKey: ["order"],
+    queryKey: ["order", orderId],
     queryFn: () => fetchOrderById(orderId),
   });
 
   console.log(order);
 
-  if (!open) return null;
+  if (!open || !order) return null;
   return (
-    <Modal onClose={onClose} title="Update Order">
+    <Modal onClose={onClose} title={`Edit Order #${order.orderNumber}`}>
       <form></form>
     </Modal>
   );
