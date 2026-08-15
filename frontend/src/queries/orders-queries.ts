@@ -108,7 +108,7 @@ export const fetchOrderById = async (
   id: string,
 ): Promise<OrderTypeWithItems> => {
   if (!id) {
-    throw new Error("product id is required");
+    throw new Error("order id is required");
   }
   try {
     const res = await api.get<{ data: OrderTypeWithItems }>(`/orders/${id}`);
